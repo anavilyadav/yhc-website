@@ -1,5 +1,5 @@
 import { siteConfig, telLink } from "@/lib/site-config";
-import { whatsappLinks } from "@/lib/whatsapp";
+import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import styles from "@/app/appointment/appointment.module.css";
 
 export function ConsultationOptions() {
@@ -59,7 +59,7 @@ export function ConsultationOptions() {
             <p className={styles.cardSecondary}>
               Or WhatsApp your name, condition and city to {siteConfig.phone.display}{" "}
               and we will guide you through the process.{" "}
-              <a href={whatsappLinks.onlineConsultation}>Start on WhatsApp</a>
+              <WhatsAppIntakeButton kind="online" className={styles.inlineLinkButton}>Start on WhatsApp</WhatsAppIntakeButton>
             </p>
             <p className={styles.cardSecondary}>
               Online consultations at Yadav Homeo Clinic are conducted in

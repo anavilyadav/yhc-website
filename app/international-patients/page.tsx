@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { INTERNATIONAL_PLANS, percentSaved } from "@/lib/data/international-pricing";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
+import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import { WhatsAppIcon, GlobeIcon, CheckIcon, InfoIcon } from "@/components/shared/icons";
 
 const pageUrl = `${siteConfig.url}/international-patients`;
@@ -91,12 +92,6 @@ const FAQS = [
       "Consultations already conducted, and annual plans once started, are non-refundable — this is the case for all our plans, domestic and international.",
   },
 ];
-
-function whatsappForPlan(title: string, priceUsd: number) {
-  return whatsappLink(
-    `Hello, I'm an international patient interested in the "${title}" ($${priceUsd}) plan. My name is [Name] and I'm from [Country].`
-  );
-}
 
 export default function InternationalPatientsPage() {
   return (
@@ -266,14 +261,13 @@ export default function InternationalPatientsPage() {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={whatsappForPlan(plan.title, plan.priceUsd)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 flex items-center justify-center gap-2 rounded-sm bg-amber px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-navy transition-opacity hover:opacity-90"
+                  <WhatsAppIntakeButton
+                    kind="international"
+                    planLabel={`"${plan.title}" ($${plan.priceUsd})`}
+                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-sm bg-amber px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-navy transition-opacity hover:opacity-90"
                   >
                     <WhatsAppIcon className="h-4 w-4" /> Book on WhatsApp
-                  </a>
+                  </WhatsAppIntakeButton>
                 </div>
               );
             })}

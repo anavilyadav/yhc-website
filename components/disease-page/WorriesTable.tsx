@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { whatsappLinks } from "@/lib/whatsapp";
+import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 
 /**
  * "Your Worries, Answered" — Trust & Sales Playbook ch.9. Every patient
@@ -18,14 +18,12 @@ const WORRIES: { worry: string; answer: ReactNode }[] = [
       <>
         Every case is different — see the FAQs and (where available) the expected timeline
         further down this page. Still unsure?{" "}
-        <a
-          href={whatsappLinks.freeHealthCheck}
-          target="_blank"
-          rel="noopener noreferrer"
+        <WhatsAppIntakeButton
+          kind="health-check"
           className="font-semibold text-amber-dark hover:underline"
         >
           Get a free 5-minute WhatsApp health check →
-        </a>
+        </WhatsAppIntakeButton>
       </>
     ),
   },

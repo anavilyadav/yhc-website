@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
-import { whatsappLinks } from "@/lib/whatsapp";
+import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import { getAppointmentFaqs, getPricingPlans } from "@/lib/data/appointment";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
@@ -85,12 +85,12 @@ export default async function AppointmentPage() {
             <a href="#choose-consultation" className={`${styles.heroBtn} ${styles.heroBtnPrimary}`}>
               <MapPinIcon className="h-4 w-4" /> Book In-Clinic Appointment — Jaipur
             </a>
-            <a
-              href={whatsappLinks.onlineConsultation}
+            <WhatsAppIntakeButton
+              kind="online"
               className={`${styles.heroBtn} ${styles.heroBtnSecondary}`}
             >
               <GlobeIcon className="h-4 w-4" /> Start Online Consultation — Pan India &amp; International
-            </a>
+            </WhatsAppIntakeButton>
           </div>
         </div>
       </section>

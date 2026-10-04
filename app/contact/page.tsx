@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
-import { whatsappLinks } from "@/lib/whatsapp";
+import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import { getClinicLocations } from "@/lib/data/contact";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
@@ -119,9 +119,9 @@ export default async function ContactPage() {
               </li>
             </ol>
             <div className={styles.onlineCtaRow}>
-              <a href={whatsappLinks.onlineConsultation} className={styles.whatsappCta}>
+              <WhatsAppIntakeButton kind="online" className={styles.whatsappCta}>
                 WhatsApp Us to Begin →
-              </a>
+              </WhatsAppIntakeButton>
               <Link href="/appointment" className={styles.bookCta}>
                 Already Decided? Book &amp; Pay Online →
               </Link>

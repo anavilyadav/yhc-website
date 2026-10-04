@@ -1,4 +1,4 @@
-import { whatsappLinks } from "@/lib/whatsapp";
+import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import { WhatsAppIcon } from "@/components/shared/icons";
 
 /**
@@ -22,14 +22,12 @@ export function FreeHealthCheck() {
         we&apos;ll honestly tell you whether homeopathy is a good fit before
         you decide anything.
       </p>
-      <a
-        href={whatsappLinks.freeHealthCheck}
-        target="_blank"
-        rel="noopener noreferrer"
+      <WhatsAppIntakeButton
+        kind="health-check"
         className="mt-4 inline-flex items-center gap-2 rounded-sm border-2 border-navy px-6 py-2.5 text-sm font-bold uppercase tracking-wide text-navy transition-colors hover:bg-navy hover:text-cream"
       >
         <WhatsAppIcon className="h-4 w-4" /> Ask Us Free on WhatsApp
-      </a>
+      </WhatsAppIntakeButton>
     </div>
   );
 }

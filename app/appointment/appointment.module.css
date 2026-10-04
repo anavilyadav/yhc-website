@@ -213,6 +213,22 @@
   margin: 0;
 }
 
+/* A <button> styled to read as the inline text link it replaced. */
+.inlineLinkButton {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--amber-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.inlineLinkButton:hover {
+  color: var(--navy);
+}
+
 /* Steps */
 .stepsList {
   display: grid;
