@@ -29,7 +29,9 @@ async function forwardToGoogleSheet(row: Record<string, string>): Promise<boolea
       signal: AbortSignal.timeout(5000),
       redirect: "follow",
     });
-    return res.ok;
+    // The Apps Script answers 200 even for a wrong secret, so the body ("ok")
+    // is what actually says the row was appended.
+    return res.ok && (await res.text()).trim() === "ok";
   } catch (error) {
     console.error("Google Sheet forward failed:", error instanceof Error ? error.message : error);
     return false;
