@@ -1,6 +1,6 @@
 import { createAuthClient } from "@/lib/supabase/auth-server";
 import { whatsappLinkTo } from "@/lib/site-config";
-import { deleteContactSubmission, deleteAssessmentSubmission } from "./actions";
+import { deleteContactSubmission, deleteAssessmentSubmission, deleteWhatsappLead } from "./actions";
 
 interface ContactRow {
   id: string;
@@ -27,15 +27,40 @@ interface AssessmentRow {
   created_at: string;
 }
 
+interface WhatsappLeadRow {
+  id: string;
+  name: string;
+  phone: string;
+  problem: string;
+  location: string;
+  kind: string;
+  plan_label: string | null;
+  page_path: string | null;
+  created_at: string;
+}
+
 type Lead =
   | { source: "contact"; createdAt: string; row: ContactRow }
-  | { source: "assessment"; createdAt: string; row: AssessmentRow };
+  | { source: "assessment"; createdAt: string; row: AssessmentRow }
+  | { source: "whatsapp"; createdAt: string; row: WhatsappLeadRow };
+
+const SOURCE_LABEL: Record<Lead["source"], string> = {
+  contact: "Contact Form",
+  assessment: "Root Cause Assessment",
+  whatsapp: "WhatsApp Form",
+};
+
+const KIND_LABEL: Record<string, string> = {
+  "health-check": "Free health check",
+  online: "Online consultation",
+  international: "International patient",
+};
 
 async function getLeads(): Promise<Lead[]> {
   const supabase = await createAuthClient();
   if (!supabase) return [];
 
-  const [contactRes, assessmentRes] = await Promise.all([
+  const [contactRes, assessmentRes, whatsappRes] = await Promise.all([
     supabase
       .from("contact_submissions")
       .select("id, full_name, phone, email, city_country, consultation_type, condition, heard_from, message, created_at")
@@ -43,6 +68,10 @@ async function getLeads(): Promise<Lead[]> {
     supabase
       .from("assessment_submissions")
       .select("id, concern, duration, prior_treatment, impact, preference, name, phone, created_at")
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("whatsapp_leads")
+      .select("id, name, phone, problem, location, kind, plan_label, page_path, created_at")
       .order("created_at", { ascending: false }),
   ]);
 
@@ -57,7 +86,13 @@ async function getLeads(): Promise<Lead[]> {
     row,
   }));
 
-  return [...contactLeads, ...assessmentLeads].sort(
+  const whatsappLeads: Lead[] = (whatsappRes.data ?? []).map((row) => ({
+    source: "whatsapp",
+    createdAt: row.created_at,
+    row,
+  }));
+
+  return [...contactLeads, ...assessmentLeads, ...whatsappLeads].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
 }
@@ -89,8 +124,8 @@ export default async function AdminLeadsPage() {
     <div>
       <h1 className="font-serif text-2xl text-navy">Leads</h1>
       <p className="mt-1 text-sm text-text-mid">
-        Everyone who submitted the Contact form or completed the Root Cause Assessment, newest
-        first — including anyone who filled the assessment but never sent it on WhatsApp.
+        Everyone who submitted the Contact form, completed the Root Cause Assessment, or filled
+        the WhatsApp form, newest first — including anyone who never sent the WhatsApp message.
       </p>
 
       <div className="mt-8 space-y-4">
@@ -105,10 +140,14 @@ export default async function AdminLeadsPage() {
               <div>
                 <span
                   className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
-                    lead.source === "contact" ? "bg-navy/10 text-navy" : "bg-amber/20 text-amber-dark"
+                    lead.source === "contact"
+                      ? "bg-navy/10 text-navy"
+                      : lead.source === "whatsapp"
+                        ? "bg-green/15 text-green"
+                        : "bg-amber/20 text-amber-dark"
                   }`}
                 >
-                  {lead.source === "contact" ? "Contact Form" : "Root Cause Assessment"}
+                  {SOURCE_LABEL[lead.source]}
                 </span>
                 <h2 className="mt-1.5 font-serif text-lg text-navy">
                   {lead.source === "contact" ? lead.row.full_name : lead.row.name}
@@ -125,7 +164,13 @@ export default async function AdminLeadsPage() {
                   WhatsApp {lead.row.phone}
                 </a>
                 <form
-                  action={lead.source === "contact" ? deleteContactSubmission : deleteAssessmentSubmission}
+                  action={
+                    lead.source === "contact"
+                      ? deleteContactSubmission
+                      : lead.source === "whatsapp"
+                        ? deleteWhatsappLead
+                        : deleteAssessmentSubmission
+                  }
                 >
                   <input type="hidden" name="id" value={lead.row.id} />
                   <button
@@ -151,6 +196,14 @@ export default async function AdminLeadsPage() {
                     <dd className="mt-0.5 text-navy">{lead.row.message}</dd>
                   </div>
                 )}
+              </dl>
+            ) : lead.source === "whatsapp" ? (
+              <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+                <Field label="Problem" value={lead.row.problem} />
+                <Field label="City / Country" value={lead.row.location} />
+                <Field label="Enquiry Type" value={KIND_LABEL[lead.row.kind] ?? lead.row.kind} />
+                {lead.row.plan_label && <Field label="Plan" value={lead.row.plan_label} />}
+                {lead.row.page_path && <Field label="From Page" value={lead.row.page_path} />}
               </dl>
             ) : (
               <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">

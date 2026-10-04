@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { whatsappLink } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/shared/icons";
@@ -36,9 +37,11 @@ const COPY: Record<Kind, { title: string; intro: string; locationLabel: string; 
  * message. "Skip" still lets someone who just wants to chat open WhatsApp
  * directly, so the form never blocks contact.
  *
- * Nothing typed here is sent anywhere except into the patient's own
- * WhatsApp chat (and analytics only ever gets the entry point, never the
- * condition text).
+ * The details are also saved as a lead (Supabase + Google Sheet, via
+ * /api/leads) before WhatsApp opens, so a patient who never presses send
+ * in WhatsApp isn't lost — that save is fire-and-forget and never delays
+ * or blocks opening WhatsApp. Analytics only ever gets the entry point,
+ * never what the patient typed. Skip opens WhatsApp without saving.
  */
 export function WhatsAppIntakeButton({
   kind,
@@ -57,6 +60,9 @@ export function WhatsAppIntakeButton({
   const [name, setName] = useState("");
   const [problem, setProblem] = useState("");
   const [location, setLocation] = useState("");
+  const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -78,6 +84,25 @@ export function WhatsAppIntakeButton({
     const opener = planLabel
       ? `Hello, I'm an international patient interested in the ${planLabel} plan.`
       : copy.opener;
+    // Fire-and-forget: keepalive lets the request finish even as the tab
+    // moves to WhatsApp, and window.open below must stay synchronous in
+    // this click handler or popup blockers swallow it.
+    fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        name: name.trim(),
+        phone: phone.trim(),
+        problem: problem.trim(),
+        location: location.trim(),
+        kind,
+        planLabel,
+        pagePath: window.location.pathname,
+        consent,
+        website: honeypot,
+      }),
+    }).catch(() => {});
     openWhatsApp(
       `${opener}\n\nName: ${name.trim()}\nProblem: ${problem.trim()}\n${copy.locationLabel}: ${location.trim()}`
     );
@@ -130,6 +155,21 @@ export function WhatsAppIntakeButton({
                 />
               </label>
               <label className="block text-sm font-semibold text-navy">
+                Your WhatsApp number
+                <input
+                  type="tel"
+                  required
+                  inputMode="tel"
+                  autoComplete="tel"
+                  minLength={8}
+                  maxLength={20}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="e.g. 98xxxxxxxx"
+                  className={inputClass}
+                />
+              </label>
+              <label className="block text-sm font-semibold text-navy">
                 What is the problem?
                 <input
                   type="text"
@@ -152,6 +192,35 @@ export function WhatsAppIntakeButton({
                 />
               </label>
 
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <label className="flex items-start gap-2 text-xs leading-snug text-text-mid">
+                <input
+                  type="checkbox"
+                  required
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-amber"
+                />
+                <span>
+                  I agree that Yadav Homeo Clinic may contact me on this number about my enquiry.{" "}
+                  <Link href="/privacy-policy" target="_blank" className="underline hover:text-navy">
+                    Privacy Policy
+                  </Link>
+                </span>
+              </label>
+
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-sm bg-amber px-6 py-3 text-sm font-bold uppercase tracking-wide text-navy transition-opacity hover:opacity-90"
@@ -168,7 +237,7 @@ export function WhatsAppIntakeButton({
               Skip — just open WhatsApp
             </button>
             <p className="mt-3 text-center text-[11px] leading-snug text-text-light">
-              What you type here goes only into your WhatsApp message to us.
+              Your details go to Yadav Homeo Clinic only, to reply to your enquiry.
             </p>
           </div>
         </div>

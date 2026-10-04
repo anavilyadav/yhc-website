@@ -22,3 +22,13 @@ export async function deleteAssessmentSubmission(formData: FormData) {
 
   revalidatePath("/admin/leads");
 }
+
+export async function deleteWhatsappLead(formData: FormData) {
+  const supabase = await createAuthClient();
+  if (!supabase) return;
+
+  const id = String(formData.get("id") ?? "");
+  await supabase.from("whatsapp_leads").delete().eq("id", id);
+
+  revalidatePath("/admin/leads");
+}
