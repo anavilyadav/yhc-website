@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Doctor } from "@/lib/supabase/queries/doctors";
+import { DoctorPhotoFallback } from "@/components/shared/DoctorPhotoFallback";
 
 export function DoctorCard({ doctor }: { doctor: Doctor }) {
   return (
@@ -9,9 +10,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
         {doctor.photo_url ? (
           <Image src={doctor.photo_url} alt={doctor.photo_alt ?? doctor.full_name} fill sizes="112px" className="object-cover" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy/10 to-amber/10" title="Photo needed">
-            <span className="text-2xl" aria-hidden>📷</span>
-          </div>
+          <DoctorPhotoFallback name={doctor.full_name} size="lg" />
         )}
       </div>
 

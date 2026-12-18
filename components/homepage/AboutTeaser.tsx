@@ -23,9 +23,9 @@ export default function AboutTeaser() {
             each individual patient.
           </p>
           <p>
-            Today the clinic continues its legacy under the combined expertise of Dr T P Yadav
-            and our next-generation practitioners — bringing together decades of wisdom and
-            modern diagnostic understanding in service of patients who deserve the very best.
+            Dr T P Yadav founded the clinic in 1991. Dr Anavil Yadav joined in 2010 and today leads
+            it alongside him, supported by our own team of trained homeopaths — bringing together
+            decades of clinical experience and modern diagnostic understanding for every patient.
           </p>
         </div>
 

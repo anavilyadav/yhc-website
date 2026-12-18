@@ -2,7 +2,7 @@ const steps = [
   {
     label: "Book",
     title: "Book a Consultation",
-    text: "Choose in-clinic (Jaipur) or online from anywhere in the world. Call, WhatsApp or fill our booking form — our team responds within a few hours and confirms your appointment.",
+    text: "Choose in-clinic (Jaipur) or online from anywhere in the world. Call or WhatsApp us, or share your details on the website — our team calls you back, registers you and confirms your appointment.",
   },
   {
     label: "Consult",
@@ -21,8 +21,8 @@ const steps = [
   },
   {
     label: "Recover",
-    title: "Complete Recovery and Long-Term Prevention",
-    text: "Our goal is not just to manage your disease but to correct the underlying susceptibility — so the condition does not return once treatment ends.",
+    title: "Lasting Recovery and Long-Term Prevention",
+    text: "Our goal is not just to manage your disease but to work on the underlying susceptibility — fewer flare-ups, medicine gradually reduced, and the condition kept under control after treatment ends.",
   },
 ];
 

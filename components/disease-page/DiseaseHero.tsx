@@ -8,6 +8,7 @@ import type { Doctor } from "@/lib/supabase/queries/doctors";
 import type { DiseasePageHero } from "@/lib/types";
 import VideoEmbed from "@/components/shared/VideoEmbed";
 import { CheckIcon } from "@/components/shared/icons";
+import { DoctorPhotoFallback } from "@/components/shared/DoctorPhotoFallback";
 
 export default function DiseaseHero({
   hero,
@@ -56,9 +57,7 @@ export default function DiseaseHero({
             {doctorPhoto ? (
               <Image src={doctorPhoto} alt={doctorName} fill sizes="44px" className="object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy/10 to-amber/10" title="Photo needed">
-                <span className="text-base" aria-hidden>📷</span>
-              </div>
+              <DoctorPhotoFallback name={doctorName} size="sm" />
             )}
           </div>
           <p className="text-sm font-semibold text-navy">

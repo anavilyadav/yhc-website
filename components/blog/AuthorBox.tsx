@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Doctor } from "@/lib/supabase/queries/doctors";
 import { siteConfig } from "@/lib/site-config";
+import { DoctorPhotoFallback } from "@/components/shared/DoctorPhotoFallback";
 
 /**
  * Mandatory on every blog post and disease page per GIOS_P7_Governance_
@@ -33,9 +34,7 @@ export function AuthorBox({
         {photoUrl ? (
           <Image src={photoUrl} alt={doctor?.photo_alt ?? name} fill sizes="56px" className="object-cover" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy/10 to-amber/10" title="Photo needed">
-            <span className="text-lg" aria-hidden>📷</span>
-          </div>
+          <DoctorPhotoFallback name={name} size="md" />
         )}
       </div>
       <div>

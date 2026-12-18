@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Doctor } from "@/lib/supabase/queries/doctors";
+import { DoctorPhotoFallback } from "@/components/shared/DoctorPhotoFallback";
 
 interface Props {
   doctor: Doctor;
@@ -59,11 +60,7 @@ export function DoctorProfileSection({
                 priority={doctor.display_order === 1}
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-navy/10 to-amber/10 px-4 text-center">
-                <span className="text-3xl" aria-hidden>📷</span>
-                <span className="text-[11px] font-bold uppercase tracking-wide text-amber-dark">Photo Needed</span>
-                <span className="text-xs text-navy/70">A real photo of {doctor.full_name}</span>
-              </div>
+              <DoctorPhotoFallback name={doctor.full_name} size="xl" detailed />
             )}
           </div>
 

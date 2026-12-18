@@ -1,22 +1,22 @@
 import Link from "next/link";
-import { whatsappLink } from "@/lib/site-config";
+import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 
 const steps = [
   {
     n: 1,
-    text: "Fill our detailed online consultation form — tell us everything about your condition and health history.",
+    text: "Share your name, problem and city with us (button below) or WhatsApp us directly — our team calls you back.",
   },
   {
     n: 2,
-    text: "WhatsApp or email your medical reports, photographs and previous prescriptions to us.",
+    text: "Register by paying the consultation fee online (UPI, card or net banking). If the online payment doesn't go through, pay by UPI and WhatsApp us the details.",
   },
   {
     n: 3,
-    text: "Pay the consultation fee online via UPI or bank transfer. Send the payment screenshot.",
+    text: "Your detailed case history is taken on a call. WhatsApp or email your medical reports, photographs and previous prescriptions.",
   },
   {
     n: 4,
-    text: "Receive your personalised prescription within 24 to 48 hours. We are available for any clarification questions throughout your treatment.",
+    text: "The doctor consults with you and prescribes. Within India, medicines for the full consultation period are dispatched to you — no separate medicine bill. Outside India, we send your prescription.",
   },
 ];
 
@@ -44,14 +44,12 @@ export default function OnlineConsultation() {
           ))}
         </div>
 
-        <a
-          href={whatsappLink("I'd like to start an online consultation with Yadav Homeo Clinic.")}
-          target="_blank"
-          rel="noopener noreferrer"
+        <WhatsAppIntakeButton
+          kind="online"
           className="mt-10 inline-block rounded-sm bg-navy px-8 py-3 text-sm font-bold uppercase tracking-wide text-amber-light transition-opacity hover:opacity-90"
         >
           Start Your Online Consultation →
-        </a>
+        </WhatsAppIntakeButton>
 
         <p className="mt-4 text-[14px] italic text-text-mid">
           Patients from India, UAE, UK, USA, Canada, Australia — all treated online with the same

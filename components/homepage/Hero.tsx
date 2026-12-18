@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import VideoEmbed from "@/components/shared/VideoEmbed";
-import { CheckIcon } from "@/components/shared/icons";
 
-const trustPoints = [
-  "35+ Years of Practice",
-  "1 Lakh+ Patients Treated",
-  "5,000+ Special Children Helped",
-  "2 Clinics in Jaipur",
-];
+// Website audit P0-15 (2026-12-18): the hero used to end with a trust-point
+// strip (35+ years, 1 lakh+, 5,000+, 2 clinics) that repeated the StatsBar
+// cards directly below it. The strip is gone; the cards stay, and the
+// hero now shows the real Google rating instead (P3-05).
 
 export default function Hero() {
   return (
@@ -24,8 +21,8 @@ export default function Hero() {
         />
 
         <p className="clinic-intro mx-auto mt-4 max-w-2xl text-base leading-relaxed text-text-mid md:mt-6 md:text-lg">
-          Yadav Homeo Clinic has been Jaipur&apos;s most trusted name in classical homeopathy for
-          over 35 years. We specialise in chronic, genetic, autoimmune, and rare diseases — the
+          Yadav Homeo Clinic has practised classical homeopathy in Jaipur since 1991 — founded by
+          Dr T P Yadav, and led today by Dr T P Yadav and Dr Anavil Yadav. We specialise in chronic, genetic, autoimmune, and rare diseases — the
           conditions that mainstream medicine often calls &lsquo;incurable&rsquo;.
         </p>
 
@@ -45,17 +42,26 @@ export default function Hero() {
         </div>
 
         <p className="mt-4 text-sm font-semibold text-amber-dark">
-          Every patient is seen personally by Dr T P Yadav or Dr Anavil Yadav — we&apos;ve stayed
-          two doctors, not a chain, so weekly appointment slots are genuinely limited.
+          Every case is personally overseen by Dr T P Yadav or Dr Anavil Yadav — we&apos;re a family
+          practice, not a chain, so weekly appointment slots are genuinely limited.
         </p>
 
-        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm font-medium text-text-mid">
-          {trustPoints.map((point) => (
-            <span key={point} className="inline-flex items-center gap-1.5">
-              <CheckIcon className="h-3.5 w-3.5 shrink-0 text-green" /> {point}
-            </span>
-          ))}
-        </p>
+        {siteConfig.social.googleBusinessProfile && (
+          <p className="mt-6 text-sm font-medium text-text-mid">
+            <a
+              href={siteConfig.social.googleBusinessProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 underline-offset-2 hover:text-navy hover:underline"
+            >
+              <span className="text-amber-dark" aria-hidden>★</span>
+              <span>
+                <strong className="text-navy">{siteConfig.googleRating.value}</strong> on Google ·{" "}
+                {siteConfig.googleRating.count} patient reviews
+              </span>
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );

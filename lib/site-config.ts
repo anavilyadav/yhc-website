@@ -67,6 +67,11 @@ export const siteConfig = {
       slug: "dr-anavil-yadav",
     },
   },
+  // Website audit P3-05 (2026-12-18): real Google rating, shown as plain
+  // text linking to the live profile. Bajaj Nagar GBP had 743 reviews at
+  // 4.7 on 2026-12-17. Update by hand when it changes. Never add
+  // self-serving review schema for it (Google doesn't allow that).
+  googleRating: { value: "4.7", count: "740+" },
   stats: [
     { value: "35+", label: "Years of Trusted Practice" },
     { value: "1,00,000+", label: "Patients Treated" },

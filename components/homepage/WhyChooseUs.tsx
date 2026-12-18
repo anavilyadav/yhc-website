@@ -4,8 +4,8 @@ const features = [
     text: "Dr T P Yadav has practised classical homeopathy since the early 1990s. Three decades of continuous clinical experience means he has seen — and treated — cases that most homeopaths never encounter.",
   },
   {
-    title: "The Same Two Doctors — Every Single Visit",
-    text: "Some clinics grow by adding more branches and more staff you've never met. We didn't. In 35 years, Yadav Homeo Clinic has been led by exactly two doctors — Dr T P Yadav and Dr Anavil Yadav — and one of them personally sees every patient, every time. No rotating panel. No handoff to a 'research team' instead of the doctor you chose.",
+    title: "Two Generations of Doctors — Personally Involved in Your Case",
+    text: "Dr T P Yadav founded Yadav Homeo Clinic in 1991. Dr Anavil Yadav joined the clinic in 2010 and today leads it alongside him. Every case is overseen by one of them, supported by our own team of trained homeopaths — not an anonymous panel you never meet.",
   },
   {
     title: "We Treat What Others Call Incurable",
@@ -20,8 +20,8 @@ const features = [
     text: "Over 5,000 children with autism, Down syndrome, cerebral palsy and developmental conditions have been treated at our clinic. This is our deepest commitment and our proudest achievement.",
   },
   {
-    title: "Zero Side Effects — Safe for Everyone",
-    text: "Homeopathic medicines in the dilutions used in classical prescribing are free from pharmacological side effects. Some patients experience a brief healing aggravation — a temporary worsening before improvement — which is not a side effect but a sign of remedy response.",
+    title: "Gentle Medicines — Minimal Side Effects",
+    text: "Classical homeopathic medicines are gentle and generally well tolerated at every age, with minimal side effects. A few patients notice a brief, temporary flare-up at the start of treatment — we monitor this closely at every follow-up.",
   },
   {
     title: "Online Consultations — Worldwide",
