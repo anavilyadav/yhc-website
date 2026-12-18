@@ -3,6 +3,8 @@ import { UNIVERSAL_TIPS, DIET_MISCONCEPTIONS } from "@/lib/content/diet-lifestyl
 import { ConditionTabs } from "@/components/diet-lifestyle/ConditionTabs";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { WhatsAppIcon, InfoIcon } from "@/components/shared/icons";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const pageUrl = `${siteConfig.url}/diet-lifestyle-guide`;
 
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 export default function DietLifestyleGuidePage() {
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Diet & Lifestyle Guide", path: "/diet-lifestyle-guide" }])} />
       <section className="bg-cream-bg px-5 py-14 md:py-18">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-amber-dark">

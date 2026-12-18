@@ -3,7 +3,7 @@ import { Lora, Work_Sans } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/site/SiteChrome";
 import CookieConsentGate from "@/components/site/CookieConsentGate";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getClinicLocations } from "@/lib/data/contact";
 
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   // meta keywords removed (Techeve audit, item #21) — Google has ignored
   // this tag since 2009, and it was identical on every page anyway.
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: "Best Homeopathy Doctor in Jaipur | Yadav Homeo Clinic",
     description:
       "Jaipur's most trusted homeopathy clinic for chronic, genetic & autoimmune diseases. 35+ years. 1 lakh+ patients treated.",

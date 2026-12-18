@@ -5,7 +5,9 @@ import { PageVideo } from "@/components/shared/PageVideo";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const revalidate = 3600;
 
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
     "Honest, experience-based articles on vitiligo, autism, kidney disease and classical homeopathy from Dr Anavil Yadav, Yadav Homeo Clinic, Jaipur.",
   alternates: { canonical: `${siteConfig.url}/blog` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: "Blog | Yadav Homeo Clinic",
     description:
       "Honest, experience-based articles on vitiligo, autism, kidney disease and classical homeopathy from Dr Anavil Yadav.",
@@ -32,6 +35,7 @@ export default async function BlogIndexPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Blog", path: "/blog" }])} />
       <section className="bg-navy px-5 py-14 text-center md:py-20">
         <div className="mx-auto max-w-3xl">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-amber">

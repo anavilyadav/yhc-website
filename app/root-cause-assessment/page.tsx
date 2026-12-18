@@ -1,14 +1,28 @@
 import type { Metadata } from "next";
 import { RootCauseAssessment } from "@/components/assessment/RootCauseAssessment";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 
 const pageUrl = `${siteConfig.url}/root-cause-assessment`;
 
+const shareTitle = `Root Cause Assessment — Find What's Behind Your Condition | ${siteConfig.name}`;
+const shareDescription =
+  "A short, guided assessment to help you understand your condition before your consultation with Dr Anavil Yadav and Dr T P Yadav. Not a diagnosis — just a helpful first step.";
+
 export const metadata: Metadata = {
-  title: { absolute: `Root Cause Assessment — Find What's Behind Your Condition | ${siteConfig.name}` },
-  description:
-    "A short, guided assessment to help you understand your condition before your consultation with Dr Anavil Yadav and Dr T P Yadav. Not a diagnosis — just a helpful first step.",
+  title: { absolute: shareTitle },
+  description: shareDescription,
   alternates: { canonical: pageUrl },
+  // Audit P2-02: without its own openGraph this page shared the homepage
+  // title on WhatsApp/Facebook.
+  openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
+    title: shareTitle,
+    description: shareDescription,
+    url: pageUrl,
+    siteName: siteConfig.name,
+    locale: "en_IN",
+    type: "website",
+  },
   robots: { index: false, follow: true },
 };
 

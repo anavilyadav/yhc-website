@@ -91,6 +91,20 @@ export const siteConfig = {
  * clinic number. Pass a condition name to personalise the message per
  * page/card.
  */
+/**
+ * Default share card (audit P2-01, 2026-12-18): WhatsApp/Facebook showed
+ * no picture for most pages because any page that sets its own openGraph
+ * replaces the root one, image included. Every page's openGraph now lists
+ * this image. The file is app/opengraph-image.png (1200x630, both doctors
+ * named, per the co-branding rule).
+ */
+export const DEFAULT_SHARE_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Yadav Homeo Clinic, Jaipur: Dr T P Yadav and Dr Anavil Yadav, classical homeopathy since 1991",
+};
+
 export function whatsappLink(message?: string): string {
   return whatsappLinkTo(siteConfig.phone.whatsappNumber, message);
 }

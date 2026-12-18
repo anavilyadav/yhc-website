@@ -54,7 +54,7 @@ export function ConsultationOptions() {
               <li>Busy professionals who need flexible appointment timing</li>
             </ul>
             <a href="#online-process" className={styles.cardCta}>
-              Fill Online Consultation Form →
+              See How Online Consultation Works →
             </a>
             <p className={styles.cardSecondary}>
               Or WhatsApp your name, condition and city to {siteConfig.phone.display}{" "}

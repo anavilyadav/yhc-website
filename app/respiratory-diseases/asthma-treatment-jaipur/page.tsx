@@ -12,7 +12,7 @@ import RelatedVideosGallery from "@/components/shared/RelatedVideosGallery";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { ASTHMA_PAGE } from "@/lib/content/asthma-content";
 import { buildMedicalWebPageSchema, buildFAQPageSchema } from "@/lib/schema";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { getDoctorBySlug } from "@/lib/supabase/queries/doctors";
 import { getRelatedVideos } from "@/lib/data/related-videos";
 import { SUB_PAGE_VIDEO_TAG } from "@/lib/data/condition-video-tags";
@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   keywords: [page.focusKeyword, ...page.secondaryKeywords],
   alternates: { canonical: `${siteConfig.url}/${page.parentSlug}/${page.slug}` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: page.pageTitle,
     description: page.metaDescription,
     url: `${siteConfig.url}/${page.parentSlug}/${page.slug}`,

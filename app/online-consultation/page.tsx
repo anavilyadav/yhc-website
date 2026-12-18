@@ -10,8 +10,8 @@ import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getDoctorBySlug } from "@/lib/supabase/queries/doctors";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { buildFAQPageSchema } from "@/lib/schema";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { buildFAQPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { CheckIcon, WhatsAppIcon } from "@/components/shared/icons";
 import SectionJumpNav from "@/components/disease-page/SectionJumpNav";
 import { slugify } from "@/lib/utils";
@@ -27,6 +27,7 @@ import {
   onlineConsultationFinalCta,
   onlineConsultationDisclaimer,
 } from "@/lib/content/online-consultation-content";
+import { JsonLd } from "@/components/shared/JsonLd";
 
 export const metadata: Metadata = {
   title: { absolute: onlineConsultationSeo.pageTitle },
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
   keywords: [onlineConsultationSeo.focusKeyword, ...onlineConsultationSeo.secondaryKeywords],
   alternates: { canonical: `${siteConfig.url}/online-consultation` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: onlineConsultationSeo.pageTitle,
     description: onlineConsultationSeo.metaDescription,
     url: `${siteConfig.url}/online-consultation`,
@@ -62,6 +64,7 @@ export default async function OnlineConsultationPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Online Consultation", path: "/online-consultation" }])} />
       <script
         type="application/ld+json"
         suppressHydrationWarning

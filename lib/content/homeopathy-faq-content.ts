@@ -228,7 +228,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "How is online consultation done at Yadav Homeo Clinic?",
         answer:
-          "The online consultation process at Yadav Homeo Clinic: 1) Patient WhatsApps name, condition and city to +91-8949427254. 2) Patient receives a detailed intake form to fill. 3) Patient shares medical reports, photographs (for skin conditions) and investigation results. 4) Patient pays consultation fee via UPI. 5) Doctor conducts a thorough case analysis. 6) Personalised prescription is sent within 24-48 hours via WhatsApp. 7) Follow-up consultations happen every 4-6 weeks. The online service has been running since 2018 and serves patients pan-India and internationally.",
+          "The online consultation process at Yadav Homeo Clinic is the same as in-clinic: 1) The patient shares name, condition and city — by WhatsApp or call to +91-8949427254, or through the website. 2) The patient registers by paying the consultation fee (online via UPI, card or net banking). 3) The full case history is taken on a call, and the patient shares medical reports, photographs (for skin conditions) and investigation results. 4) The doctor studies the case and consults with the patient. 5) Within India, medicines for the consultation period are dispatched — no separate medicine bill; outside India, a prescription is sent. 6) Follow-up consultations happen every 4-6 weeks. The online service has been running since 2018 and serves patients pan-India and internationally.",
       },
       {
         question: "What is the difference between classical and combination homeopathy?",
@@ -243,7 +243,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "How do I book an appointment at Yadav Homeo Clinic?",
         answer:
-          "Three ways: 1) Call +91-8949427254 (Monday-Saturday, 11 AM-8 PM, strictly by appointment). 2) WhatsApp +91-8949427254 with your name, condition and preferred date/time. 3) Fill the appointment form at yadavhomeoclinic.com/appointment/. Our team confirms your slot within a few hours. For online consultations, WhatsApp us to begin.",
+          "Three ways: 1) Call +91-8949427254 (Monday-Saturday, 11 AM-8 PM, strictly by appointment). 2) WhatsApp +91-8949427254 with your name, condition and preferred date/time. 3) Book and pay online at yadavhomeoclinic.com/appointment/. Our team confirms your slot within a few hours. For online consultations, WhatsApp us to begin.",
       },
       {
         question: "What should I bring to my first consultation at Yadav Homeo Clinic?",
@@ -288,7 +288,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "What is the cost of homeopathic medicines?",
         answer:
-          "Homeopathic medicines are among the most affordable medicines available — typically Rs 50 to Rs 300 per bottle depending on the potency and size. They are available at all homeopathic pharmacies across India and can also be ordered online through platforms like 1mg or HealthKart. The consultation fee is separate from medicine cost. We provide complete guidance on sourcing medicines at the time of prescription.",
+          "At Yadav Homeo Clinic, medicines for the full consultation period are given free with your consultation — there is no separate medicine bill, and a consultation bill is available on request. Within India, medicines are dispensed at the clinic or dispatched to your address. For patients outside India we currently send a prescription, because medicine courier isn't possible to every country — our staff will explain the options on a call.",
       },
       {
         question: "Can homeopathic treatment be done during Ramadan or religious fasting?",

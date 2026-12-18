@@ -1,30 +1,30 @@
 import { siteConfig } from "@/lib/site-config";
 import styles from "@/app/appointment/appointment.module.css";
 
+// Audit P0-04 / P0-01 (Dr Anavil, 2026-12-18): there is no online intake
+// form, and medicine is not bought from a pharmacy. The online process is
+// the same as in-clinic: register with full payment -> case history on a
+// call -> the doctor's consultation -> medicine dispatched.
 const STEPS = [
   {
-    title: "Fill Our Detailed Consultation Form",
-    body: "Complete our online patient intake form. This covers your current complaints, full medical history, past treatments tried, family medical history, dietary habits, sleep patterns and emotional health. Please be as detailed as you can — the more we know, the more accurately we can prescribe for you.",
+    title: "Share Your Details",
+    body: "Tell us your name, phone number, the problem and your city — through the details button on this page, or by calling or WhatsApping us. Our team calls you back to explain the process and answer your questions.",
   },
   {
-    title: "Share Your Medical Records With Us",
-    body: `WhatsApp or email all relevant documents to us — blood reports, scan reports, photographs (for skin conditions), previous prescriptions, specialist letters, and any investigations done. Send to WhatsApp: ${siteConfig.phone.display}`,
+    title: "Register by Paying the Consultation Fee",
+    body: "Pay securely online in the pricing section below — by UPI, card or net banking. If the online payment doesn't go through, pay by UPI and WhatsApp us the payment details; for a bank transfer, WhatsApp us and we'll share our current bank details.",
   },
   {
-    title: "Pay the Consultation Fee",
-    body: "Pay securely online in the pricing section below — by card, UPI, or netbanking. Prefer a bank transfer instead? WhatsApp us and we'll share our current bank details directly.",
+    title: "Detailed Case History on a Call",
+    body: `Our team takes your full case history on a call — current complaints, medical history, past treatments, family history, diet, sleep and emotional health. Then WhatsApp or email your blood reports, scans, photographs (for skin conditions) and previous prescriptions to ${siteConfig.phone.display}.`,
   },
   {
-    title: "Dr Anavil / Dr T P Yadav Reviews Your Complete Case",
-    body: "Once we have received your complete information and payment confirmation, the doctor begins a thorough analysis of your case. Every case receives the same attention and depth — regardless of how simple or complex it appears.",
+    title: "Dr Anavil / Dr T P Yadav Consults With You",
+    body: "The doctor studies your complete case and consults with you. If anything needs clarifying, we ask you before prescribing. Every case receives the same attention and depth — regardless of how simple or complex it appears.",
   },
   {
-    title: "Your Personalised Prescription — Within 24 to 48 Hours",
-    body: "You will receive your detailed prescription via WhatsApp or email. This includes: the medicine name and potency, dosage schedule, dietary instructions and restrictions specific to your condition, and clear guidance on what to expect and what to watch for.",
-  },
-  {
-    title: "Source Your Medicines and Start Treatment",
-    body: "Homeopathic medicines are available at any homeopathy pharmacy in your city or town. They can also be ordered online. We will guide you on exactly how to source them if needed. Medicines can typically be obtained within 24 hours of receiving your prescription.",
+    title: "Your Medicines Are Dispatched",
+    body: "Within India, medicines for the full consultation period are dispatched to your address — there is no separate medicine bill. You also get clear instructions on dosage, diet and what to expect. For patients outside India, we send a prescription.",
   },
 ];
 

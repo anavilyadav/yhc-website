@@ -6,9 +6,11 @@ import { PageVideo } from "@/components/shared/PageVideo";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { jaipurLocationSeo, jaipurHero, whyChooseUsJaipur, conditionsTreatedLinks } from "@/lib/content/location-content";
 import { CheckIcon, PhoneIcon } from "@/components/shared/icons";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema, buildClinicSchema } from "@/lib/schema";
 
 export const revalidate = 3600;
 
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
   keywords: [jaipurLocationSeo.focusKeyword, ...jaipurLocationSeo.secondaryKeywords],
   alternates: { canonical: `${siteConfig.url}/homeopathy-doctor-jaipur` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: jaipurLocationSeo.pageTitle,
     description: jaipurLocationSeo.metaDescription,
     url: `${siteConfig.url}/homeopathy-doctor-jaipur`,
@@ -37,6 +40,8 @@ export default async function JaipurLocationPage() {
 
   return (
     <>
+      <JsonLd data={buildClinicSchema()} />
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Homeopathy Doctor in Jaipur", path: "/homeopathy-doctor-jaipur" }])} />
       <section className="bg-navy px-5 py-14 text-center md:py-20">
         <div className="mx-auto max-w-3xl">
           <h1 className="font-serif text-2xl leading-snug text-cream md:text-4xl md:leading-tight">

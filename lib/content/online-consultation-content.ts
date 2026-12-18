@@ -35,8 +35,8 @@ export const honestAnswerSection: DiseasePageSection = {
 
 export const processSteps: { title: string; body: string }[] = [
   {
-    title: "Fill the Detailed Intake Form",
-    body: "Complete our comprehensive online patient form. Cover your main complaint, full history, past treatments, family medical history, current medicines, sleep, diet and emotional patterns. This form takes 15–25 minutes — and it is the foundation of your prescription. The more you share, the more precisely we can prescribe.",
+    title: "Share Your Details, Then Register",
+    body: "Send us your name, problem and city (WhatsApp, call, or the details button on this site) — our team calls you back. You register by paying the consultation fee online. Your full case history — main complaint, past treatments, family history, current medicines, sleep, diet and emotional patterns — is then taken on a call. It is the foundation of your prescription; the more you share, the more precisely we can prescribe.",
   },
   {
     title: "Send Your Medical Reports",
@@ -44,15 +44,15 @@ export const processSteps: { title: string; body: string }[] = [
   },
   {
     title: "Make Payment",
-    body: "Pay securely online on our Appointment page — by card, UPI, or netbanking. Prefer a bank transfer instead? WhatsApp us for details. International patients: payment details shared on WhatsApp.",
+    body: "Pay securely online on our Appointment page — by UPI, card or net banking. If the online payment doesn't go through, pay by UPI and WhatsApp us the details. International patients: please call or WhatsApp our staff to confirm how to pay from your country.",
   },
   {
-    title: "Prescription Delivered",
-    body: "Within 24–48 hours of receiving your complete intake form and reports, your personalised prescription is prepared and sent to you on WhatsApp — with full instructions on potency, dosage, frequency and diet/lifestyle guidance specific to your condition.",
+    title: "The Doctor's Consultation",
+    body: "Once your case history and reports are in, Dr Anavil Yadav or Dr T P Yadav studies your case and consults with you — then gives full instructions on dosage, frequency and diet/lifestyle guidance specific to your condition.",
   },
   {
     title: "Medicine Delivery",
-    body: "Homeopathic medicines can be couriered to any address in India within 3–5 business days. International patients: we guide you to a reliable local source or arrange international courier. We use only quality-assured pharmacies we trust.",
+    body: "Within India, medicines for the full consultation period are couriered to your address within 3–5 business days — there is no separate medicine bill. Outside India, we send a prescription; medicine courier isn't possible to every country, and our staff will explain the options on a call.",
   },
   {
     title: "Follow-up and Support",
@@ -107,17 +107,17 @@ export const onlineConsultationFaqs: DiseasePageFAQ[] = [
   {
     question: "How do I know my prescription will be correct without a physical examination?",
     answer:
-      "Classical homeopathy is based on your symptom totality — which we gather through our detailed intake form and follow-up questions. Physical examination is important in allopathy where treatment depends on clinical signs. In homeopathy, the most important diagnostic information is what you experience and feel — which you can describe perfectly well at a distance. Our online outcomes confirm this.",
+      "Classical homeopathy is based on your symptom totality — which we gather through a detailed case-history call and follow-up questions. Physical examination is important in allopathy where treatment depends on clinical signs. In homeopathy, the most important diagnostic information is what you experience and feel — which you can describe perfectly well at a distance. Our online outcomes confirm this.",
   },
   {
     question: "How long does it take to receive my prescription?",
     answer:
-      "Within 24–48 hours of receiving your complete intake form and all relevant reports. Incomplete submissions delay prescription — please ensure all reports and photographs are sent before expecting the prescription.",
+      "After your case history call and once all relevant reports are in, the doctor consults with you and prescribes — usually within 24–48 hours. Missing reports or photographs delay this, so please send them as soon as you can.",
   },
   {
     question: "Can I consult for my child online?",
     answer:
-      "Yes. Parents complete the intake form on behalf of the child. We ask specific questions about the child's development, symptoms, and behaviour. Children do not need to be present for the consultation.",
+      "Yes. Parents give the case history on behalf of the child. We ask specific questions about the child's development, symptoms, and behaviour. Children do not need to be present for the consultation.",
   },
   {
     question: "I am an NRI. How do I pay?",

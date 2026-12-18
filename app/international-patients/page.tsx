@@ -1,18 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { INTERNATIONAL_PLANS, percentSaved } from "@/lib/data/international-pricing";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import { WhatsAppIcon, GlobeIcon, CheckIcon, InfoIcon } from "@/components/shared/icons";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const pageUrl = `${siteConfig.url}/international-patients`;
 
+const shareTitle = "Homeopathy Consultation for International Patients";
+const shareDescription =
+  "Online homeopathy consultation from anywhere in the world with Dr Anavil Yadav & Dr T P Yadav — video case-taking and a personalised prescription; medicine shipping where available.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Homeopathy Consultation for International Patients" },
-  description:
-    "Online homeopathy consultation from anywhere in the world with Dr Anavil Yadav & Dr T P Yadav — video case-taking and a personalised prescription; medicine shipping where available.",
+  title: { absolute: shareTitle },
+  description: shareDescription,
   alternates: { canonical: pageUrl },
+  // Audit P2-02: without its own openGraph this page shared the homepage
+  // title on WhatsApp/Facebook.
+  openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
+    title: shareTitle,
+    description: shareDescription,
+    url: pageUrl,
+    siteName: siteConfig.name,
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 const COUNTRIES = [
@@ -96,6 +112,7 @@ const FAQS = [
 export default function InternationalPatientsPage() {
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "International Patients", path: "/international-patients" }])} />
       <section className="bg-navy px-5 py-16 text-cream md:py-20">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-amber">

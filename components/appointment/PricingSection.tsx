@@ -73,11 +73,10 @@ export function PricingSection({ plans, doctors = [] }: { plans: PricingPlan[]; 
         </div>
         <div className={styles.medicineNote}>
           <p>
-            <PillIcon className="mr-1 inline-block h-4 w-4 align-text-bottom" /> <strong>Note on Medicine Cost:</strong> Homeopathic medicines
-            are extremely affordable — typically ₹50 to ₹300 per medicine
-            depending on the potency and bottle size. Medicines are NOT
-            included in the consultation fee and are purchased separately
-            from any homeopathy pharmacy.
+            <PillIcon className="mr-1 inline-block h-4 w-4 align-text-bottom" /> <strong>Note on Medicines:</strong> Medicines for the full
+            period of your plan are given free with your consultation — there
+            is no separate medicine bill. A consultation bill is available on
+            request. Patients outside India receive a prescription.
           </p>
         </div>
         {registered.length > 0 && (

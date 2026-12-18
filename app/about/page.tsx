@@ -15,7 +15,9 @@ import { PageVideo } from "@/components/shared/PageVideo";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 // Doctor bios live in Supabase and the doctor edits them via the admin
 // panel — ISR revalidates this page hourly so those edits go live without
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
   description: aboutSeo.description,
   alternates: { canonical: `${siteConfig.url}/about` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: aboutSeo.title,
     description: aboutSeo.description,
     url: `${siteConfig.url}/about`,
@@ -45,6 +48,7 @@ export default async function AboutPage() {
 
   return (
     <main>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "About Us", path: "/about" }])} />
       <PageHero />
       <OurStory />
       <ConsultationDiagram />

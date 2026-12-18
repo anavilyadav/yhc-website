@@ -4,7 +4,7 @@ import { VideoGallery } from "@/components/patient-stories/VideoGallery";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { CheckIcon, WhatsAppIcon } from "@/components/shared/icons";
 import {
   patientStoriesSeo,
@@ -15,6 +15,8 @@ import {
   testimonialDisclaimer,
   patientStoriesFinalCta,
 } from "@/lib/content/patient-stories-content";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: { absolute: patientStoriesSeo.pageTitle },
@@ -22,6 +24,7 @@ export const metadata: Metadata = {
   keywords: [patientStoriesSeo.focusKeyword, ...patientStoriesSeo.secondaryKeywords],
   alternates: { canonical: `${siteConfig.url}/patient-stories` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: patientStoriesSeo.pageTitle,
     description: patientStoriesSeo.metaDescription,
     url: `${siteConfig.url}/patient-stories`,
@@ -39,6 +42,7 @@ export default async function PatientStoriesPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Patient Stories", path: "/patient-stories" }])} />
       <section className="bg-navy px-5 py-14 text-center md:py-20">
         <div className="mx-auto max-w-3xl">
           <h1 className="font-serif text-2xl leading-snug text-cream md:text-4xl md:leading-tight">

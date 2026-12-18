@@ -49,7 +49,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Yadav Homeo Clinic mein consultation fee kitni hai?",
         answer:
-          "Fee same hai — chahe in-clinic ho ya online. New patient (pehli visit, registration + consultation + 1 month medicine): ₹3,500 for 1 month, ₹5,000 for 2 months, ₹7,500 for 3 months. Follow-up patients ke liye: ₹2,500 for 1 month, ₹5,000 for 2 months, ₹7,500 for 3 months. Longer packages same pattern follow karte hain.",
+          "Fee same hai — chahe in-clinic ho ya online. Plan ke poore period ki dawai isi fee mein free milti hai — alag se medicine bill nahi. New patient: ₹3,500 (1 month) se shuru; follow-up: ₹2,500 (1 month) se shuru. Lambe plans mein advance payment discount milta hai. Latest fees appointment page pe hai.",
       },
       {
         question: "Kya online consultation in-clinic jitni effective hai?",
@@ -136,7 +136,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Online payment kaise karein?",
         answer:
-          "UPI ID ya QR code se payment karein (appointment page pe available). Payment ke baad screenshot WhatsApp karein +91-8949427254 apne naam ke saath. International patients ke liye payment options available hain — WhatsApp pe discuss karein. Online consultation ka prescription 24-48 hours mein send kiya jaata hai complete intake form aur reports receive hone ke baad.",
+          "Appointment page pe Razorpay se online payment karein — UPI, card ya net banking. Agar online payment nahi ho paye, to UPI se pay karke details WhatsApp karein +91-8949427254 apne naam ke saath. International patients apne country se payment ka tareeka staff ko call ya WhatsApp karke confirm karein. Payment ke baad case history call pe li jaati hai, phir doctor consultation karte hain.",
       },
       {
         question: "Kya classical homeopathy combination medicines se alag hai?",
@@ -146,7 +146,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "NRI patients kaise online consult book karein?",
         answer:
-          "WhatsApp karein +91-8949427254. Detailed intake form fill karein (link WhatsApp pe milega), medical reports send karein, aur payment discuss karein — international payment options available hain. Consultation entirely asynchronous ya video call pe ho sakti hai aapki preference ke hisaab se. Prescription WhatsApp pe deliver ki jaati hai medicine delivery guidance ke saath — koi Indian address needed nahi.",
+          "WhatsApp ya call karein +91-8949427254. Staff aapko process samjhayega aur aapke country se payment ka tareeka confirm karega. Registration (full payment) ke baad case history call pe li jaati hai, medical reports WhatsApp pe bhejein, aur doctor video call pe consultation karte hain. Abhi international patients ko prescription bheja jaata hai — medicine courier har country mein possible nahi hai, details staff call pe batayega.",
       },
       {
         question: "Kitne patients treat kiye Yadav Homeo Clinic ne?",

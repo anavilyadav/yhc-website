@@ -6,8 +6,8 @@ import { PageVideo } from "@/components/shared/PageVideo";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { siteConfig, whatsappLinkTo } from "@/lib/site-config";
-import { buildJagatpuraClinicSchema } from "@/lib/schema";
+import { siteConfig, whatsappLinkTo, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
+import { buildJagatpuraClinicSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import {
   jagatpuraLocationSeo,
   jagatpuraHero,
@@ -15,6 +15,7 @@ import {
   conditionsTreatedLinks,
 } from "@/lib/content/location-content";
 import { CheckIcon, PhoneIcon } from "@/components/shared/icons";
+import { JsonLd } from "@/components/shared/JsonLd";
 
 export const revalidate = 3600;
 
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   keywords: [jagatpuraLocationSeo.focusKeyword, ...jagatpuraLocationSeo.secondaryKeywords],
   alternates: { canonical: `${siteConfig.url}/homeopathy-clinic-jagatpura-jaipur` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: jagatpuraLocationSeo.pageTitle,
     description: jagatpuraLocationSeo.metaDescription,
     url: `${siteConfig.url}/homeopathy-clinic-jagatpura-jaipur`,
@@ -44,6 +46,7 @@ export default async function JagatpuraLocationPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Jagatpura Clinic", path: "/homeopathy-clinic-jagatpura-jaipur" }])} />
       <script
         type="application/ld+json"
         suppressHydrationWarning

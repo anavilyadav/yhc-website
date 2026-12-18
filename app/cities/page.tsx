@@ -3,6 +3,8 @@ import Link from "next/link";
 import { CITIES, type CityRegion } from "@/lib/data/cities";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/shared/icons";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const pageUrl = `${siteConfig.url}/cities`;
 
@@ -26,6 +28,7 @@ const REGION_ORDER: CityRegion[] = [
 export default function CitiesHubPage() {
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Cities", path: "/cities" }])} />
       <section className="bg-navy px-5 py-14 text-cream md:py-18">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-amber">

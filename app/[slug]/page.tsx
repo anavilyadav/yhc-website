@@ -29,7 +29,7 @@ import { CATEGORY_VIDEO_TAG_CLUSTERS } from "@/lib/data/condition-video-tags";
 import { getPricingPlans } from "@/lib/data/appointment";
 import { getDoctorBySlug, getDoctors } from "@/lib/supabase/queries/doctors";
 import { buildMedicalWebPageSchema, buildFAQPageSchema } from "@/lib/schema";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { RELATED_CONDITIONS, SUB_PAGE_LINKS } from "@/lib/content/related-conditions";
 import { slugify, autoShortenHeading } from "@/lib/utils";
 
@@ -60,6 +60,7 @@ export async function generateMetadata({
     keywords: [page.focusKeyword, ...page.secondaryKeywords],
     alternates: { canonical: pageUrl },
     openGraph: {
+      images: [DEFAULT_SHARE_IMAGE],
       title: page.pageTitle,
       description: page.metaDescription,
       url: pageUrl,

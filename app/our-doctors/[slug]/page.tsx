@@ -9,8 +9,9 @@ import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
 import { doctorProfileExtras } from "@/lib/content/doctor-profiles-content";
-import { buildPhysicianSchemas } from "@/lib/schema";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { buildPhysicianSchemas, buildBreadcrumbSchema } from "@/lib/schema";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
+import { JsonLd } from "@/components/shared/JsonLd";
 
 export const revalidate = 3600;
 
@@ -35,6 +36,7 @@ export async function generateMetadata({
     keywords: [extra.seo.focusKeyword, ...extra.seo.secondaryKeywords],
     alternates: { canonical: pageUrl },
     openGraph: {
+      images: [DEFAULT_SHARE_IMAGE],
       title: extra.seo.pageTitle,
       description: extra.seo.metaDescription,
       url: pageUrl,
@@ -62,6 +64,7 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Our Doctors", path: "/our-doctors" }, { name: doctor.full_name, path: `/our-doctors/${slug}` }])} />
       <script
         type="application/ld+json"
         suppressHydrationWarning

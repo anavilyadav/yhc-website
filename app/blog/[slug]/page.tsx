@@ -4,8 +4,8 @@ import Link from "next/link";
 import { getBlogPost, getAllBlogSlugs, getBlogPosts } from "@/lib/data/blog";
 import { getDoctorBySlug } from "@/lib/supabase/queries/doctors";
 import { getDiseasePage } from "@/lib/data/disease-pages";
-import { buildBlogPostingSchema } from "@/lib/schema";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { buildBlogPostingSchema, buildBreadcrumbSchema } from "@/lib/schema";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/shared/icons";
 import { BlogContent } from "@/components/blog/BlogContent";
 import { AuthorBox } from "@/components/blog/AuthorBox";
@@ -16,6 +16,7 @@ import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
 import DisclaimerBanner from "@/components/disease-page/DisclaimerBanner";
+import { JsonLd } from "@/components/shared/JsonLd";
 
 // Blog content is Supabase-backed (see lib/data/blog.ts) — ISR re-fetches
 // hourly so admin-panel edits go live without a redeploy.
@@ -47,6 +48,7 @@ export async function generateMetadata({
     keywords: [post.focusKeyword, ...post.secondaryKeywords],
     alternates: { canonical: postUrl },
     openGraph: {
+      images: [DEFAULT_SHARE_IMAGE],
       title: post.title,
       description: post.metaDescription,
       url: postUrl,
@@ -79,6 +81,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${slug}` }])} />
       <script
         type="application/ld+json"
         suppressHydrationWarning

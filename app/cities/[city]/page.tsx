@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CITIES, getCityBySlug } from "@/lib/data/cities";
 import { telemedicineComplianceStatement } from "@/lib/content/online-consultation-content";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { WhatsAppIcon, CheckIcon, GlobeIcon } from "@/components/shared/icons";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema, buildFAQPageSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return CITIES.map((c) => ({ city: c.slug }));
@@ -36,6 +38,7 @@ export async function generateMetadata({
     // outputting the homepage's og:title/description/url instead of its
     // own — shared links (WhatsApp, Facebook) previewed the wrong page.
     openGraph: {
+      images: [DEFAULT_SHARE_IMAGE],
       title: pageTitle,
       description: pageDescription,
       url: pageUrl,
@@ -81,7 +84,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     },
     {
       question: `How do I get medicine in ${info.name}?`,
-      answer: `After your consultation, medicine is couriered directly from Jaipur to your ${info.name} address, usually arriving within 3-4 working days. You can also collect from a local homeopathy pharmacy if you prefer, using the prescription we send you.`,
+      answer: `After your consultation, medicines for the full consultation period are couriered from Jaipur to your ${info.name} address, usually arriving within 3-4 working days. Medicine is part of your consultation — there is no separate medicine bill.`,
     },
     {
       question: `Can I visit the Jaipur clinic in person instead?`,
@@ -95,6 +98,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
   return (
     <>
+      {/* Audit P2-04: the FAQ below was visible but not marked up. */}
+      <JsonLd data={buildFAQPageSchema(faqs)} />
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Cities", path: "/cities" }, { name: info.name, path: `/cities/${city}` }])} />
       <section className="bg-navy px-5 py-14 text-cream md:py-18">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-amber">

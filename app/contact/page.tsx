@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import { getClinicLocations } from "@/lib/data/contact";
 import { getPageVideos } from "@/lib/data/videos";
@@ -12,6 +12,7 @@ import { ClinicLocationCard } from "@/components/contact/ClinicLocationCard";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { JsonLd } from "@/components/shared/JsonLd";
 import styles from "./contact.module.css";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 // Clinic details are Supabase-backed so the doctor can update address,
 // timings, or the map embed without a redeploy.
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     canonical: "/contact",
   },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: "Contact Yadav Homeo Clinic | Jaipur Homeopathy",
     description:
       "Two clinic locations in Jaipur, plus online consultations worldwide. Call or WhatsApp +91-8949427254.",
@@ -57,6 +59,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
       {clinicSchemas.map((schema) => (
         <JsonLd data={schema} key={schema.name} />
       ))}
@@ -113,9 +116,9 @@ export default async function ContactPage() {
                 and how to send your reports.
               </li>
               <li>
-                <strong>Step 3:</strong> Fill the consultation form, pay the
-                fee, and your prescription reaches you within 24 to 48
-                hours.
+                <strong>Step 3:</strong> Register by paying the fee, give
+                your case history on a call, and after the doctor&apos;s
+                consultation your medicines are dispatched.
               </li>
             </ol>
             <div className={styles.onlineCtaRow}>

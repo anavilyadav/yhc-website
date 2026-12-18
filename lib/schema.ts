@@ -28,6 +28,10 @@ function socialLinks(): string[] {
   return links;
 }
 
+// Audit P2-03 (2026-12-18): online bookings are paid through Razorpay
+// (UPI, cards, net banking) as well as cash/UPI/bank transfer in clinic.
+const PAYMENT_ACCEPTED = "Cash, UPI, Credit Card, Debit Card, Net Banking, Bank Transfer";
+
 export function buildClinicSchema() {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -51,7 +55,7 @@ export function buildClinicSchema() {
     ],
     priceRange: "₹₹",
     currenciesAccepted: "INR",
-    paymentAccepted: "Cash, UPI, Bank Transfer",
+    paymentAccepted: PAYMENT_ACCEPTED,
     doctor: [{ "@id": founderId }, { "@id": physicianId }],
     // Main (Bajaj Nagar) branch only — confirmed directly by Dr Anavil
     // (chat, 2026-08-29). Strictly appointment-only, closed Sundays; the
@@ -129,7 +133,7 @@ export function buildJagatpuraClinicSchema() {
     ],
     priceRange: "₹₹",
     currenciesAccepted: "INR",
-    paymentAccepted: "Cash, UPI, Bank Transfer",
+    paymentAccepted: PAYMENT_ACCEPTED,
     doctor: [{ "@id": founderId }, { "@id": physicianId }],
     openingHoursSpecification: [
       {
@@ -374,4 +378,23 @@ export function buildPhysicianSchemas() {
   };
 
   return [founder, physician];
+}
+
+/**
+ * Plain BreadcrumbList for pages that aren't MedicalWebPages (audit P2-05,
+ * 2026-12-18: breadcrumbs existed only inside the disease-page schema).
+ * `trail` excludes Home, which is always position 1.
+ */
+export function buildBreadcrumbSchema(trail: { name: string; path: string }[]) {
+  const items = [{ name: "Home", path: "" }, ...trail];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${siteConfig.url}${item.path}`,
+    })),
+  };
 }

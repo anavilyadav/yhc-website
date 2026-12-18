@@ -8,8 +8,8 @@ import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getDoctorBySlug } from "@/lib/supabase/queries/doctors";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { buildFAQPageSchema } from "@/lib/schema";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { buildFAQPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/shared/icons";
 import {
   homeopathyFaqSeo,
@@ -20,6 +20,7 @@ import {
   getConditionFaqSlugs,
 } from "@/lib/content/homeopathy-faq-content";
 import { getDiseasePage } from "@/lib/data/disease-pages";
+import { JsonLd } from "@/components/shared/JsonLd";
 
 export const metadata: Metadata = {
   title: { absolute: homeopathyFaqSeo.pageTitle },
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   keywords: [homeopathyFaqSeo.focusKeyword, ...homeopathyFaqSeo.secondaryKeywords],
   alternates: { canonical: `${siteConfig.url}/homeopathy-faq` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: homeopathyFaqSeo.pageTitle,
     description: homeopathyFaqSeo.metaDescription,
     url: `${siteConfig.url}/homeopathy-faq`,
@@ -57,6 +59,7 @@ export default async function HomeopathyFaqPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Homeopathy FAQ", path: "/homeopathy-faq" }])} />
       <script
         type="application/ld+json"
         suppressHydrationWarning

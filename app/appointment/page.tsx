@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import { getAppointmentFaqs, getPricingPlans } from "@/lib/data/appointment";
 import { getPageVideos } from "@/lib/data/videos";
@@ -18,6 +18,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { MapPinIcon, GlobeIcon, CheckIcon } from "@/components/shared/icons";
 import SectionJumpNav from "@/components/disease-page/SectionJumpNav";
 import styles from "./appointment.module.css";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const jumpNavItems = [
   { id: "choose-consultation", label: "Choose Type" },
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
     canonical: "/appointment",
   },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: "Book Homeopathy Consultation in Jaipur | Yadav Homeo Clinic",
     description:
       "In-clinic at Jaipur or online from anywhere in India & abroad. Call +91-8949427254.",
@@ -70,6 +72,7 @@ export default async function AppointmentPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Appointment", path: "/appointment" }])} />
       <JsonLd data={faqSchema} />
 
       <section className={styles.hero}>

@@ -8,10 +8,19 @@ import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getDoctorBySlug } from "@/lib/supabase/queries/doctors";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { buildFAQPageSchema } from "@/lib/schema";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { buildFAQPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
+import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/shared/icons";
 import { faqSeo, faqHero, faqCategories, faqFinalCta, faqDisclaimer } from "@/lib/content/faq-content";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { getPricingPlans } from "@/lib/data/appointment";
+import { buildFeesFaqAnswer } from "@/lib/fees-faq";
+
+// Re-read pricing (for the fees answer) at most every 5 minutes, so a fee
+// changed in Supabase reaches /faq without a redeploy.
+export const revalidate = 300;
+
+const FEES_QUESTION = "Yadav Homeo Clinic mein consultation fee kitni hai?";
 
 export const metadata: Metadata = {
   title: { absolute: faqSeo.pageTitle },
@@ -19,6 +28,7 @@ export const metadata: Metadata = {
   keywords: [faqSeo.focusKeyword, ...faqSeo.secondaryKeywords],
   alternates: { canonical: `${siteConfig.url}/faq` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: faqSeo.pageTitle,
     description: faqSeo.metaDescription,
     url: `${siteConfig.url}/faq`,
@@ -34,11 +44,19 @@ export default async function FaqPage() {
     getPageVideos("faq"),
     getGalleryPhotos("faq"),
   ]);
-  const allQuestions = faqCategories.flatMap((cat) => cat.questions);
+  const plans = await getPricingPlans();
+  const categories = faqCategories.map((cat) => ({
+    ...cat,
+    questions: cat.questions.map((q) =>
+      q.question === FEES_QUESTION ? { ...q, answer: buildFeesFaqAnswer(plans, q.answer) } : q
+    ),
+  }));
+  const allQuestions = categories.flatMap((cat) => cat.questions);
   const faqPageSchema = buildFAQPageSchema(allQuestions);
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "FAQ", path: "/faq" }])} />
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -80,7 +98,7 @@ export default async function FaqPage() {
 
       <section className="bg-white px-5 py-14">
         <div className="mx-auto max-w-3xl">
-          <FaqSearch categories={faqCategories} />
+          <FaqSearch categories={categories} />
         </div>
       </section>
 

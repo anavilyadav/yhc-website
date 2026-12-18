@@ -21,6 +21,7 @@ import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
 import {
   buildClinicSchema,
+  buildJagatpuraClinicSchema,
   buildPhysicianSchemas,
   buildWebsiteSchema,
   buildSpeakableSchema,
@@ -48,6 +49,9 @@ export default async function HomePage() {
   ]);
 
   const clinicSchema = buildClinicSchema();
+  // Audit P2-03: the homepage schema had no Sunday (Jagatpura) hours —
+  // the Jagatpura branch is its own location node, linked as a branch.
+  const jagatpuraSchema = buildJagatpuraClinicSchema();
   const websiteSchema = buildWebsiteSchema();
   const speakableSchema = buildSpeakableSchema();
   const [founderSchema, physicianSchema] = buildPhysicianSchemas();
@@ -65,6 +69,11 @@ export default async function HomePage() {
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jagatpuraSchema) }}
       />
       <script
         type="application/ld+json"

@@ -6,8 +6,8 @@ import FAQAccordion from "@/components/disease-page/FAQAccordion";
 import { PageVideo } from "@/components/shared/PageVideo";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import RelatedVideosGallery from "@/components/shared/RelatedVideosGallery";
-import { buildFAQPageSchema } from "@/lib/schema";
-import { siteConfig } from "@/lib/site-config";
+import { buildFAQPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { getDiseasePage } from "@/lib/data/disease-pages";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
@@ -18,6 +18,7 @@ import {
   getConditionFaqSlugs,
   homeopathyFaqDisclaimer,
 } from "@/lib/content/homeopathy-faq-content";
+import { JsonLd } from "@/components/shared/JsonLd";
 
 // UW report ch.5/6: splitting the 50-question mega FAQ page into
 // per-condition pages that can each rank for their own searches, instead
@@ -52,6 +53,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: pageUrl },
     openGraph: {
+      images: [DEFAULT_SHARE_IMAGE],
       title,
       description,
       url: pageUrl,
@@ -79,6 +81,7 @@ export default async function ConditionFaqPage({ params }: { params: Promise<{ s
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Homeopathy FAQ", path: "/homeopathy-faq" }, { name: `${page.aboutCondition.name} FAQ`, path: `/homeopathy-faq/${slug}` }])} />
       <script
         type="application/ld+json"
         suppressHydrationWarning

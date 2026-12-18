@@ -5,7 +5,9 @@ import { PageVideo } from "@/components/shared/PageVideo";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
 import { getGalleryPhotos } from "@/lib/data/gallery-photos";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const revalidate = 3600;
 
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
   keywords: ["homeopathy doctor Jaipur"],
   alternates: { canonical: `${siteConfig.url}/our-doctors` },
   openGraph: {
+    images: [DEFAULT_SHARE_IMAGE],
     title: "Our Doctors | Yadav Homeo Clinic",
     description:
       "Meet Dr T P Yadav and Dr Anavil Yadav — two generations of classical homeopathy in Jaipur.",
@@ -35,6 +38,7 @@ export default async function OurDoctorsPage() {
 
   return (
     <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: "Our Doctors", path: "/our-doctors" }])} />
       <section className="bg-navy px-5 py-14 text-center md:py-20">
         <div className="mx-auto max-w-3xl">
           <h1 className="font-serif text-2xl leading-snug text-cream md:text-4xl md:leading-tight">
