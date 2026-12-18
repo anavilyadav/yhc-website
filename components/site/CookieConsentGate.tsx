@@ -59,8 +59,11 @@ export default function CookieConsentGate() {
     <>
       {consent === "accepted" && <GoogleAnalytics />}
 
+      {/* bottom-10 on mobile = sits just above the 40px Call/WhatsApp/Book
+          sticky bar (MobileStickyBar, md:hidden) instead of covering it —
+          audit P2-10. Desktop has no sticky bar, so it stays at the edge. */}
       {hydrated && consent === "pending" && !isAdmin && (
-        <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-amber/30 bg-navy px-5 py-4 text-cream shadow-[0_-4px_16px_rgba(0,0,0,0.25)] print:hidden">
+        <div className="fixed inset-x-0 bottom-10 z-[60] border-t md:bottom-0 border-amber/30 bg-navy px-5 py-4 text-cream shadow-[0_-4px_16px_rgba(0,0,0,0.25)] print:hidden">
           <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[13px] leading-relaxed text-cream/85">
               We use cookies to understand how visitors use this site and improve your experience. No

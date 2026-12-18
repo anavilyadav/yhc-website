@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { whatsappLink } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/shared/icons";
@@ -15,6 +15,19 @@ const SESSION_KEY = "yhc_exit_intent_shown";
  */
 export default function ExitIntentPopup() {
   const [visible, setVisible] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Audit P2-11: Escape closes the popup, and focus moves to Close so
+  // keyboard and screen-reader users land inside the dialog.
+  useEffect(() => {
+    if (!visible) return;
+    closeRef.current?.focus();
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setVisible(false);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [visible]);
 
   useEffect(() => {
     if (sessionStorage.getItem(SESSION_KEY)) return;
@@ -37,17 +50,20 @@ export default function ExitIntentPopup() {
     <div
       role="dialog"
       aria-modal="true"
+      aria-labelledby="exit-intent-title"
       className="fixed inset-0 z-[60] hidden items-center justify-center bg-navy/60 px-5 md:flex"
     >
       <div className="relative max-w-md rounded-sm bg-white p-7 shadow-xl">
         <button
+          ref={closeRef}
+          type="button"
           onClick={() => setVisible(false)}
           aria-label="Close"
           className="absolute right-3 top-3 text-lg text-text-light hover:text-navy"
         >
           ✕
         </button>
-        <h2 className="font-serif text-xl text-navy">Wait — before you leave.</h2>
+        <h2 id="exit-intent-title" className="font-serif text-xl text-navy">Wait — before you leave.</h2>
         <p className="mt-3 text-sm leading-relaxed text-text-mid">
           If you&apos;re unsure whether homeopathy can help your condition, WhatsApp us your
           condition and we&apos;ll reply honestly — no obligation.

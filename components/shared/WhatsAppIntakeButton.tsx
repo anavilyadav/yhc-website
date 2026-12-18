@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { whatsappLink } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
+import { withPageTag } from "@/lib/whatsapp-page-tag";
 import { WhatsAppIcon } from "@/components/shared/icons";
 
 type Kind = "health-check" | "online" | "international";
@@ -75,7 +76,7 @@ export function WhatsAppIntakeButton({
 
   function openWhatsApp(message: string) {
     trackEvent("whatsapp_click", { entry_point: `intake_${kind}` });
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(withPageTag(message, window.location.pathname)), "_blank", "noopener,noreferrer");
     setOpen(false);
   }
 

@@ -11,7 +11,7 @@ const pageUrl = `${siteConfig.url}/international-patients`;
 export const metadata: Metadata = {
   title: { absolute: "Homeopathy Consultation for International Patients" },
   description:
-    "Online homeopathy consultation from anywhere in the world with Dr Anavil Yadav & Dr T P Yadav — video case-taking, medicine shipped internationally.",
+    "Online homeopathy consultation from anywhere in the world with Dr Anavil Yadav & Dr T P Yadav — video case-taking and a personalised prescription; medicine shipping where available.",
   alternates: { canonical: pageUrl },
 };
 
@@ -29,7 +29,7 @@ const COUNTRIES = [
 const JOURNEY_STEPS = [
   {
     title: "Book",
-    body: "WhatsApp us or fill the online consultation form — tell us your condition and country. We confirm your slot, usually within a day.",
+    body: "Share your name, condition and country with us, or WhatsApp us directly. Our staff call you back, register you and confirm your slot, usually within a day.",
   },
   {
     title: "Video Consultation",
@@ -37,15 +37,15 @@ const JOURNEY_STEPS = [
   },
   {
     title: "Prescription",
-    body: "Your personalised remedy is prepared as globules or tablets — never alcohol-based drops, which most countries' postal and courier services restrict for international shipping.",
+    body: "You receive your personalised prescription after the consultation. Where we can ship to your country, the remedy is prepared as globules or tablets — never alcohol-based drops, which most postal and courier services restrict internationally.",
   },
   {
     title: "Payment for Medicine",
-    body: "Medicine cost (separate from the consultation fee) is invoiced after your consultation. Our PayPal/Wise setup is currently being finalised — until it's live, we'll confirm the easiest payment method for your country directly on WhatsApp once your case is confirmed.",
+    body: "If we ship medicine to you, its cost is separate from the consultation fee and invoiced after your consultation. Please call or WhatsApp our staff to confirm how to pay from your country.",
   },
   {
     title: "Delivery",
-    body: "Shipped via India Post International Speed Post or a courier service, with a tracking number shared on WhatsApp.",
+    body: "Medicine courier isn't possible to every country. Where it is, we ship via India Post International Speed Post or a courier service, with a tracking number shared on WhatsApp — our staff will explain the details on a call.",
   },
   {
     title: "Follow-Up",
@@ -106,8 +106,8 @@ export default function InternationalPatientsPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-cream/80">
             Dr Anavil Yadav and Dr T P Yadav consult with patients outside India via video call —
-            the same depth of case-taking as an in-clinic visit, with medicine shipped
-            internationally.
+            the same depth of case-taking as an in-clinic visit, with a personalised prescription.
+            Medicine can be shipped to many (not all) countries — our staff will confirm for yours.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
@@ -174,8 +174,9 @@ export default function InternationalPatientsPage() {
         <div className="mx-auto max-w-4xl">
           <h2 className="font-serif text-xl text-navy md:text-2xl">Medicine Delivery Times</h2>
           <p className="mt-2 text-[14px] text-text-mid">
-            Estimated — customs and local postal handling can occasionally add extra days, so we
-            give a realistic range rather than a fixed promise.
+            For countries we can ship to (our staff will confirm yours). Estimated — customs and local
+            postal handling can occasionally add extra days, so we give a realistic range rather
+            than a fixed promise.
           </p>
           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-amber-dark md:hidden">
             ← Swipe to see delivery estimates →
@@ -274,9 +275,8 @@ export default function InternationalPatientsPage() {
           </div>
           <p className="mt-6 flex items-start gap-1.5 text-[12.5px] italic leading-relaxed text-text-light">
             <InfoIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-dark" />
-            Our PayPal/Wise setup is currently being finalised — until it&apos;s live, the easiest
-            payment method for your country will be confirmed on WhatsApp once your consultation
-            is booked. No consultation fee is ever included in the medicine cost, and no payment
+            Please call or WhatsApp our staff to confirm how to pay from your country — they will
+            guide you through the easiest method once your consultation is booked. No consultation fee is ever included in the medicine cost, and no payment
             is refundable once a consultation has taken place or an annual plan has started.
           </p>
         </div>

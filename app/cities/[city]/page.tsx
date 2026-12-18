@@ -98,7 +98,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <section className="bg-navy px-5 py-14 text-cream md:py-18">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-amber">
-            {info.name}, {info.state} · Online Consultation
+            {info.name === info.state ? info.name : `${info.name}, ${info.state}`} · Online
+            Consultation
           </p>
           <h1 className="mt-3 font-serif text-2xl md:text-4xl">
             Online Homeopathy Consultation for {info.name} Patients
@@ -179,7 +180,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </h2>
           <p className="mt-3 text-[14px] leading-relaxed text-text-mid">
             Some patients travel to Jaipur for a first consultation and continue online
-            afterwards. From {info.name}, that&apos;s approximately{" "}
+            afterwards. From {info.name}, that&apos;s{" "}
             <strong className="text-navy">{info.travelOptions}</strong>{" "}
             <span className="text-text-light">
               (road distance roughly {info.distanceKm.toLocaleString("en-IN")} km — actual travel

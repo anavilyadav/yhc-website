@@ -10,12 +10,16 @@ export function ConditionTabs() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
+      {/* Audit P2-11: aria-pressed tells screen readers which condition is
+          selected (these act as a toggle group that swaps the panel below). */}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a condition">
         {CONDITION_GUIDES.map((g) => (
           <button
             key={g.slug}
             type="button"
             onClick={() => setActive(g.slug)}
+            aria-pressed={active === g.slug}
+            aria-controls="condition-guide-panel"
             className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
               active === g.slug
                 ? "border-amber bg-amber text-navy"
@@ -27,7 +31,11 @@ export function ConditionTabs() {
         ))}
       </div>
 
-      <div className="mt-6 rounded-xl border border-border-amber bg-white p-6 shadow-sm">
+      <div
+        id="condition-guide-panel"
+        aria-live="polite"
+        className="mt-6 rounded-xl border border-border-amber bg-white p-6 shadow-sm"
+      >
         <h3 className="font-serif text-lg text-navy">{guide.label}</h3>
         <p className="mt-2 text-[14px] text-text-mid">{guide.intro}</p>
         <ul className="mt-4 space-y-2">

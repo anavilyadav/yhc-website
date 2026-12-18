@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { forwardToGoogleSheet, sheetTimestamp } from "@/lib/google-sheet";
 
 const KINDS = ["health-check", "online", "international"] as const;
 type Kind = (typeof KINDS)[number];
@@ -15,27 +16,6 @@ interface LeadBody {
   consent?: boolean;
   /** Honeypot — real visitors never see or fill this field. */
   website?: string;
-}
-
-async function forwardToGoogleSheet(row: Record<string, string>): Promise<boolean> {
-  const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
-  if (!url) return false;
-
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...row, secret: process.env.GOOGLE_SHEET_WEBHOOK_SECRET ?? "" }),
-      signal: AbortSignal.timeout(5000),
-      redirect: "follow",
-    });
-    // The Apps Script answers 200 even for a wrong secret, so the body ("ok")
-    // is what actually says the row was appended.
-    return res.ok && (await res.text()).trim() === "ok";
-  } catch (error) {
-    console.error("Google Sheet forward failed:", error instanceof Error ? error.message : error);
-    return false;
-  }
 }
 
 export async function POST(request: Request) {
@@ -90,7 +70,7 @@ export async function POST(request: Request) {
   }
 
   const savedToSheet = await forwardToGoogleSheet({
-    timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+    timestamp: sheetTimestamp(),
     name: row.name,
     phone: row.phone,
     problem: row.problem,

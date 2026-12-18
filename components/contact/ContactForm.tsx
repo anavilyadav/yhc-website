@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
+import Link from "next/link";
+import { isValidInternationalPhone, normalizeIndianMobile } from "@/lib/phone";
 import styles from "@/app/contact/contact.module.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -28,7 +30,31 @@ export function ContactForm() {
       condition: String(formData.get("condition") ?? "").trim(),
       heardFrom: String(formData.get("heardFrom") ?? "") || null,
       message: String(formData.get("message") ?? "").trim() || null,
+      consent: formData.get("consent") === "on",
+      website: String(formData.get("website") ?? ""),
     };
+
+    // Check the basics here first so the patient gets a clear message
+    // without a round trip (the API checks the same things again).
+    const isInternational = payload.consultationType === "Online — International";
+    const problem = !payload.fullName || !payload.phone || !payload.cityCountry || !payload.condition
+      ? "Please fill in your name, phone, city/country and condition."
+      : !payload.consultationType
+        ? "Please choose a consultation type."
+        : isInternational
+          ? !isValidInternationalPhone(payload.phone)
+            ? "Please enter a valid phone number with your country code."
+            : null
+          : !normalizeIndianMobile(payload.phone)
+            ? "Please enter a valid 10-digit mobile number."
+            : null;
+    const finalProblem =
+      problem ?? (payload.consent ? null : "Please tick the box to let us contact you about your enquiry.");
+    if (finalProblem) {
+      setStatus("error");
+      setErrorMessage(finalProblem);
+      return;
+    }
 
     try {
       const res = await fetch("/api/contact", {
@@ -73,7 +99,15 @@ export function ContactForm() {
 
       <div className={styles.field}>
         <label htmlFor="phone">Phone Number*</label>
-        <input id="phone" name="phone" type="tel" required autoComplete="tel" />
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          required
+          autoComplete="tel"
+          inputMode="tel"
+          placeholder="10-digit mobile (with country code if outside India)"
+        />
       </div>
 
       <div className={styles.field}>
@@ -120,6 +154,22 @@ export function ContactForm() {
         <label htmlFor="message">Message / Any specific questions</label>
         <textarea id="message" name="message" />
       </div>
+
+      {/* Honeypot: hidden from people, filled in by bots. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <label className="flex items-start gap-2.5 text-[14px] leading-relaxed text-text-mid">
+        <input name="consent" type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-navy" />
+        <span>
+          I agree that {siteConfig.name} may contact me on this number about my enquiry.{" "}
+          <Link href="/privacy-policy" className="font-semibold text-navy underline underline-offset-2">
+            Privacy Policy
+          </Link>
+        </span>
+      </label>
 
       {status === "error" && errorMessage && (
         <div className={`${styles.formMessage} ${styles.formMessageError}`} role="alert">
