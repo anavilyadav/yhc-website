@@ -238,7 +238,7 @@ const FALLBACK_FAQS: FaqItem[] = [
     sortOrder: 5,
     question: "Can children take homeopathic medicines?",
     answer:
-      "Homeopathy is ideal for children. The medicines are safe from birth, there are no side effects, and children — because their vital force is strong — often respond faster to homeopathic treatment than adults. The tiny sweet pills are easy to give to even very young children.",
+      "Homeopathy is ideal for children. The medicines can be given from birth, they are gentle with minimal side effects, and children — because their vital force is strong — often respond faster to homeopathic treatment than adults. The tiny sweet pills are easy to give to even very young children.",
   },
   {
     id: "faq-6",

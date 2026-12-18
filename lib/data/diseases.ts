@@ -116,7 +116,7 @@ const DISEASE_SEED: Disease[] = [
     slug: "mental-health",
     title: "Mental Health",
     description:
-      "Anxiety, Depression, OCD, Insomnia — managed safely with homeopathy. No side effects. No dependency. No dulling of the mind.",
+      "Anxiety, Depression, OCD, Insomnia — managed gently with homeopathy. Minimal side effects. No dependency. No dulling of the mind.",
     is_specialty: false,
     display_order: 14,
   },

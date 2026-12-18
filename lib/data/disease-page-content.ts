@@ -80,10 +80,10 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
         ],
         list: [
           "Halting of spread — stopping new patches from appearing. This is the most consistent outcome, seen in the majority of patients who complete a full course of treatment.",
-          "Repigmentation — visible return of pigment to existing patches. Typically begins as small brown dots (pigment islands) inside the white area, which gradually coalesce and spread inward. Seen in approximately 40 to 60 percent of patients who complete 12+ months of treatment.",
+          "Repigmentation — visible return of pigment to existing patches. Typically begins as small brown dots (pigment islands) inside the white area, which gradually coalesce and spread inward. Many patients see this; how much depends on the age, site and spread of the vitiligo.",
           "Complete or near-complete clearance — seen in a smaller subset of patients, particularly those with early-stage vitiligo on the face and trunk. These cases are genuinely life-changing and some of the most rewarding in our practice.",
         ],
-        note: "Cases with the best response: early stage (under 5 years), actively spreading patches, face and trunk involvement, younger patients with otherwise good health. Cases with more limited response: long-standing stable patches, tip-of-finger or lip involvement, patients with multiple other autoimmune conditions. We will give you an honest assessment of your specific case at the first consultation.",
+        note: "Cases with the best response: recent-onset vitiligo, actively spreading patches, face and trunk involvement, younger patients with otherwise good health. Cases with more limited response: long-standing stable patches, tip-of-finger or lip involvement, patients with multiple other autoimmune conditions. We will give you an honest assessment of your specific case at the first consultation.",
       },
       {
         heading: "Psoriasis — Clearing the Skin Without Suppressing the Immune System",
@@ -164,7 +164,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       {
         factor: "Side effects",
         conventional: "Skin thinning, rebound flares, long-term steroid dependency in many cases",
-        homeopathy: "Free from pharmacological side effects at classical dilutions; occasional brief healing aggravation",
+        homeopathy: "Gentle, with minimal side effects at classical dilutions; occasional brief healing aggravation",
       },
       {
         factor: "Duration",
@@ -352,7 +352,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       {
         factor: "Side effects",
         conventional: "Increased infection risk; organ function monitoring required with long-term immunosuppression",
-        homeopathy: "Free from pharmacological side effects at classical dilutions",
+        homeopathy: "Gentle, with minimal side effects at classical dilutions",
       },
       {
         factor: "Monitoring",
@@ -730,7 +730,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       {
         factor: "Side effects",
         conventional: "Dialysis carries its own burden; some medications affect kidney function long-term",
-        homeopathy: "Free from pharmacological side effects; never a substitute for dialysis when medically indicated",
+        homeopathy: "Gentle, with minimal side effects; never a substitute for dialysis when medically indicated",
       },
       {
         factor: "Monitoring",
@@ -1136,7 +1136,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       {
         factor: "Side effects",
         conventional: "Sleep and behaviour medications can cause sedation, weight gain or dependency",
-        homeopathy: "Free from pharmacological side effects; supports, never replaces, existing therapy",
+        homeopathy: "Gentle, with minimal side effects; supports, never replaces, existing therapy",
       },
       {
         factor: "Duration",
@@ -1410,7 +1410,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       subheadline:
         "You have watched your child go through tonsillitis surgery discussions, long antibiotic courses that leave them tired, or allergy medications they may need for years. You are not wrong to want something different. Children respond to correctly prescribed constitutional homeopathy with a speed and depth that consistently surprises even experienced practitioners — because their immune systems are still developing and respond powerfully to the right support. At Yadav Homeo Clinic, we have been treating children since 1991. Their recoveries are among the most joyful work we do.",
       trustLine:
-        "Children Treated From Birth | 35+ Years Paediatric Homeopathy | No Side Effects on Developing Immune System | Online Consultation Available",
+        "Children Treated From Birth | 35+ Years Paediatric Homeopathy | Gentle on Young Children — Minimal Side Effects | Online Consultation Available",
     },
     conditionsIntro:
       "We treat a full range of childhood health concerns — from recurring infections to developmental and behavioural conditions:",
@@ -1442,7 +1442,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
         paragraphs: [
           "Every parent worries about giving their child strong medicines — especially repeatedly. Antibiotics for every infection. Antihistamines for every allergy. Steroids for every asthma attack. Each time, the medicine works — and each time, the illness returns. Sometimes sooner. Sometimes worse. Parents begin to feel they are managing a cycle, not treating a problem.",
           "This is exactly where constitutional homeopathy makes its most important contribution to child health. Children have a naturally strong vital force — their bodies want to heal, and they respond faster and more deeply to homeopathic treatment than most adults. A child with recurrent tonsillitis who might otherwise need surgery often becomes completely infection-free within 6 to 12 months of constitutional treatment. A child with chronic eczema who has been on steroid creams since infancy begins to develop genuinely healthy skin. A child with chronic allergies who was on daily antihistamines starts reacting less to previously triggering substances.",
-          "The medicines themselves are ideal for children — tiny, sweet, dissolving pills that even very young children take willingly. No injections. No bitter syrups. No pharmacological side effects. No risk of antibiotic resistance.",
+          "The medicines themselves are ideal for children — tiny, sweet, dissolving pills that even very young children take willingly. No injections. No bitter syrups. Minimal side effects. No risk of antibiotic resistance.",
         ],
       },
       {
@@ -1704,7 +1704,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       {
         factor: "Side effects",
         conventional: "Weight gain, mood changes and other hormonal medication side effects",
-        homeopathy: "Free from pharmacological side effects",
+        homeopathy: "Gentle, with minimal side effects",
       },
       {
         factor: "Monitoring",
@@ -2375,7 +2375,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
         paragraphs: [
           "We are clear that homeopathy is not a standalone treatment for diabetes, and it does not replace insulin, metformin, or other prescribed antidiabetic medications. Diabetes management requires strict dietary control, regular monitoring, physical activity and appropriate medication — and none of this should be compromised.",
           "What constitutional homeopathic treatment can offer diabetic patients is a meaningful support to their conventional management. In our clinical experience, constitutional treatment has supported improvement in insulin sensitivity in many patients, alongside a reduced inflammatory burden, improved energy and quality of life, and support for the pancreatic function that remains. Many of our diabetic patients who pursue constitutional treatment alongside proper dietary control find their blood sugar management becomes easier and more stable over time.",
-          "For Pre-Diabetes — elevated fasting blood sugar or HbA1c in the pre-diabetic range — constitutional treatment alongside dietary and lifestyle changes offers a genuine opportunity to reverse the progression before full diabetes develops.",
+          "For Pre-Diabetes — elevated fasting blood sugar or HbA1c in the pre-diabetic range — constitutional treatment offers supportive care alongside dietary and lifestyle changes, with sugar reports checked regularly.",
         ],
       },
     ],
@@ -2456,7 +2456,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
     slug: "mental-health",
     pageTitle: "Homeopathy for Mental Health in Jaipur | Yadav Homeo Clinic",
     metaDescription:
-      "Safe, non-habit-forming homeopathic treatment for anxiety, depression, OCD and insomnia in Jaipur. No side effects, no dependency. 35+ years experience.",
+      "Safe, non-habit-forming homeopathic treatment for anxiety, depression, OCD and insomnia in Jaipur. Minimal side effects, no dependency. 35+ years experience.",
     focusKeyword: "homeopathy for anxiety Jaipur",
     secondaryKeywords: [
       "depression homeopathy Jaipur",
@@ -2468,7 +2468,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
     hero: {
       headline: "Your Mind Deserves Healing, Not Just Management",
       subheadline:
-        "Anxiety. Depression. OCD. Insomnia. These are not weaknesses — they are genuine medical conditions that deserve genuine treatment. Homeopathy offers a path that conventional psychiatry cannot: individualised, deeply personal treatment that addresses the root of mental suffering, without dependency, without side effects, and without numbing the person you are.",
+        "Anxiety. Depression. OCD. Insomnia. These are not weaknesses — they are genuine medical conditions that deserve genuine treatment. Homeopathy offers a path that conventional psychiatry cannot: individualised, deeply personal treatment that addresses the root of mental suffering, without dependency, with minimal side effects, and without numbing the person you are.",
     },
     conditionsIntro:
       "We treat a wide range of mild to moderate mental health conditions, always alongside appropriate psychiatric care where needed:",

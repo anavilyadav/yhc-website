@@ -59,7 +59,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: "Yadav Homeo Clinic mein vitiligo ka treatment hota hai?",
         answer:
-          "Haan — vitiligo humari sab se established speciality hai. Dr T P Yadav 1991 se vitiligo cases treat kar rahe hain. Humari clinical experience mein 40-60% patients jo 12+ months complete karte hain unhe visible repigmentation milti hai. Pehla result — spread ka rukna — typically 2-3 mahine mein dikhta hai.",
+          "Haan — vitiligo humari sab se established speciality hai. Dr T P Yadav 1991 se vitiligo cases treat kar rahe hain. Kai patients ke patches mein rang wapas aata dikha hai; kitna — ye vitiligo ki age, jagah aur spread pe depend karta hai. Pehla result — spread ka rukna — typically 2-3 mahine mein dikhta hai.",
       },
       {
         question: "Dr Anavil Yadav ka experience kitna hai?",

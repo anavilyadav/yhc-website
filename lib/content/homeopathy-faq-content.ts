@@ -58,7 +58,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "Are homeopathic medicines safe for newborns and infants?",
         answer:
-          "Yes. Homeopathic medicines are completely safe from birth. At Yadav Homeo Clinic, we treat infants as young as 2-3 weeks for conditions like colic, feeding difficulties and neonatal jaundice. The medicines are dissolved in a small amount of water and given by dropper — completely gentle. There are no side effects at any dose or age.",
+          "Yes. Homeopathic medicines are completely safe from birth. At Yadav Homeo Clinic, we treat infants as young as 2-3 weeks for conditions like colic, feeding difficulties and neonatal jaundice. The medicines are dissolved in a small amount of water and given by dropper — completely gentle. The medicines are generally well tolerated at every age, with minimal side effects; a few children may show a brief, temporary flare at the start, which we monitor.",
       },
       {
         question: "Can homeopathy and Ayurveda be taken together?",
@@ -88,7 +88,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "Can homeopathy treat vitiligo (leucoderma/safed daag)?",
         answer:
-          "Vitiligo is one of the specialities of Yadav Homeo Clinic, Jaipur, with 35+ years of clinical experience. Constitutional homeopathic treatment for vitiligo works by addressing the underlying immune dysregulation that causes melanocyte destruction. Outcomes vary: most patients achieve halting of new patch formation; approximately 40-60% achieve visible repigmentation of existing patches over 12-18 months. Best results in: early-stage vitiligo (under 7 years), face and trunk patches, actively spreading disease. The treatment takes patience — minimum 12 months for meaningful results.",
+          "Vitiligo is one of the specialities of Yadav Homeo Clinic, Jaipur, with 35+ years of clinical experience. Constitutional homeopathic treatment for vitiligo works by addressing the underlying immune dysregulation that causes melanocyte destruction. Outcomes vary: in many patients new patches stop appearing, and many see colour return to existing patches over 12-18 months; how much depends on the age, site and spread of the vitiligo. Best results in: recent-onset vitiligo, face and trunk patches, actively spreading disease. The treatment takes patience — minimum 12 months for meaningful results.",
         conditionSlug: "skin-diseases",
       },
       {
@@ -178,7 +178,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "Can homeopathy treat anxiety and depression?",
         answer:
-          "Constitutional homeopathic treatment is effective for mild to moderate anxiety and depression — the majority of cases. The remedy is selected based on the specific character of the patient's anxiety or depression, their constitutional type and their unique emotional pattern. Results are typically seen within 4-8 weeks of the correctly prescribed remedy. No dependency. No emotional blunting. No side effects. For severe psychiatric conditions — bipolar disorder, psychosis, severe recurrent depression — psychiatric medication must be continued alongside homeopathic treatment and never replaced by it.",
+          "Constitutional homeopathic treatment is effective for mild to moderate anxiety and depression — the majority of cases. The remedy is selected based on the specific character of the patient's anxiety or depression, their constitutional type and their unique emotional pattern. Results are typically seen within 4-8 weeks of the correctly prescribed remedy. No dependency. No emotional blunting. Minimal side effects. For severe psychiatric conditions — bipolar disorder, psychosis, severe recurrent depression — psychiatric medication must be continued alongside homeopathic treatment and never replaced by it.",
         conditionSlug: "mental-health",
       },
       {
@@ -196,7 +196,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "Can homeopathy treat bed-wetting in children?",
         answer:
-          "Nocturnal enuresis (bed-wetting) is one of the conditions where classical homeopathic treatment produces the most consistent and rapid results. Constitutional prescribing based on the child's specific pattern — time of wetting, depth of sleep, constitutional type — achieves significant improvement or complete resolution in most cases within 3-6 months. No side effects, no dependency, no alarm devices needed. One of the most rewarding treatment outcomes in paediatric homeopathic practice.",
+          "Nocturnal enuresis (bed-wetting) is one of the conditions where classical homeopathic treatment produces the most consistent and rapid results. Constitutional prescribing based on the child's specific pattern — time of wetting, depth of sleep, constitutional type — Many children show clear improvement within 3-6 months. Minimal side effects, no dependency, no alarm devices needed. One of the most rewarding treatment outcomes in paediatric homeopathic practice.",
         conditionSlug: "childrens-health",
       },
       {

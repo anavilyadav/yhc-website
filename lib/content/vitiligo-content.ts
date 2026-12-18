@@ -15,7 +15,7 @@ export const VITILIGO_PAGE: DiseaseSubPageContent = {
   parentLabel: "Skin Diseases",
   pageTitle: "Vitiligo Treatment in Jaipur | Yadav Homeo Clinic",
   metaDescription:
-    "Homeopathic vitiligo treatment at Yadav Homeo Clinic, Jaipur — 35+ years, 1000+ cases treated. Repigmentation seen in 40-60% of cases. Book a consultation.",
+    "Homeopathic vitiligo treatment at Yadav Homeo Clinic, Jaipur — 35+ years, 1000+ cases treated. Many patients see colour return to their patches. Book a consultation.",
   focusKeyword: "vitiligo treatment in Jaipur",
   secondaryKeywords: [
     "leucoderma treatment Jaipur",
@@ -29,7 +29,7 @@ export const VITILIGO_PAGE: DiseaseSubPageContent = {
     subheadline:
       "You have watched the white patches appear, spread, and affect parts of your face and body that have changed how you see yourself in the mirror. Three things need to happen: the spread must stop, the immune attack on melanocytes must be addressed, and wherever possible — the pigment must return. That is exactly what 35 years of classical homeopathic treatment at Yadav Homeo Clinic aims to do.",
     trustLine:
-      "35+ Years of Vitiligo Cases | 1000+ Vitiligo Patients Treated | Repigmentation Seen in 40–60% of Cases | Constitutional — No Topical Steroids",
+      "35+ Years of Vitiligo Cases | 1000+ Vitiligo Patients Treated | Colour Return Seen in Many Patients | Constitutional — No Topical Steroids",
   },
   sections: [
     {
@@ -50,7 +50,7 @@ export const VITILIGO_PAGE: DiseaseSubPageContent = {
       listStyle: "stats",
       list: [
         "Halting of Spread — seen in the majority of patients who complete a full course of constitutional treatment. This is the most consistent and reliable outcome. New patches stop appearing. Existing patches stabilise.",
-        "Visible Repigmentation — seen in approximately 40 to 60 percent of patients who complete 12 or more months of treatment. Repigmentation typically begins as small brown pigment dots (called 'pigment islands') appearing inside the white patches, which gradually enlarge and coalesce. It is visible — patients can photograph and track the progress.",
+        "Visible Repigmentation — many patients see colour return to their patches; how much depends on the age, site and spread of the vitiligo. Repigmentation typically begins as small brown pigment dots (called 'pigment islands') appearing inside the white patches, which gradually enlarge and coalesce. It is visible — patients can photograph and track the progress.",
         "Complete or Near-Complete Clearance — seen in a smaller group, typically patients with early-stage vitiligo (under 3 years), actively spreading patches, involvement of the face and trunk, and younger age. These are our most remarkable cases — and they are genuinely life-changing.",
         "Limited Response — some cases respond less dramatically: long-standing patches of more than 10–15 years, patches at fingertips or lips, patients with multiple concurrent autoimmune conditions, or older age with extensive coverage. We will tell you honestly at the first consultation which category your case falls into.",
       ],

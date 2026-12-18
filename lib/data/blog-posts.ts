@@ -20,7 +20,7 @@ export const BLOG_POST_SEED: BlogPost[] = [
     slug: "can-homeopathy-cure-vitiligo",
     title: "Can Homeopathy Cure Vitiligo?",
     metaDescription:
-      "Can vitiligo be cured by homeopathy? An honest, evidence-based answer from Dr Anavil Yadav of Yadav Homeo Clinic — based on 35 years treating vitiligo.",
+      "Can vitiligo be cured by homeopathy? An honest, evidence-based answer from Dr Anavil Yadav of Yadav Homeo Clinic — drawing on the clinic's 35 years of treating vitiligo.",
     focusKeyword: "can homeopathy cure vitiligo",
     secondaryKeywords: [
       "vitiligo homeopathy treatment",
@@ -68,7 +68,7 @@ export const BLOG_POST_SEED: BlogPost[] = [
         ],
         list: [
           "Halting of spread: This is the most consistent outcome. The majority of patients who complete 6 to 12 months of constitutional treatment stop developing new patches. For a patient who has been watching their vitiligo spread steadily for years, this alone is enormously meaningful.",
-          "Repigmentation: Visible return of pigment to existing patches occurs in approximately 40 to 60 percent of patients who complete a full course of treatment. It begins as small brown dots — pigment islands — appearing within the white area, which gradually coalesce and spread inward.",
+          "Repigmentation: Visible return of pigment to existing patches is seen in many patients who complete a full course of treatment; how much depends on the age, site and spread of the vitiligo. It begins as small brown dots — pigment islands — appearing within the white area, which gradually coalesce and spread inward.",
           "Near-complete clearance: Seen in a smaller subset — perhaps 15 to 25 percent — particularly those with early-stage vitiligo on the face and trunk who begin treatment early.",
         ],
       },
@@ -112,7 +112,7 @@ export const BLOG_POST_SEED: BlogPost[] = [
     slug: "homeopathy-for-autism",
     title: "Can Homeopathy Help With Autism?",
     metaDescription:
-      "Can homeopathy help a child with autism? Dr Anavil Yadav of Yadav Homeo Clinic answers honestly, based on 35 years and 5000+ autism cases treated.",
+      "Can homeopathy help a child with autism? Dr Anavil Yadav of Yadav Homeo Clinic answers honestly, drawing on the clinic's 35 years and 5,000+ special children treated.",
     focusKeyword: "homeopathy for autism",
     secondaryKeywords: [
       "homeopathy for autism India",
@@ -182,7 +182,7 @@ export const BLOG_POST_SEED: BlogPost[] = [
       {
         heading: "Should You Try Homeopathy for Your Child?",
         paragraphs: [
-          "If your child has autism and you are looking for something that is safe, has no pharmacological side effects, and could meaningfully improve their quality of life and your family's quality of life — yes, I believe a genuine trial of constitutional homeopathic treatment is worthwhile.",
+          "If your child has autism and you are looking for something that is safe, gentle with minimal side effects, and could meaningfully improve their quality of life and your family's quality of life — yes, I believe a genuine trial of constitutional homeopathic treatment is worthwhile.",
           "Come with realistic expectations, patience, and the understanding that you are supplementing your child's existing care — not replacing it.",
           "We see autism patients in Jaipur and online. Every case receives the same depth of attention and the same individually prescribed treatment.",
         ],
@@ -348,7 +348,7 @@ export const BLOG_POST_SEED: BlogPost[] = [
       {
         heading: "What If You Cannot Come to Jaipur?",
         paragraphs: [
-          "Our online consultation process is designed to be exactly as thorough as an in-person visit. You complete a detailed intake form, share your reports by WhatsApp, pay the fee online, and receive your prescription within 24 to 48 hours. Follow-ups happen online every 4 to 6 weeks.",
+          "Our online consultation process is designed to be exactly as thorough as an in-person visit. You share your details, register by paying the fee online, give your full case history on a call and send your reports by WhatsApp; after the doctor's consultation, your medicines are dispatched. Follow-ups happen online every 4 to 6 weeks.",
           "We have been conducting online consultations since 2018 — patients from every state in India and from over 15 countries have been treated this way with the same quality of care.",
         ],
       },
