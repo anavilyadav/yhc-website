@@ -20,7 +20,7 @@ export function AssessmentTeaser() {
             Not Sure What&apos;s Really Going On?
           </h2>
           <p className="mt-2 max-w-md text-[14px] text-cream/75">
-            5 quick questions to help you understand your condition — under 2 minutes, no
+            6 quick steps to help you understand your condition — under 2 minutes, no
             obligation to book.
           </p>
         </div>

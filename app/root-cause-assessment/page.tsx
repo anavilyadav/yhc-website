@@ -37,7 +37,7 @@ export default function RootCauseAssessmentPage() {
           Find Out What&apos;s Behind Your Condition
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-text-mid">
-          5 quick questions. This is not a diagnosis or a symptom score — just a short, honest
+          6 quick steps. This is not a diagnosis or a symptom score — just a short, honest
           starting point before you talk to Dr Anavil Yadav or Dr T P Yadav.
         </p>
         <div className="mx-auto mt-4 flex max-w-md flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[12.5px] text-text-light">
