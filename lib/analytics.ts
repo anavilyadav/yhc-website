@@ -25,12 +25,23 @@ export function getContactEventSeq(): number {
   return contactEventSeq;
 }
 
+/** One line of a GA4 ecommerce `items` array (begin_checkout / purchase). */
+export interface AnalyticsItem {
+  item_id: string;
+  item_name: string;
+  price?: number;
+  quantity?: number;
+}
+
+/** Event parameter values: plain text, numbers (e.g. `value`) or ecommerce `items`. */
+export type AnalyticsParam = string | number | AnalyticsItem[];
+
 /**
  * Fires a GA4 event if gtag is loaded (i.e. GA_MEASUREMENT_ID is set and
  * the visitor accepted cookies). Safe to call unconditionally from any
  * client component — no-ops otherwise.
  */
-export function trackEvent(name: string, params?: Record<string, string>): void {
+export function trackEvent(name: string, params?: Record<string, AnalyticsParam>): void {
   if (typeof window === "undefined") return;
   if (name === "whatsapp_click" || name === "phone_click") contactEventSeq++;
   if (!window.gtag) return;
