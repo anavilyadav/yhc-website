@@ -327,4 +327,10 @@ export interface DiseaseSubPageContent {
   finalCta: string;
   disclaimer: string;
   aboutCondition: DiseasePageAboutCondition;
+  /** Optional label for the hero "Book" button and the final CTA booking link. Falls back to the shared default when unset. */
+  ctaLabel?: string;
+  /** Optional WhatsApp pre-filled message. Falls back to "Hello, I would like to book a consultation for <condition>." when unset. */
+  whatsappMessage?: string;
+  /** Optional "Related pages" chip strip shown after the content. Only list pages that actually exist. */
+  relatedLinks?: { href: string; label: string }[];
 }
