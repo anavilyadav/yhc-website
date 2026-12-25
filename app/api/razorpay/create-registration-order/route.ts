@@ -74,6 +74,8 @@ export async function POST(request: Request) {
         patientName,
         patientPhone,
         note: "Balance to be paid at clinic (cash or online) after consultation.",
+        // YHC-OS contract §7: tells the clinic app what the payment is for.
+        yhc_for: "Consultation (registration)",
       },
     });
 

@@ -68,6 +68,8 @@ export async function POST(request: Request) {
         patientName,
         patientPhone,
         courierFee: courierFee ? `₹${courierFee}` : "none",
+        // YHC-OS contract §7: tells the clinic app what the payment is for.
+        yhc_for: "Consultation",
       },
     });
 

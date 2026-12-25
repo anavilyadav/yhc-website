@@ -65,6 +65,8 @@ export async function POST(request: Request) {
         // Owner Q10: the parcel's delivery address travels with the order,
         // so it reaches reception with the paid-courier alert (verify route).
         ...addressToNotes(deliveryAddress),
+        // YHC-OS contract §7: tells the clinic app what the payment is for.
+        yhc_for: "Medicine",
       },
     });
 
