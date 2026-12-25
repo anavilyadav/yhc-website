@@ -22,6 +22,9 @@ const productionHost = new URL(siteConfig.url).hostname;
  * always runs on the Node.js runtime, so no `runtime` export is allowed.
  */
 export async function proxy(request: NextRequest) {
+  const vercelAppRedirect = redirectVercelAppToProductionDomain(request);
+  if (vercelAppRedirect) return vercelAppRedirect;
+
   // Case-sensitive on purpose: next.config.ts's redirects() matched this
   // path case-INSENSITIVELY, which meant the real /appointment page
   // (lowercase) was matching its own "/Appointment → /appointment" rule
@@ -41,6 +44,40 @@ export async function proxy(request: NextRequest) {
   }
 
   return response;
+}
+
+/**
+ * The production deployment is also reachable in full at its
+ * *.vercel.app alias (e.g. yhc-website-iota.vercel.app). The noindex
+ * header above keeps it out of search, but visitors and shared links
+ * still land on a second copy of the site. On the PRODUCTION deployment
+ * only, page requests on any *.vercel.app host are sent permanently to
+ * the real domain, same path and query.
+ *
+ * Deliberately left alone:
+ * - preview/development deployments (VERCEL_ENV !== "production"), which
+ *   must keep working on their own *.vercel.app URLs;
+ * - /api/* and anything that isn't GET/HEAD — Razorpay callbacks,
+ *   webhooks, form posts and Server Actions may target the vercel.app
+ *   host, and a redirect would drop or break them.
+ */
+function redirectVercelAppToProductionDomain(request: NextRequest) {
+  if (process.env.VERCEL_ENV !== "production") return null;
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+
+  const { pathname, search } = request.nextUrl;
+  if (pathname === "/api" || pathname.startsWith("/api/")) return null;
+
+  const host = (request.headers.get("host") ?? request.nextUrl.host).toLowerCase().replace(/:\d+$/, "");
+  if (!host.endsWith(".vercel.app")) return null;
+
+  // Fold the legacy /Appointment redirect into the same hop.
+  // Path and query are assigned separately (not new URL(path, base)) so a
+  // path like "//evil.example" can never turn into a different host.
+  const target = new URL(siteConfig.url);
+  target.pathname = pathname === "/Appointment" ? "/appointment" : pathname;
+  target.search = search;
+  return NextResponse.redirect(target, 308);
 }
 
 export const config = {
