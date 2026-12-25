@@ -58,7 +58,7 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "Are homeopathic medicines safe for newborns and infants?",
         answer:
-          "Homeopathic medicines are gentle and are given to children, including infants. Please always tell us your child's age and mention every medicine your child takes, so the doctor can prescribe with the right care.",
+          "Homeopathic medicines are gentle and are given to children, including infants. At Yadav Homeo Clinic, we see infants as young as 2-3 weeks for conditions like colic, feeding difficulties and neonatal jaundice. The medicines are dissolved in a small amount of water and given by dropper. Please always tell us your child's age and mention every medicine your child takes, so the doctor can prescribe with the right care.",
       },
       {
         question: "Can homeopathy and Ayurveda be taken together?",
