@@ -12,9 +12,10 @@ const VALID_CONSULTATION_TYPES: ContactSubmission["consultationType"][] = [
 
 // Audit P0-08 (approved 2026-12-18): the form accepted any phone value,
 // had no consent tick and never reached the Google Sheet. The extra
-// fields below aren't columns in contact_submissions — consent is
-// enforced here (the form can't be sent without it) and the honeypot is
-// only used to drop bots.
+// fields below aren't in ContactSubmission — consent is enforced here
+// (the form can't be sent without it) and saved in the row's consent
+// column (migration 0035, Q18 / audit MI-031); the honeypot is only used
+// to drop bots.
 type ContactBody = Partial<ContactSubmission> & { consent?: boolean; website?: string };
 
 export async function POST(request: Request) {
@@ -103,6 +104,7 @@ export async function POST(request: Request) {
     condition,
     heard_from: body.heardFrom ?? null,
     message: body.message ?? null,
+    consent: true,
   });
 
   if (error) console.error("Failed to save contact submission:", error.message);
