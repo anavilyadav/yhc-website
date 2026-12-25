@@ -84,7 +84,7 @@ export default async function AsthmaPage() {
         <AuthorBox
           doctor={doctor}
           lastReviewed={getReviewDate("/respiratory-diseases/asthma-treatment-jaipur")}
-          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD — Founder, 35+ years of clinical practice.`}
+          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD (Hom) — Founder, 35+ years of clinical practice.`}
         />
       </div>
 

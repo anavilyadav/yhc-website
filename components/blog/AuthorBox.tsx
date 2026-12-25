@@ -21,7 +21,7 @@ export function AuthorBox({
   lastReviewed?: string | null;
   /** Blog posts: the publish date, labelled as such (it is not a review). */
   publishedDate?: string;
-  /** e.g. "Dr T P Yadav, BHMS, MD — Founder, 35+ years of clinical practice." Omitted when not applicable (e.g. Dr T P Yadav's own pages). */
+  /** e.g. "Dr T P Yadav, BHMS, MD (Hom) — Founder, 35+ years of clinical practice." Omitted when not applicable (e.g. Dr T P Yadav's own pages). */
   reviewedBy?: string;
 }) {
   const name = doctor?.full_name ?? siteConfig.doctors.physician.name;

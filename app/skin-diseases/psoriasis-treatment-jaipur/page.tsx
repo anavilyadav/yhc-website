@@ -84,17 +84,23 @@ export default async function PsoriasisPage() {
         <AuthorBox
           doctor={doctor}
           lastReviewed={getReviewDate("/skin-diseases/psoriasis-treatment-jaipur")}
-          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD — Founder, 35+ years of clinical practice.`}
+          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD (Hom) — Founder, 35+ years of clinical practice.`}
         />
       </div>
 
       <ContentSections sections={page.sections} />
 
-      <div className="mx-auto max-w-4xl px-5 pb-2">
+      <div className="mx-auto max-w-4xl space-y-1.5 px-5 pb-2">
         <p className="text-[13px] text-text-mid">
           Looking for other chronic skin conditions we treat — vitiligo, eczema, urticaria?{" "}
           <Link href={`/${page.parentSlug}`} className="font-semibold text-amber-dark hover:text-navy">
             Visit our Skin Diseases page →
+          </Link>
+        </p>
+        <p className="text-[13px] text-text-mid">
+          Questions about other skin problems?{" "}
+          <Link href="/homeopathy-faq/skin-diseases" className="font-semibold text-amber-dark hover:text-navy">
+            Read our Skin Diseases FAQ →
           </Link>
         </p>
       </div>

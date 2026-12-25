@@ -134,7 +134,7 @@ export default async function DiseasePage({ params }: { params: Promise<{ slug: 
         <AuthorBox
           doctor={doctor}
           lastReviewed={getReviewDate(`/${page.slug}`)}
-          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD — Founder, 35+ years of clinical practice.`}
+          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD (Hom) — Founder, 35+ years of clinical practice.`}
         />
       </div>
 

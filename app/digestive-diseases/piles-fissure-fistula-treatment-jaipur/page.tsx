@@ -87,7 +87,7 @@ export default async function PilesFissureFistulaPage() {
         <AuthorBox
           doctor={doctor}
           lastReviewed={getReviewDate("/digestive-diseases/piles-fissure-fistula-treatment-jaipur")}
-          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD — Founder, 35+ years of clinical practice.`}
+          reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD (Hom) — Founder, 35+ years of clinical practice.`}
         />
       </div>
 
