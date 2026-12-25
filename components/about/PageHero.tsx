@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import { aboutHero } from "@/lib/content/about-static-content";
 
-export function PageHero() {
+/** `children` renders under the subheadline (MI-036: the Book/Call/WhatsApp row). */
+export function PageHero({ children }: { children?: ReactNode }) {
   return (
     <section className="bg-cream px-6 py-20 text-center sm:py-28">
       <div className="mx-auto max-w-3xl">
@@ -13,6 +15,7 @@ export function PageHero() {
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-text-mid sm:text-lg">
           {aboutHero.subheadline}
         </p>
+        {children}
       </div>
     </section>
   );

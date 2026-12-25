@@ -12,6 +12,7 @@ import { doctorProfileExtras } from "@/lib/content/doctor-profiles-content";
 import { buildPhysicianSchemas, buildBreadcrumbSchema } from "@/lib/schema";
 import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { PageHeroActions } from "@/components/shared/PageHeroActions";
 
 export const revalidate = 3600;
 
@@ -93,6 +94,13 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
           whatsappLink(extra.ctas[0].whatsappMessage ?? `Hello, I would like to book a consultation with ${doctor.full_name}.`)
         }
         ctaLabel={extra.ctas[0].label.replace(/\s*→$/, "")}
+        topActions={
+          <PageHeroActions
+            tone="light"
+            align="start"
+            whatsappMessage={`Hello, I would like to book a consultation with ${doctor.full_name}.`}
+          />
+        }
       />
 
       <PageVideo videos={videos} />

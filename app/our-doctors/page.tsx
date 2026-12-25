@@ -8,6 +8,7 @@ import { getGalleryPhotos } from "@/lib/data/gallery-photos";
 import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbSchema } from "@/lib/schema";
+import { PageHeroActions } from "@/components/shared/PageHeroActions";
 
 export const revalidate = 3600;
 
@@ -51,6 +52,10 @@ export default async function OurDoctorsPage() {
             Dr Anavil Yadav, who carries that practice into its next chapter — both practise
             strictly in the classical tradition.
           </p>
+          <PageHeroActions
+            className="mt-8"
+            whatsappMessage="Hello, I would like to book a consultation at Yadav Homeo Clinic."
+          />
         </div>
       </section>
 
