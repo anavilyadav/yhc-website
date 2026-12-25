@@ -34,12 +34,15 @@ export default function DiseaseHero({
   return (
     <section className="bg-cream px-5 py-14 md:py-20">
       <div className="mx-auto max-w-4xl text-center">
-        <nav aria-label="Breadcrumb" className="mb-5 text-xs text-text-mid">
-          <Link href="/" className="hover:text-amber-dark">
+        <nav
+          aria-label="Breadcrumb"
+          className="-mt-3.5 mb-1.5 flex flex-wrap items-center justify-center text-xs text-text-mid"
+        >
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-amber-dark">
             Home
           </Link>
           <span className="mx-1.5">/</span>
-          <Link href={breadcrumbParent.href} className="hover:text-amber-dark">
+          <Link href={breadcrumbParent.href} className="inline-flex min-h-11 items-center hover:text-amber-dark">
             {breadcrumbParent.label}
           </Link>
           <span className="mx-1.5">/</span>
@@ -77,7 +80,7 @@ export default function DiseaseHero({
                 href={siteConfig.social.googleBusinessProfile}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-amber-dark underline underline-offset-2 hover:text-navy"
+                className="-my-3 py-3 text-sm font-semibold text-amber-dark underline underline-offset-2 hover:text-navy"
               >
                 Read Patient Reviews on Google
               </a>
@@ -126,9 +129,12 @@ export default function DiseaseHero({
             WhatsApp Us
           </a>
         </div>
-        <p className="mt-3 text-xs text-text-light print:hidden">
+        <p className="mt-4 text-xs text-text-light print:hidden">
           Not in Jaipur?{" "}
-          <Link href="/online-consultation" className="font-semibold text-amber-dark hover:text-navy">
+          <Link
+            href="/online-consultation"
+            className="-my-3.5 inline-block py-3.5 font-semibold text-amber-dark hover:text-navy"
+          >
             Start an online consultation →
           </Link>
         </p>

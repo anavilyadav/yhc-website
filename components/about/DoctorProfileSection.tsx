@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import type { Doctor } from "@/lib/supabase/queries/doctors";
 import { DoctorPhotoFallback } from "@/components/shared/DoctorPhotoFallback";
@@ -16,6 +17,11 @@ interface Props {
    * content across two URLs — teaser mode is the fix.
    */
   variant?: "full" | "teaser";
+  /**
+   * Optional action row shown right under the name/role lines (MI-036:
+   * the profile page's only CTA used to sit at the very end of the bio).
+   */
+  topActions?: ReactNode;
 }
 
 export function DoctorProfileSection({
@@ -24,6 +30,7 @@ export function DoctorProfileSection({
   ctaHref,
   ctaLabel,
   variant = "full",
+  topActions,
 }: Props) {
   const isTeaser = variant === "teaser";
   const bioParagraphs = isTeaser ? doctor.bio_paragraphs.slice(0, 1) : doctor.bio_paragraphs;
@@ -98,6 +105,8 @@ export function DoctorProfileSection({
           {doctor.header_subline && (
             <p className="mt-0.5 text-sm text-text-mid">{doctor.header_subline}</p>
           )}
+
+          {topActions && <div className="mt-6">{topActions}</div>}
 
           <div className="mt-6 space-y-4">
             {bioParagraphs.map((paragraph, i) => (

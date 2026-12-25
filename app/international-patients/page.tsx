@@ -156,7 +156,7 @@ export default function InternationalPatientsPage() {
                 <span className="text-3xl" aria-hidden>
                   {c.flag}
                 </span>
-                <span className="text-[11px] leading-tight text-text-mid">{c.name}</span>
+                <span className="text-xs leading-tight text-text-mid">{c.name}</span>
               </div>
             ))}
           </div>
@@ -245,7 +245,7 @@ export default function InternationalPatientsPage() {
                   className="relative rounded-xl border border-border-amber bg-white p-6 shadow-sm"
                 >
                   {plan.badge && (
-                    <div className="absolute -top-3 left-5 rounded-full bg-amber px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-navy">
+                    <div className="absolute -top-3 left-5 rounded-full bg-amber px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">
                       {plan.badge}
                     </div>
                   )}
@@ -264,7 +264,7 @@ export default function InternationalPatientsPage() {
                     </span>
                   </div>
                   {save !== null && (
-                    <div className="mt-1 inline-block rounded-full bg-green/10 px-2.5 py-1 text-[11px] font-bold text-green">
+                    <div className="mt-1 inline-block rounded-full bg-green/10 px-2.5 py-1 text-xs font-bold text-green">
                       Save {save}% vs. paying month-to-month
                     </div>
                   )}

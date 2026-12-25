@@ -107,7 +107,7 @@ function Timeline({ subsections }: { subsections: NonNullable<DiseasePageSection
                 ))}
               </span>
             )}
-            <span className="text-[10px] font-semibold text-text-light">
+            <span className="text-xs font-semibold text-text-light">
               Stage {i + 1} of {total}
             </span>
           </div>

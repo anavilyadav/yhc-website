@@ -12,6 +12,7 @@ import { doctorProfileExtras } from "@/lib/content/doctor-profiles-content";
 import { buildPhysicianSchemas, buildBreadcrumbSchema } from "@/lib/schema";
 import { siteConfig, whatsappLink, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { PageHeroActions } from "@/components/shared/PageHeroActions";
 
 export const revalidate = 3600;
 
@@ -71,13 +72,13 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <nav aria-label="Breadcrumb" className="bg-cream px-5 pt-6 text-xs text-text-mid">
-        <div className="mx-auto max-w-4xl">
-          <Link href="/" className="hover:text-amber-dark">
+      <nav aria-label="Breadcrumb" className="bg-cream px-5 pt-2.5 text-xs text-text-mid">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center">
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-amber-dark">
             Home
           </Link>
           <span className="mx-1.5">/</span>
-          <Link href="/our-doctors" className="hover:text-amber-dark">
+          <Link href="/our-doctors" className="inline-flex min-h-11 items-center hover:text-amber-dark">
             Our Doctors
           </Link>
           <span className="mx-1.5">/</span>
@@ -93,6 +94,13 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
           whatsappLink(extra.ctas[0].whatsappMessage ?? `Hello, I would like to book a consultation with ${doctor.full_name}.`)
         }
         ctaLabel={extra.ctas[0].label.replace(/\s*→$/, "")}
+        topActions={
+          <PageHeroActions
+            tone="light"
+            align="start"
+            whatsappMessage={`Hello, I would like to book a consultation with ${doctor.full_name}.`}
+          />
+        }
       />
 
       <PageVideo videos={videos} />

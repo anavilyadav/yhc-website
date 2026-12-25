@@ -59,7 +59,7 @@ export function ConsultationDiagram() {
               <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 border-amber bg-cream-bg text-amber-dark">
                 <step.icon className="h-7 w-7" />
               </div>
-              <p className="mt-4 text-[11px] font-bold uppercase tracking-wide text-amber-dark">
+              <p className="mt-4 text-xs font-bold uppercase tracking-wide text-amber-dark">
                 Step {i + 1}
               </p>
               <h3 className="mt-1 font-serif text-base text-navy">{step.title}</h3>

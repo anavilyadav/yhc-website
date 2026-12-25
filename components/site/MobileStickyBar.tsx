@@ -11,7 +11,7 @@ export default function MobileStickyBar() {
       <a
         href={telLink()}
         onClick={() => trackEvent("phone_click", { click_source: "sticky_bar" })}
-        className="flex flex-1 items-center justify-center gap-1.5 bg-navy py-3 text-xs font-bold text-amber-light"
+        className="flex min-h-11 flex-1 items-center justify-center gap-1.5 bg-navy py-3 text-xs font-bold text-amber-light"
       >
         <PhoneIcon className="h-4 w-4" /> Call
       </a>
@@ -20,14 +20,14 @@ export default function MobileStickyBar() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent("whatsapp_click", { entry_point: "sticky_bar" })}
-        className="flex flex-1 items-center justify-center gap-1.5 bg-green py-3 text-xs font-bold text-white"
+        className="flex min-h-11 flex-1 items-center justify-center gap-1.5 bg-green py-3 text-xs font-bold text-white"
       >
         <WhatsAppIcon className="h-4 w-4" /> WhatsApp
       </a>
       <Link
         href="/appointment"
         onClick={() => trackEvent("book_click", { entry_point: "sticky_bar" })}
-        className="flex flex-1 items-center justify-center gap-1.5 bg-amber py-3 text-xs font-bold text-navy"
+        className="flex min-h-11 flex-1 items-center justify-center gap-1.5 bg-amber py-3 text-xs font-bold text-navy"
       >
         <CalendarIcon className="h-4 w-4" /> Book & Pay
       </Link>

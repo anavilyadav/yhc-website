@@ -129,6 +129,18 @@
   color: var(--navy);
 }
 
+/* MI-035: phone / WhatsApp / directions links were ~24 px tall on mobile. */
+.clinicLinkRow {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.clinicLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .clinicAddress {
   font-style: normal;
 }

@@ -45,7 +45,7 @@ export default function HowWeWork() {
               <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-amber font-serif text-sm font-bold text-navy">
                 {i + 1}
               </div>
-              <div className="mb-1 text-[11px] font-bold uppercase tracking-widest text-amber-light">
+              <div className="mb-1 text-xs font-bold uppercase tracking-widest text-amber-light">
                 {step.label}
               </div>
               <h3 className="mb-2 font-serif text-[15px] text-cream">{step.title}</h3>

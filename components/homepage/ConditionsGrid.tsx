@@ -43,7 +43,7 @@ export default function ConditionsGrid({ diseases }: { diseases: Disease[] }) {
               />
               <h3 className="font-serif text-[15px] font-bold text-navy sm:text-base">{disease.title}</h3>
               {disease.is_specialty && (
-                <span className="mt-1.5 inline-block bg-green px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
+                <span className="mt-1.5 inline-block bg-green px-2 py-0.5 text-xs font-bold tracking-wide text-white">
                   SPECIALITY
                 </span>
               )}

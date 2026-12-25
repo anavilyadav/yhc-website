@@ -47,7 +47,7 @@ export default function FinalCTA() {
         </div>
 
         <p className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-sm text-text-mid">
-          <a href={telLink()} className="inline-flex items-center gap-1.5 hover:text-amber-dark">
+          <a href={telLink()} className="inline-flex min-h-11 items-center gap-1.5 hover:text-amber-dark">
             <PhoneIcon className="h-3.5 w-3.5" /> {siteConfig.phone.display}
           </a>
           <span aria-hidden>|</span>

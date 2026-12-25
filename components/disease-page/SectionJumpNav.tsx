@@ -20,7 +20,7 @@ export default function SectionJumpNav({ items }: { items: { id: string; label: 
   return (
     <nav
       aria-label="Jump to section"
-      className="sticky top-16 z-30 overflow-x-auto border-b border-border-amber bg-navy px-4 py-2.5 print:hidden md:top-[104px]"
+      className="sticky top-16 z-30 overflow-x-auto border-b border-border-amber bg-navy px-4 py-1.5 print:hidden md:top-[104px]"
     >
       <ul className="mx-auto flex max-w-4xl list-none gap-2 whitespace-nowrap">
         {items.map((item) => (
@@ -28,7 +28,7 @@ export default function SectionJumpNav({ items }: { items: { id: string; label: 
             <a
               href={`#${item.id}`}
               onClick={() => openTarget(item.id)}
-              className="inline-block rounded-full border border-amber/30 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-cream/80 transition-colors hover:border-amber hover:bg-amber hover:text-navy"
+              className="inline-flex min-h-11 items-center rounded-full border border-amber/30 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-cream/80 transition-colors hover:border-amber hover:bg-amber hover:text-navy"
             >
               {item.label}
             </a>

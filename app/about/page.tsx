@@ -18,6 +18,7 @@ import { getGalleryPhotos } from "@/lib/data/gallery-photos";
 import { siteConfig, DEFAULT_SHARE_IMAGE } from "@/lib/site-config";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbSchema } from "@/lib/schema";
+import { PageHeroActions } from "@/components/shared/PageHeroActions";
 
 // Doctor bios live in Supabase and the doctor edits them via the admin
 // panel — ISR revalidates this page hourly so those edits go live without
@@ -49,7 +50,13 @@ export default async function AboutPage() {
   return (
     <main>
       <JsonLd data={buildBreadcrumbSchema([{ name: "About Us", path: "/about" }])} />
-      <PageHero />
+      <PageHero>
+        <PageHeroActions
+          tone="light"
+          className="mt-8"
+          whatsappMessage="Hello, I would like to book a consultation at Yadav Homeo Clinic."
+        />
+      </PageHero>
       <OurStory />
       <ConsultationDiagram />
       <PageVideo videos={videos} />
