@@ -35,7 +35,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: { absolute: "Book Homeopathy Consultation in Jaipur | Online & In-Clinic" },
   description:
-    "Book your consultation at Yadav Homeo Clinic — in-clinic at Jaipur or online from anywhere in India & abroad. Same-week appointments available.",
+    "Book with Dr T P Yadav & Dr Anavil Yadav at Yadav Homeo Clinic — in-clinic in Jaipur, strictly by appointment, or online across India & abroad. Medicines included.",
   alternates: {
     canonical: "/appointment",
   },
@@ -119,7 +119,7 @@ export default async function AppointmentPage() {
           </span>
           <p className="text-sm leading-relaxed text-navy">
             <span className="font-bold">Our honesty commitment:</span> if after a fair trial of
-            treatment — typically 4 to 6 months — we are not seeing the response we expected, we
+            treatment — typically 6 to 8 months — we are not seeing the response we expected, we
             will tell you clearly and suggest appropriate next steps. We do not keep patients on
             treatment indefinitely without meaningful progress.
           </p>

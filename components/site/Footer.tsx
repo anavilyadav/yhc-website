@@ -208,8 +208,9 @@ export default function Footer({
           <p className="text-[12px] leading-relaxed text-cream/70">
             Medical Disclaimer: Information on this website is for educational purposes only.
             Treatment outcomes vary between individuals. Homeopathic treatment at Yadav Homeo
-            Clinic is provided under qualified medical supervision in accordance with the Drug
-            &amp; Magic Remedies Act 1954 and Telemedicine Practice Guidelines 2020.
+            Clinic is provided by registered homeopathic physicians. Online consultations follow
+            the Telemedicine Practice Guidelines for Homoeopathy (2020) and the NCH Code of Ethics
+            Regulations, 2022.
           </p>
         </div>
 

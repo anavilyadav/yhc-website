@@ -1,10 +1,12 @@
 // Source: dr-anavil-step9-faq-page-schema-2026-07-12.docx.
-// Content is deliberately in Hinglish (Roman-script Hindi/English mix) —
-// the doc frames this page as the replacement for Google Business
-// Profile Q&A (deprecated Nov 2025), feeding Google's "Ask Maps" AI and
-// voice/AI search, which is why this page's register differs from the
-// English-only disease pages and blog posts. Kept verbatim per the doc's
-// own "copy-paste ready" instruction.
+// Originally written in Hinglish. Translated to English on 25 Dec 2026
+// (owner decision Q31), with the approved fact fixes from the Phase 2
+// text-corrections draft (timings, Dr Anavil's 2010/2016 dates, Jagatpura
+// address, what to bring, emergency, photos, courier charge). Answers that
+// carry medical claims still under lawyer review (kidney, migraine,
+// psoriasis, PCOS, thyroid, infertility, stones, genetic) are translated
+// with the same meaning, not reworded; their final wording comes from the
+// claims draft after the lawyer replies.
 
 export interface FaqQuestion {
   question: string;
@@ -47,34 +49,34 @@ export const faqCategories: FaqCategory[] = [
     category: "Fees & Booking",
     questions: [
       {
-        question: "Yadav Homeo Clinic mein consultation fee kitni hai?",
+        question: "What is the consultation fee at Yadav Homeo Clinic?",
         answer:
-          "Fee same hai — chahe in-clinic ho ya online. Plan ke poore period ki dawai isi fee mein free milti hai — alag se medicine bill nahi. New patient: ₹3,500 (1 month) se shuru; follow-up: ₹2,500 (1 month) se shuru. Lambe plans mein advance payment discount milta hai. Latest fees appointment page pe hai.",
+          "The fee is the same in-clinic or online. Medicines for the whole plan period are included free in this fee, with no separate medicine bill. New patients: from ₹3,500 (1 month); follow-up patients: from ₹2,500 (1 month). Longer plans carry an advance-payment discount. For online patients in India, a courier charge is added when we post the medicine (1–2 months ₹200, 3–4 months ₹400, 5–6 months ₹600). International patients currently receive a prescription only. The latest fees are on the appointment page.",
       },
       {
-        question: "Kya online consultation in-clinic jitni effective hai?",
+        question: "Is online consultation as effective as an in-clinic visit?",
         answer:
-          "Haan — classical homeopathic diagnosis physical examination par nahi balki aapki symptoms ki complete picture par based hai, jo online equally accurately gather ki ja sakti hai. Hamari case records mein in-clinic aur online patients ke treatment outcomes mein koi meaningful difference nahi dekhti. Online vitiligo, PCOS, thyroid, kidney disease, migraines, autism sab ke liye equally suitable hai.",
+          "Yes. A classical homeopathic diagnosis is based not on a physical examination but on the complete picture of your symptoms, which can be gathered just as accurately online. Our case records show no meaningful difference in treatment outcomes between in-clinic and online patients. Online consultation is equally suitable for vitiligo, PCOS, thyroid, kidney disease, migraine and autism.",
       },
       {
-        question: "Yadav Homeo Clinic mein vitiligo ka treatment hota hai?",
+        question: "Does Yadav Homeo Clinic treat vitiligo?",
         answer:
-          "Haan — vitiligo humari sab se established speciality hai. Dr T P Yadav 1991 se vitiligo cases treat kar rahe hain. Kai patients ke patches mein rang wapas aata dikha hai; kitna — ye vitiligo ki age, jagah aur spread pe depend karta hai. Pehla result — spread ka rukna — typically 2-3 mahine mein dikhta hai.",
+          "Yes. Vitiligo is our most established area of work. Dr T P Yadav has been treating vitiligo cases since 1991. Many patients have seen colour return in their patches; how much depends on the age, location and spread of the vitiligo. The first result, the spread stopping, is typically seen in 2–3 months.",
       },
       {
-        question: "Dr Anavil Yadav ka experience kitna hai?",
+        question: "How experienced is Dr Anavil Yadav?",
         answer:
-          "Dr Anavil Yadav BHMS qualified hain, 2016 se practice kar rahe hain. Unke paas 10+ saal ka clinical observation experience hai kyunki unhone apne father Dr T P Yadav ke saath unke BHMS studies ke dauran bhi consult kiya. Unka clinical focus chronic, genetic aur autoimmune diseases par hai aur woh Yadav Homeo Clinic ke online consultation program ko lead karte hain.",
+          "Dr Anavil Yadav (BHMS, Reg. 8181) joined Yadav Homeo Clinic in 2010 as an intern, in his first year of BHMS, working alongside Dr T P Yadav. He received his BHMS degree in 2016 and has practised at the clinic full-time since then. His focus is chronic, genetic and autoimmune conditions, and he leads the clinic's online consultations.",
       },
       {
-        question: "Kya homeopathy aur allopathy saath le sakte hain?",
+        question: "Can I take homeopathy and allopathy together?",
         answer:
-          "Haan — absolutely. Hum kisi bhi prescribed medication ko band karne ke liye nahi kehte. Homeopathic constitutional treatment apni existing medicines ke saath chal sakti hai. Jaise conditions respond karti hain, doctors apne medicines ki zaroorat khud reduce hoti dekhte hain — controlled supervision mein. Never stop any prescribed medicine abruptly.",
+          "Yes. We never ask you to stop a prescribed medicine; homeopathic treatment can be taken alongside your current medicines. If your condition improves, any dose reduction is decided by your treating doctor, gradually and under supervision. Never stop a prescribed medicine suddenly.",
       },
       {
-        question: "Yadav Homeo Clinic ki timing kya hai?",
+        question: "What are the timings of Yadav Homeo Clinic?",
         answer:
-          'Both clinics Monday to Saturday open hain. Exact timings confirm karne ke liye please WhatsApp karein +91-8949427254 ya Google Maps pe listing check karein — wahan current hours hamesha updated rehte hain.',
+          "Bajaj Nagar (main clinic): Monday to Saturday, 11 AM to 8 PM; closed on Sunday. Jagatpura clinic: Sundays only, 11 AM to 2 PM. Both clinics are strictly by appointment, with no walk-ins. Online consultations: Monday to Saturday, 11 AM to 8 PM. To book, call or WhatsApp +91-8949427254.",
       },
     ],
   },
@@ -82,51 +84,49 @@ export const faqCategories: FaqCategory[] = [
     category: "Specific Conditions",
     questions: [
       {
-        question: "Kya autism ka homeopathic treatment hota hai?",
+        question: "Is there homeopathic treatment for autism?",
         answer:
-          "Haan. Hamari practice mein 5000+ special children treated hain, autism unme significant portion hai. Constitutional homeopathy autism mein communication, sleep, meltdown frequency aur sensory hypersensitivity mein improvement support kar sakti hai. Yeh additional therapy nahi hai — yeh fundamental constitutional treatment hai jo child ke overall constitutional state ko address karta hai. Results vary aur honesty se assess ki jaati hain pehli consultation mein.",
+          "Yes. More than 5,000 special children have been treated in our practice, and autism is a significant share of them. Constitutional homeopathy can support improvement in communication, sleep, meltdown frequency and sensory sensitivity in autism. It is not an add-on therapy; it is a fundamental constitutional treatment that addresses the child's overall constitutional state. Results vary, and they are assessed honestly at the first consultation.",
       },
       {
-        question: "High creatinine mein homeopathy kab kaam karti hai?",
+        question: "When does homeopathy work for high creatinine?",
         answer:
-          "Homeopathy CKD ke early to moderate stages mein — jab kidney function still significantly present hai — best results deta hai. Humari clinical experience mein creatinine 3 se 8 range mein patients mein consistent improvement dekhte hain regular monitoring ke saath. Dialysis pe already patients mein role supportive hota hai. Labs har 6 weeks pe check kiye jaate hain aur prescription results ke according adjust hoti hai.",
+          "Homeopathy gives its best results in the early to moderate stages of CKD, while significant kidney function is still present. In our clinical experience we see consistent improvement in patients with creatinine in the 3 to 8 range, with regular monitoring. For patients already on dialysis, its role is supportive. Lab reports are checked every 6 weeks and the prescription is adjusted to the results.",
       },
       {
-        question: "Psoriasis ke liye kitna time lagta hai?",
+        question: "How long does psoriasis treatment take?",
         answer:
-          "Psoriasis treatment typically 8 se 14 mahine ki process hai. Pehle 2-3 mahine mein itch aur inflammation mein improvement dikhna shuru hoti hai. Plaque size reduction 4-6 months mein visible hoti hai. Complete clearance — jab milta hai — typically 12+ months treatment ki result hai. Scalp psoriasis typically faster respond karta hai skin psoriasis se. Hum monthly progress track karte hain.",
+          "Psoriasis treatment is typically a process of 8 to 14 months. Itching and inflammation usually start to improve in the first 2–3 months. A reduction in plaque size becomes visible in 4–6 months. Complete clearance, when it happens, typically follows 12 months or more of treatment. Scalp psoriasis typically responds faster than psoriasis on the body. We track progress every month.",
       },
       {
-        question: "PCOS mein homeopathy kab tak kaam karta hai?",
+        question: "How long does homeopathy take to work for PCOS?",
         answer:
-          "PCOS mein initial cycle regularisation typically 3-4 months mein dekhte hain. Complete hormonal balance aur symptom control — weight, facial hair, mood — 6-9 months process hai. Fertility outcomes ke liye timeline case-specific hai aur pehli consultation mein honestly assess ki jaati hai. Homeopathic treatment allopathic hormonal medication ke parallel ya baad mein shuru kiya ja sakta hai.",
+          "In PCOS we typically see the first regularisation of cycles in 3–4 months. Full hormonal balance and symptom control (weight, facial hair, mood) is a 6–9 month process. The timeline for fertility outcomes depends on the case and is assessed honestly at the first consultation. Homeopathic treatment can be started alongside, or after, allopathic hormonal medicines.",
       },
       {
-        // FLAG 9 fix applied (dr-anavil-complete-legal-audit-2026-07-14.docx):
-        // added the "individual results vary" qualifier the audit required.
-        question: "Migraine ke liye permanently theek ho sakta hai?",
+        question: "Can migraine be cured permanently?",
         answer:
-          "Hamari clinical experience mein significant portion migraine patients mein attack frequency dramatically reduce hoti hai — 3-4 per month se 1 per month ya less. Complete cessation possible hai early chronic cases mein. Long-standing migraines of 15+ years mein control likely hai complete elimination se zyada. Triggers identify karke constitutional treatment customise ki jaati hai. Individual results vary significantly — yeh improvement guaranteed nahi hai, har patient ka response alag hota hai based on treatment duration, constitution, aur trigger management.",
+          "In our clinical experience, a significant share of migraine patients see attack frequency reduce dramatically, from 3–4 a month to 1 a month or less. Complete cessation is possible in early chronic cases. In migraines of 15 years or more, control is more likely than complete elimination. Triggers are identified and the constitutional treatment is customised. Individual results vary significantly. This improvement is not guaranteed; every patient responds differently, depending on treatment duration, constitution and trigger management.",
       },
       {
-        question: "Kya thyroid dose homeopathy se kam hoti hai?",
+        question: "Can homeopathy lower my thyroid dose?",
         answer:
-          "Kuch patients mein haan — endocrinologist supervision mein. Constitutional treatment thyroid function ko support karta hai aur kuch patients naturally apni thyroxine requirement reduced feel karte hain. Dose kabhi bhi bina endocrinologist guidance ke reduce mat karo. Hum regular TSH monitoring recommend karte hain aur clinic clear communication maintain karta hai regarding any dose changes.",
+          "In some patients, yes, under an endocrinologist's supervision. Constitutional treatment supports thyroid function, and some patients find their thyroxine requirement naturally reduces. Never reduce your dose without your endocrinologist's guidance. We recommend regular TSH monitoring, and the clinic keeps clear communication about any dose change.",
       },
       {
-        question: "Yadav Homeo Clinic Jagatpura mein bhi hai?",
+        question: "Does Yadav Homeo Clinic have a clinic in Jagatpura?",
         answer:
-          'Haan, Yadav Homeo Clinic ki Jaipur mein do locations hain — main branch aur Jagatpura branch. Exact address aur directions ke liye please WhatsApp karein +91-8949427254 ya Google Maps pe "Yadav Homeo Clinic" search karein.',
+          "Yes. We have two clinics in Jaipur: the main clinic at A-21, Anita Colony, Bajaj Nagar (Monday to Saturday, 11 AM to 8 PM) and the Jagatpura clinic at A-7, Ashish Vihar, Mahal Road, Jagatpura (Sundays only, 11 AM to 2 PM). Both are strictly by appointment. To book at either clinic, call or WhatsApp +91-8949427254.",
       },
       {
-        question: "Pahli consultation mein kya laana padta hai?",
+        question: "What should I bring to my first consultation?",
         answer:
-          "Please laayein: saare blood reports, scan reports aur previous prescriptions; current medicines ki list; bimari ka brief timeline; family medical history. Skin conditions ke liye: natural light mein photos cream lagane se pehle. Kidney patients ke liye: creatinine, urea, eGFR, urine routine reports. Children ke liye: developmental history aur koi therapist reports. Pehli consultation 45-60 minutes hoti hai — jitna zyada share karenge utna accurate prescription milega.",
+          "If you are coming to the clinic, bring these; if you consult online, send them on WhatsApp: all blood and scan reports and previous prescriptions; a list of your current medicines; a short timeline of the illness; your family medical history. Skin conditions: photos in natural light, taken before applying any cream. Kidney patients: creatinine, urea, eGFR and urine routine reports. Children: developmental history and any therapist reports. The case history takes about 45–60 minutes; the more you share, the more accurate the prescription.",
       },
       {
-        question: "Kya bachon ke liye homeopathy safe hai?",
+        question: "Is homeopathy safe for children?",
         answer:
-          "Haan — birth se. Homeopathic medicines standard potencies mein pharmacologically active molecules nahi hote aur koi known side effects nahi hain. Hum infants ko newborn stage se treat karte hain colic, jaundice recovery, eczema ke liye. Children typically adults se faster respond karte hain constitutional homeopathic treatment se.",
+          "We see children from birth. The medicines are gentle and generally well tolerated. A few children show a brief, temporary flare at the start; we monitor this at every follow-up and work alongside your paediatrician.",
       },
     ],
   },
@@ -134,34 +134,34 @@ export const faqCategories: FaqCategory[] = [
     category: "Treatment Process",
     questions: [
       {
-        question: "Online payment kaise karein?",
+        question: "How do I pay online?",
         answer:
-          "Appointment page pe Razorpay se online payment karein — UPI, card ya net banking. Agar online payment nahi ho paye, to UPI se pay karke details WhatsApp karein +91-8949427254 apne naam ke saath. International patients apne country se payment ka tareeka staff ko call ya WhatsApp karke confirm karein. Payment ke baad case history call pe li jaati hai, phir doctor consultation karte hain.",
+          "Pay online on the appointment page through Razorpay: UPI, card or net banking. If the online payment does not go through, pay by UPI and WhatsApp the details with your name to +91-8949427254. International patients should call or WhatsApp our staff to confirm how to pay from their country. After payment, your case history is taken on a call, and then the doctor consults with you.",
       },
       {
-        question: "Kya classical homeopathy combination medicines se alag hai?",
+        question: "Is classical homeopathy different from combination medicines?",
         answer:
-          "Haan — completely different approach. Classical homeopathy mein ek samay mein sirf ek carefully selected constitutional remedy di jaati hai jo poori individual patient ko match karti hai. Combination medicines — ek condition ke liye multiple remedies — ek alag approach hai jo Yadav Homeo Clinic mein use nahi hoti. Classical approach ko deeper, more lasting results ke liye more individualised maana jaata hai. Yeh distinction pehle doctor se select karte waqt puchne layak hai.",
+          "Yes, it is a completely different approach. In classical homeopathy only one carefully selected constitutional remedy is given at a time, matched to the whole individual patient. Combination medicines (several remedies for one condition) are a different approach, and they are not used at Yadav Homeo Clinic. The classical approach is considered more individualised, for deeper and more lasting results. This difference is worth asking about before you choose a doctor.",
       },
       {
-        question: "NRI patients kaise online consult book karein?",
+        question: "How can NRI patients book an online consultation?",
         answer:
-          "WhatsApp ya call karein +91-8949427254. Staff aapko process samjhayega aur aapke country se payment ka tareeka confirm karega. Registration (full payment) ke baad case history call pe li jaati hai, medical reports WhatsApp pe bhejein, aur doctor video call pe consultation karte hain. Abhi international patients ko prescription bheja jaata hai — medicine courier har country mein possible nahi hai, details staff call pe batayega.",
+          "WhatsApp or call +91-8949427254. Our staff will explain the process and confirm how you can pay from your country. After registration (full payment), your case history is taken on a call, you send your medical reports on WhatsApp, and the doctor consults with you by phone or video call. International patients currently receive a prescription; medicine courier is not possible to every country, and our staff will explain the details on a call.",
       },
       {
-        question: "Kitne patients treat kiye Yadav Homeo Clinic ne?",
+        question: "How many patients has Yadav Homeo Clinic treated?",
         answer:
-          "1 lakh se zyada patients 35+ years mein — in mein 5000+ special children shamil hain. Dr T P Yadav ne 1991 mein clinic shuru kiya. Do Jaipur locations aaj available hain in-clinic patients ke liye aur pan-India + international online consultations ke liye.",
+          "More than 1 lakh patients over 35+ years, including more than 5,000 special children. Dr T P Yadav started the clinic in 1991. Today we have two clinics in Jaipur for in-clinic patients, and online consultations across India and abroad.",
       },
       {
-        question: "Kya skin before/after photos dekh sakte hain?",
+        question: "Can I see before/after photos of skin cases?",
         answer:
-          "Haan — patient stories page pe kuch anonymised before/after cases available hain written consent ke saath. Consultation mein hum aapko relevant condition ke similar cases ke records dikhate hain. Photo quality aur available cases time ke saath badh rahe hain jaise hum patient consent documentation system build kar rahe hain.",
+          "There are no before/after photos on the website yet; we only show a patient's photos with their written permission. At your consultation, the doctor will explain our experience with similar cases and what is realistic for you.",
       },
       {
-        question: "Emergency mein consult kaise milega?",
+        question: "How do I get help in an emergency?",
         answer:
-          "Medical emergencies ke liye please nearest emergency facility ya ambulance contact karein — homeopathy acute emergency care nahi hai. Urgent chronic condition worsening ke liye WhatsApp karein +91-8949427254 — daytime mein 30 minute response target hai. Agar aapke existing treatment mein koi sudden change hai please apne treating doctor ko bhi contact karein.",
+          "In a medical emergency, go to the nearest hospital emergency department or call an ambulance (108/112) straight away; homeopathy is not emergency care. If your chronic condition is suddenly getting worse, WhatsApp us on +91-8949427254 during clinic hours (Monday to Saturday, 11 AM to 8 PM). Please also inform your treating doctor.",
       },
     ],
   },
@@ -169,27 +169,24 @@ export const faqCategories: FaqCategory[] = [
     category: "More on Specific Conditions",
     questions: [
       {
-        question: "Kya male infertility ka homeopathic treatment hota hai?",
+        question: "Is there homeopathic treatment for male infertility?",
         answer:
-          "Haan. Low sperm count, poor motility, aur teratozoospermia — yeh sab constitutional homeopathic treatment se respond kar sakte hain. Treatment sperm parameters pe kaam karta hai hormonal balance aur oxidative stress reduce karke. Results typically 3-6 months mein measurable hote hain regular semen analysis se. Privacy poori tarah confidential hai — online consultation available hai.",
+          "Yes. Low sperm count, poor motility and teratozoospermia can all respond to constitutional homeopathic treatment. The treatment works on sperm parameters by improving hormonal balance and reducing oxidative stress. Results are typically measurable in 3–6 months on regular semen analysis. Your privacy is fully protected, and online consultation is available.",
       },
       {
-        question: "Kidney stones ke liye homeopathy kab kaam karti hai?",
+        question: "When does homeopathy work for kidney stones?",
         answer:
-          "Homeopathy recurrent kidney stone formation ko reduce karne mein effective hai. Already formed stones — unhe dissolve karna — limited results deta hai aur depends on stone size aur composition. Prevention aur recurrence reduction hamari main focus hai kidney stone cases mein, along with pain management during acute episodes using homeopathic acute prescribing.",
+          "Homeopathy is effective in reducing recurrent kidney stone formation. Dissolving stones that have already formed gives limited results and depends on the stone's size and composition. Prevention and reducing recurrence are our main focus in kidney stone cases, along with pain management during acute episodes using homeopathic acute prescribing.",
       },
       {
-        question: "Kya genetic diseases mein homeopathy help karti hai?",
+        question: "Does homeopathy help in genetic diseases?",
         answer:
-          "Genetic diseases — Down syndrome, thalassemia, cerebral palsy — ke liye homeopathy ek honest nuanced role play karti hai. Genetic condition itself change nahi hoti lekin constitutional treatment functional improvement support kar sakti hai — better immunity, improved sleep, increased energy, reduction in secondary complications. Hum families se honestly communicate karte hain ki kya realistic expectations hain, kya nahi.",
+          "For genetic conditions such as Down syndrome, thalassemia and cerebral palsy, homeopathy plays an honest, nuanced role. The genetic condition itself does not change, but constitutional treatment can support functional improvement: better immunity, improved sleep, more energy and fewer secondary complications. We tell families honestly what expectations are realistic and what are not.",
       },
       {
-        // Q25 adapted: the source doc links to a psoriasis sub-page that
-        // was never built (only the vitiligo sub-page exists, from STEP7)
-        // — dropped that reference rather than link to a page that 404s.
-        question: "Vitiligo detail mein kahan dekh sakte hain?",
+        question: "Where can I read about vitiligo in detail?",
         answer:
-          "Vitiligo ke detailed page ke liye visit karein: /skin-diseases/vitiligo-treatment-jaipur/ — wahan treatment timeline, honest numbers, aur FAQs available hain. General skin diseases page pe sab conditions ka overview hai: /skin-diseases/",
+          "For the detailed vitiligo page, visit /skin-diseases/vitiligo-treatment-jaipur/. It covers the treatment timeline, honest numbers and FAQs. The general skin diseases page gives an overview of all conditions: /skin-diseases/",
       },
     ],
   },

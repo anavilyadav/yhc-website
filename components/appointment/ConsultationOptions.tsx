@@ -1,4 +1,5 @@
 import { siteConfig, telLink } from "@/lib/site-config";
+import { telemedicineShortStatement } from "@/lib/content/online-consultation-content";
 import { WhatsAppIntakeButton } from "@/components/shared/WhatsAppIntakeButton";
 import styles from "@/app/appointment/appointment.module.css";
 
@@ -62,9 +63,7 @@ export function ConsultationOptions() {
               <WhatsAppIntakeButton kind="online" className={styles.inlineLinkButton}>Start on WhatsApp</WhatsAppIntakeButton>
             </p>
             <p className={styles.cardSecondary}>
-              Online consultations at Yadav Homeo Clinic are conducted in
-              accordance with the Telemedicine Practice Guidelines 2020
-              (NMC/MCI).
+              {telemedicineShortStatement}
             </p>
           </div>
         </div>

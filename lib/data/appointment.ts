@@ -210,91 +210,91 @@ const FALLBACK_FAQS: FaqItem[] = [
     sortOrder: 1,
     question: "How long does the first consultation take?",
     answer:
-      "The first consultation typically takes 45 minutes to 1 hour — sometimes longer for complex cases. Please set aside this time fully. Do not rush. The depth of your first consultation directly determines the accuracy of your prescription and how quickly you respond to treatment.",
+      "Plan for about 45 minutes to 1 hour, sometimes longer for complex cases. A detailed history is the base of a good homeopathic prescription, so please keep this time free and keep your old reports and a list of your current medicines ready.",
   },
   {
     id: "faq-2",
     sortOrder: 2,
-    question: "Do I get a prescription on the same day?",
+    question: "Who takes my case history, and who prescribes?",
     answer:
-      "For in-clinic patients — yes, your prescription is given at the end of the consultation. For online patients — your prescription is sent within 24 to 48 hours of receiving your complete information and payment confirmation.",
+      "Your detailed case history is taken by a homeopathic doctor from our clinical team. Your case is then discussed with Dr T P Yadav or Dr Anavil Yadav, who decide and give your prescription. In every online consultation, Dr T P Yadav or Dr Anavil Yadav also joins your call personally. Every case is overseen by one of the two senior doctors.",
   },
   {
     id: "faq-3",
     sortOrder: 3,
-    question: "Do I need to stop my allopathic medicines before starting homeopathy?",
+    question: "How do I book an appointment?",
     answer:
-      "No. Absolutely not. Never stop any prescribed medication without guidance from your allopathic doctor. Homeopathy works safely alongside conventional medicines. As your condition improves under homeopathic treatment, any reduction in allopathic medicines is done gradually, under medical supervision. We will guide you through this process when the time is appropriate.",
+      "All consultations are strictly by appointment, with no walk-ins. Call or WhatsApp our reception on +91-8949427254 and they will fix your time. Bajaj Nagar clinic: Monday to Saturday, 11 AM to 8 PM (closed on Sunday). Jagatpura clinic: Sunday only, 11 AM to 2 PM. Online consultations are booked the same way.",
   },
   {
     id: "faq-4",
     sortOrder: 4,
-    question: "Is homeopathy safe during pregnancy?",
+    question: "What do I pay, and when?",
     answer:
-      "Yes — constitutional homeopathic medicines are completely safe during pregnancy. In fact, many pregnant patients specifically seek homeopathy because it avoids the risks of chemical medications. However, please always inform us if you are pregnant so we can prescribe with appropriate care.",
+      "Clinic patients pay ₹1,000 first for registration and case-taking. After that you can pay the ₹2,500 consultation together with it, so there is nothing to pay at the clinic; or pay in advance for as many months of treatment as you want (advance plans carry a discount); or pay at the clinic, in cash or online, after your consultation. Online patients pay ₹3,700 in advance (₹3,500 for the first month plus ₹200 courier), and the case starts after payment; you can also choose a longer course. Medicines for your plan period are included in the plan fee. Courier charges within India: 1–2 months of medicine ₹200, 3–4 months ₹400, 5–6 months ₹600; for a longer course, please ask us.",
   },
   {
     id: "faq-5",
     sortOrder: 5,
-    question: "Can children take homeopathic medicines?",
+    question: "When do I get my prescription and medicines?",
     answer:
-      "Homeopathy is ideal for children. The medicines can be given from birth, they are gentle with minimal side effects, and children — because their vital force is strong — often respond faster to homeopathic treatment than adults. The tiny sweet pills are easy to give to even very young children.",
+      "Clinic patients receive their prescription and medicines at the end of the consultation. For online patients, reception gives you a consultation slot within 7 days of payment, and your medicines usually reach you within 7–10 working days after the consultation.",
   },
   {
     id: "faq-6",
     sortOrder: 6,
-    question: "How often do I need to visit or follow up?",
+    question: "I am not in Jaipur. How does online consultation work?",
     answer:
-      "For most chronic conditions, follow-up is every 4 to 6 weeks. At each follow-up we assess your response to the medicine and adjust the prescription accordingly. Between follow-ups, you can contact us on WhatsApp if any significant change or concern arises.",
+      "1) Pay ₹3,700 online, or the amount for a longer course. 2) Reception fixes your call slot within 7 days. 3) A doctor from our clinical team takes your detailed history on a call, and you share your reports and photos on WhatsApp. 4) Dr T P Yadav or Dr Anavil Yadav joins your call, reviews your case and prescribes. 5) Medicines for your plan period are couriered to you within India (courier charges as above). Follow-ups are online. Patients outside India currently receive a prescription; please confirm with our staff whether courier is possible to your country, because every country has its own rules.",
   },
   {
     id: "faq-7",
     sortOrder: 7,
-    question: "How long will the treatment take before I see results?",
+    question: "Can I consult for my child if I am not in Jaipur?",
     answer:
-      "For acute conditions — a sudden cold, fever, colic, acute allergy — correctly prescribed homeopathy works within hours or days. For chronic conditions — diseases that have been present for months or years — results take longer. Most patients see meaningful change within 3 to 4 months. Significant improvement typically comes in 6 to 12 months. We give you an honest timeline based on your specific case at the first consultation.",
+      "Yes. Parents join the call and give the child's history. Please keep the child's reports, and any school or therapist reports, ready to share on WhatsApp. The doctor may ask to see the child on a video call.",
   },
   {
     id: "faq-8",
     sortOrder: 8,
-    question: "I am not in Jaipur. How does online consultation work?",
+    question: "Do I need to stop my allopathic medicines?",
     answer:
-      "Fill our online consultation form, share your medical reports via WhatsApp, pay the fee by UPI, and receive your prescription within 24 to 48 hours. Follow-up is done online every 4 to 6 weeks. Medicines are available at any homeopathy pharmacy in your city or can be ordered online. We have online patients from every state in India and from 15+ countries.",
+      "No. Never stop or reduce any prescribed medicine on your own. Homeopathic treatment can be taken alongside your current medicines. Any change to those medicines must be decided by the doctor who prescribed them.",
   },
   {
     id: "faq-9",
     sortOrder: 9,
-    question: "What is the difference between your two Jaipur clinic locations?",
+    question: "Is homeopathy safe during pregnancy and for small children?",
     answer:
-      "Both clinics — our main branch and our Jagatpura branch — offer the same standard of care and the same constitutional homeopathic approach. The choice of location depends on which is more convenient for you in Jaipur. Please check the timings for each location on our Contact page as they may differ.",
+      "Homeopathic medicines are gentle and are given to pregnant women and to children, including infants. Please always tell us if you are pregnant, planning a pregnancy or breastfeeding, and mention every medicine you take, so the doctor can prescribe with the right care.",
   },
   {
     id: "faq-10",
     sortOrder: 10,
-    question: "Can I consult for my child if I am not in Jaipur?",
+    question: "How often are follow-ups?",
     answer:
-      "Absolutely. Our online consultation process works equally well for paediatric cases including autism, developmental delays and genetic conditions. We ask parents to complete a detailed intake form and also share any school or therapist reports. Video call can be arranged in specific cases where direct observation is helpful.",
+      "For most long-standing conditions, every 4 to 6 weeks. At each follow-up the doctor reviews your progress and adjusts the medicine. Between follow-ups you can WhatsApp us if something important changes.",
   },
   {
     id: "faq-11",
     sortOrder: 11,
-    question: "What if homeopathy does not work for my condition?",
+    question: "How long before I see results?",
     answer:
-      "We are honest from the beginning about what homeopathy can realistically achieve for your specific condition. If after a fair trial of treatment — typically 4 to 6 months — we are not seeing the expected response, we will tell you clearly. We will suggest appropriate next steps and refer you where necessary. We do not keep patients on treatment indefinitely without meaningful progress.",
+      "Recent and acute complaints often settle within days. Long-standing conditions take longer: many patients notice change in 3 to 4 months, and steady improvement usually builds over 6 to 12 months. Every case is different, and the doctor gives you an honest expectation after your first consultation.",
   },
   {
     id: "faq-12",
     sortOrder: 12,
-    question: "Is there a cancellation or rescheduling policy?",
+    question: "What if the treatment does not work for me?",
     answer:
-      "We understand that plans change. If you need to reschedule your appointment, please inform us at least 24 hours in advance via call or WhatsApp so that we can offer your slot to another patient. We will reschedule your appointment at the earliest convenient time.",
+      "We tell you honestly. If, after a fair trial of about 6 to 8 months, we are not seeing the response we expected, we will say so clearly, suggest the next steps and refer you where needed. We do not keep patients on treatment without meaningful progress.",
   },
   {
     id: "faq-13",
     sortOrder: 13,
-    question: "What is your refund policy?",
+    question: "What is your refund and rescheduling policy?",
     answer:
-      "Payments are not refundable — this applies to every plan, whether it's a single month, a multi-month advance-pay package (3, 6, 9 or 12 months), or the ₹1,000 registration-only payment. Please choose the plan and duration that genuinely suits your case before paying; if you're unsure, WhatsApp us first and we'll help you decide.",
+      "Refund: if we cannot give you a consultation slot within 7 days of your payment, you get a full refund. Once your case-taking has started, payments are not refundable. Rescheduling: please tell us at least 24 hours in advance by call or WhatsApp, and reception will give you the next available slot.",
   },
 ];
 

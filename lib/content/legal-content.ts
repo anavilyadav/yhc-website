@@ -130,7 +130,7 @@ export const termsOfUse: LegalPageContent = {
     {
       heading: "5. Payments and Refunds",
       body: [
-        "All consultation, package, and registration payments — whether for a single month, a multi-month advance-pay package, international plans, or the medicine-courier charge — are non-refundable once made. Please confirm the plan, duration, and amount suit your case before paying; WhatsApp us first if you are unsure.",
+        "If we cannot give you a consultation slot within 7 days of your payment, we refund the full amount. Once your case-taking has started, consultation, package and registration payments — whether for a single month or a multi-month advance-pay package — are not refundable. Please confirm the plan, duration and amount suit your case before paying; WhatsApp us first if you are unsure.",
         "Prices are quoted at the time of payment and may change for future bookings without affecting a payment already completed.",
       ],
     },
@@ -173,7 +173,7 @@ export const medicalDisclaimerPage: LegalPageContent = {
       heading: "Important",
       body: [
         "This information does not constitute personalised medical advice and should not be used to self-diagnose or self-treat any health condition. Always consult a qualified healthcare professional before starting, stopping, or changing any treatment.",
-        "Homeopathic treatment described on this website is provided under qualified medical supervision in accordance with the principles of classical homeopathy and the Telemedicine Practice Guidelines 2020 (where applicable to online consultations).",
+        "Homeopathic treatment described on this website is provided by registered homeopathic physicians in accordance with the principles of classical homeopathy; online consultations follow the Telemedicine Practice Guidelines for Homoeopathy (2020) and the NCH Code of Ethics Regulations, 2022.",
       ],
     },
     {
@@ -203,7 +203,7 @@ export const medicalDisclaimerPage: LegalPageContent = {
     {
       heading: "Regulatory Compliance",
       body: [
-        "This clinic operates in accordance with the Drugs and Magic Remedies (Objectionable Advertisements) Act 1954, Consumer Protection Act 2019, Telemedicine Practice Guidelines 2020, and the Digital Personal Data Protection Act 2023.",
+        "This clinic operates in accordance with the National Commission for Homoeopathy Act, 2020 and the NCH (Professional Conduct, Etiquette and Code of Ethics for Practitioners of Homoeopathy) Regulations, 2022; the Telemedicine Practice Guidelines for Homoeopathy (2020); the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954; the Consumer Protection Act, 2019; and the Digital Personal Data Protection Act, 2023.",
       ],
     },
   ],

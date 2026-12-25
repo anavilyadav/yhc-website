@@ -84,7 +84,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     },
     {
       question: `How do I get medicine in ${info.name}?`,
-      answer: `After your consultation, medicines for the full consultation period are couriered from Jaipur to your ${info.name} address, usually arriving within 3-4 working days. Medicine is part of your consultation — there is no separate medicine bill.`,
+      answer: `After your consultation, medicines for the full consultation period are couriered from Jaipur to your ${info.name} address, usually arriving within 7–10 working days. Medicine is part of your consultation — there is no separate medicine bill.`,
     },
     {
       question: `Can I visit the Jaipur clinic in person instead?`,
@@ -172,7 +172,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-text-mid">
             After the consultation, your prescription is prepared and medicine is couriered to
-            your {info.name} address, usually arriving within 3-4 working days. Follow-ups are
+            your {info.name} address, usually arriving within 7–10 working days. Follow-ups are
             scheduled every 4-6 weeks, with WhatsApp support in between for questions about
             dosage or reactions.
           </p>

@@ -1,3 +1,4 @@
+import { getReviewDate } from "@/lib/page-reviews";
 import type { Metadata } from "next";
 import Link from "next/link";
 import DisclaimerBanner from "@/components/disease-page/DisclaimerBanner";
@@ -20,7 +21,7 @@ import { buildFeesFaqAnswer } from "@/lib/fees-faq";
 // changed in Supabase reaches /faq without a redeploy.
 export const revalidate = 300;
 
-const FEES_QUESTION = "Yadav Homeo Clinic mein consultation fee kitni hai?";
+const FEES_QUESTION = "What is the consultation fee at Yadav Homeo Clinic?";
 
 export const metadata: Metadata = {
   title: { absolute: faqSeo.pageTitle },
@@ -78,11 +79,7 @@ export default async function FaqPage() {
         <div className="mx-auto max-w-3xl">
           <AuthorBox
             doctor={doctor}
-            lastReviewed={new Date().toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+            lastReviewed={getReviewDate("/faq")}
           />
           <p className="mt-4 text-[12px] leading-relaxed text-text-light">
             Want more depth on specific conditions? See our{" "}

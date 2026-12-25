@@ -52,7 +52,7 @@ export const processSteps: { title: string; body: string }[] = [
   },
   {
     title: "Medicine Delivery",
-    body: "Within India, medicines for the full consultation period are couriered to your address within 3–5 business days — there is no separate medicine bill. Outside India, we send a prescription; medicine courier isn't possible to every country, and our staff will explain the options on a call.",
+    body: "Within India, medicines for the full consultation period are couriered to your address, usually arriving within 7–10 working days of your consultation — there is no separate medicine bill; a courier charge applies. Outside India, we send a prescription; medicine courier isn't possible to every country, and our staff will explain the options on a call.",
   },
   {
     title: "Follow-up and Support",
@@ -96,13 +96,17 @@ export const onlinePatientTestimonials: {
 ];
 
 export const telemedicineComplianceStatement =
-  "Online consultations at Yadav Homeo Clinic are conducted in full accordance with the Telemedicine Practice Guidelines 2020 issued by the Medical Council of India (now National Medical Commission). All consultations are doctor-led, case-taking is thorough, and prescriptions are issued only after proper professional assessment. Homeopathic medicines prescribed are not in Schedule H1 or X categories.";
+  "Online consultations at Yadav Homeo Clinic follow the Telemedicine Practice Guidelines for Registered Homoeopathic Practitioners (Appendix 3, notified in the Gazette of India on 23 November 2020) and regulation 28 of the National Commission for Homoeopathy (Professional Conduct, Etiquette and Code of Ethics for Practitioners of Homoeopathy) Regulations, 2022. Every prescription is made by a registered homoeopathic physician, Dr T P Yadav (Reg. No. 3692) or Dr Anavil Yadav (Reg. No. 8181), who joins your consultation personally. A written prescription is available on request.";
+
+/** Short form of the line above, for cards, footers and legal pages. */
+export const telemedicineShortStatement =
+  "Online consultations follow the Telemedicine Practice Guidelines for Homoeopathy (2020) and the NCH Code of Ethics Regulations, 2022.";
 
 export const onlineConsultationFaqs: DiseasePageFAQ[] = [
   {
     question: "Is the online consultation fee the same as in-clinic?",
     answer:
-      "The fee structure may differ slightly. WhatsApp us at +91-8949427254 for current online consultation fees. We believe quality care should be accessible regardless of distance.",
+      "Yes. The consultation fee is exactly the same online and in-clinic — see the plans on our Appointment page. Medicines for your whole plan period are included, with no separate medicine bill. For online patients in India, a courier charge is added when we post your medicine (1–2 months ₹200, 3–4 months ₹400, 5–6 months ₹600).",
   },
   {
     question: "How do I know my prescription will be correct without a physical examination?",
@@ -112,7 +116,7 @@ export const onlineConsultationFaqs: DiseasePageFAQ[] = [
   {
     question: "How long does it take to receive my prescription?",
     answer:
-      "After your case history call and once all relevant reports are in, the doctor consults with you and prescribes — usually within 24–48 hours. Missing reports or photographs delay this, so please send them as soon as you can.",
+      "After payment, reception gives you a consultation slot within 7 days. Once your case history and reports are in, the doctor consults with you and prescribes, and your medicines usually reach you within 7–10 working days after the consultation. Missing reports or photographs delay this, so please send them as soon as you can.",
   },
   {
     question: "Can I consult for my child online?",
@@ -134,4 +138,4 @@ export const onlineConsultationFaqs: DiseasePageFAQ[] = [
 export const onlineConsultationFinalCta = "Ready to Begin Your Online Consultation?";
 
 export const onlineConsultationDisclaimer =
-  "This page provides general information about online homeopathic consultation at Yadav Homeo Clinic. Individual results vary and are not guaranteed. Online consultation is not a substitute for emergency medical care — for medical emergencies, visit your nearest emergency facility. Consultations are conducted in accordance with the Telemedicine Practice Guidelines 2020.";
+  "This page provides general information about online homeopathic consultation at Yadav Homeo Clinic. Individual results vary and are not guaranteed. Online consultation is not a substitute for emergency medical care — for medical emergencies, visit your nearest emergency facility. Online consultations follow the Telemedicine Practice Guidelines for Homoeopathy (2020) and the NCH Code of Ethics Regulations, 2022.";

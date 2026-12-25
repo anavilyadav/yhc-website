@@ -45,21 +45,28 @@ export default async function BookingConfirmedPage({
           <h2 className="font-serif text-lg text-navy">What Happens Next</h2>
           <ol className="mt-4 space-y-3 text-[15px] leading-relaxed text-text-mid">
             <li>
-              <strong className="text-navy">1. WhatsApp us your details —</strong> send your full
-              name, condition, and any medical reports or photographs to{" "}
+              <strong className="text-navy">1. Reception calls you —</strong> to fix your
+              consultation slot, within 7 days of payment. You can WhatsApp your reports and
+              photographs to{" "}
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-dark hover:text-navy">
                 +91-8949427254
               </a>{" "}
-              if you haven&apos;t already.
+              now.
             </li>
             <li>
-              <strong className="text-navy">2. Case review —</strong> Dr Anavil or Dr T P Yadav
-              reviews your complete case.
+              <strong className="text-navy">2. Case history —</strong> a doctor from our clinical
+              team takes your detailed history (45 minutes to 1 hour).
             </li>
             <li>
-              <strong className="text-navy">3. Prescription —</strong> for online consultations,
-              your personalised prescription is sent via WhatsApp within 24 to 48 hours. For
-              in-clinic appointments, our team will confirm your slot shortly.
+              <strong className="text-navy">3. Prescription —</strong> Dr T P Yadav or Dr Anavil
+              Yadav reviews your case and prescribes. For online patients, the doctor joins your
+              call personally.
+            </li>
+            <li>
+              <strong className="text-navy">4. Medicines —</strong> clinic patients receive them at
+              the clinic. Within India, online patients&apos; medicines are couriered and usually
+              reach you within 7–10 working days after the consultation. Outside India, you
+              receive a prescription.
             </li>
           </ol>
         </div>
