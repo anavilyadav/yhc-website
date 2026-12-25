@@ -1,4 +1,5 @@
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { createAuthClient, getAdminSession } from "@/lib/supabase/auth-server";
+import { AdminAccessDenied } from "@/app/admin/_components/AdminAccessDenied";
 import { createVideo, updateVideo, deleteVideo } from "./actions";
 
 interface VideoRow {
@@ -23,6 +24,9 @@ async function getAllVideos(): Promise<VideoRow[]> {
 }
 
 export default async function AdminVideosPage() {
+  const session = await getAdminSession();
+  if (!session.ok) return <AdminAccessDenied reason={session.reason} email={session.email} />;
+
   const videos = await getAllVideos();
 
   return (

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { getAdminSession } from "@/lib/supabase/auth-server";
 import { signOut } from "@/app/admin/actions";
+import { AdminAccessDenied } from "@/app/admin/_components/AdminAccessDenied";
 
 export const metadata: Metadata = {
   title: "Admin | Yadav Homeo Clinic",
@@ -17,15 +18,29 @@ const navLinks = [
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createAuthClient();
-  const {
-    data: { user },
-  } = supabase ? await supabase.auth.getUser() : { data: { user: null } };
+  const session = await getAdminSession();
 
-  // Unauthenticated visitors only ever reach the login page here —
-  // middleware.ts already redirects any other /admin/* request to
-  // /admin/login before this layout runs. No nav chrome on that page.
-  if (!user) return <div className="min-h-screen bg-cream-bg">{children}</div>;
+  // Signed-out visitors only ever reach the login page here — proxy.ts
+  // (lib/supabase/middleware.ts) already redirects any other /admin/*
+  // request to /admin/login before this layout runs. No nav chrome on
+  // that page.
+  if (!session.ok && (session.reason === "signed-out" || session.reason === "unconfigured")) {
+    return <div className="min-h-screen bg-cream-bg">{children}</div>;
+  }
+
+  // Signed in, but not on the admin allow-list (or the check failed):
+  // fail closed — no nav, no page content, just the reason and Sign Out.
+  // Not a redirect to /admin/login: proxy sends signed-in users from
+  // there back to /admin, which would loop.
+  if (!session.ok) {
+    return (
+      <div className="min-h-screen bg-cream-bg">
+        <AdminAccessDenied reason={session.reason} email={session.email} />
+      </div>
+    );
+  }
+
+  const { user } = session;
 
   return (
     <div className="min-h-screen bg-cream-bg">

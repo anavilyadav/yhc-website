@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { requireAdmin } from "@/lib/supabase/auth-server";
 
 function orNull(value: FormDataEntryValue | null): string | null {
   const str = String(value ?? "").trim();
@@ -9,8 +9,7 @@ function orNull(value: FormDataEntryValue | null): string | null {
 }
 
 export async function updateSettings(formData: FormData) {
-  const supabase = await createAuthClient();
-  if (!supabase) return;
+  const { supabase } = await requireAdmin();
 
   await supabase
     .from("settings")

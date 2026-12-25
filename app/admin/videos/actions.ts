@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { requireAdmin } from "@/lib/supabase/auth-server";
 import { extractYoutubeId } from "@/lib/youtube";
 
 function parseTags(raw: string): string[] {
@@ -12,8 +12,7 @@ function parseTags(raw: string): string[] {
 }
 
 export async function createVideo(formData: FormData) {
-  const supabase = await createAuthClient();
-  if (!supabase) return;
+  const { supabase } = await requireAdmin();
 
   await supabase.from("videos").insert({
     youtube_id: extractYoutubeId(String(formData.get("youtube_url") ?? "")),
@@ -26,8 +25,7 @@ export async function createVideo(formData: FormData) {
 }
 
 export async function updateVideo(formData: FormData) {
-  const supabase = await createAuthClient();
-  if (!supabase) return;
+  const { supabase } = await requireAdmin();
 
   const id = String(formData.get("id") ?? "");
 
@@ -46,8 +44,7 @@ export async function updateVideo(formData: FormData) {
 }
 
 export async function deleteVideo(formData: FormData) {
-  const supabase = await createAuthClient();
-  if (!supabase) return;
+  const { supabase } = await requireAdmin();
 
   const id = String(formData.get("id") ?? "");
   await supabase.from("videos").delete().eq("id", id);
