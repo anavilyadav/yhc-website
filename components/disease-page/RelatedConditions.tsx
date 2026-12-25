@@ -2,14 +2,16 @@ import Link from "next/link";
 
 export default function RelatedConditions({
   items,
+  heading = "Related Conditions",
 }: {
   items: { slug: string; label: string }[];
+  heading?: string;
 }) {
   return (
     <section className="bg-cream-bg px-5 py-8">
       <div className="mx-auto max-w-4xl">
         <p className="text-xs font-bold uppercase tracking-wide text-amber-dark">
-          Related Conditions
+          {heading}
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
           {items.map((item) => (

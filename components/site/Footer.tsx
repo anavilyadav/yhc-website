@@ -31,6 +31,7 @@ const treatmentLinks = [
 // for SEO) as the visible link text — never an invented search phrase.
 const popularSearches = [
   { label: "Homeopathy for Vitiligo in Jaipur", href: "/skin-diseases" },
+  { label: "Homeopathy for Hair Fall in Jaipur", href: "/skin-diseases/hair-fall-treatment-jaipur" },
   { label: "Homeopathy for Autism in Jaipur", href: "/autism" },
   { label: "Homeopathy for Kidney Disease in Jaipur", href: "/renal-diseases" },
   { label: "Homeopathy for PCOD in Jaipur", href: "/womens-health" },
@@ -40,6 +41,7 @@ const popularSearches = [
   { label: "Homeopathy for Anxiety in Jaipur", href: "/mental-health" },
   { label: "Homeopathy for Asthma in Jaipur", href: "/respiratory-diseases" },
   { label: "Homeopathy for IBS in Jaipur", href: "/digestive-diseases" },
+  { label: "Homeopathy for Piles in Jaipur", href: "/digestive-diseases/piles-fissure-fistula-treatment-jaipur" },
   { label: "Homeopathy for Joint Pain in Jaipur", href: "/joint-bone-diseases" },
   { label: "Homeopathy for Neurological Diseases in Jaipur", href: "/nervous-system-disease" },
   { label: "Homeopathy for Down Syndrome in Jaipur", href: "/genetic-diseases" },

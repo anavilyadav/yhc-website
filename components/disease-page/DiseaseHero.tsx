@@ -15,12 +15,19 @@ export default function DiseaseHero({
   conditionName,
   doctor = null,
   breadcrumbParent = { label: "Conditions We Treat", href: "/#conditions" },
+  ctaLabel = "Book Your Consultation",
+  whatsappMessage,
 }: {
   hero: DiseasePageHero;
   conditionName: string;
   doctor?: Doctor | null;
   breadcrumbParent?: { label: string; href: string };
+  /** Optional per-page button label; defaults to the shared "Book Your Consultation". */
+  ctaLabel?: string;
+  /** Optional per-page WhatsApp pre-fill; defaults to the condition-name message. */
+  whatsappMessage?: string;
 }) {
+  const waMessage = whatsappMessage ?? `Hello, I would like to book a consultation for ${conditionName}.`;
   const doctorName = doctor?.full_name ?? siteConfig.doctors.physician.name;
   const doctorPhoto = doctor?.photo_url ?? null;
 
@@ -107,10 +114,10 @@ export default function DiseaseHero({
             onClick={() => trackEvent("book_click", { entry_point: "disease_hero", condition: conditionName })}
             className="w-full rounded-sm bg-amber px-8 py-3 text-sm font-bold uppercase tracking-wide text-navy transition-opacity hover:opacity-90 sm:w-auto"
           >
-            Book Your Consultation →
+            {ctaLabel} →
           </Link>
           <a
-            href={whatsappLink(`Hello, I would like to book a consultation for ${conditionName}.`)}
+            href={whatsappLink(waMessage)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("whatsapp_click", { entry_point: "disease_hero", condition: conditionName })}

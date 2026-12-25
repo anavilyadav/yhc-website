@@ -41,6 +41,18 @@ export const SUB_PAGE_LINKS: Record<string, { slug: string; label: string }[]> =
   "skin-diseases": [
     { slug: "skin-diseases/vitiligo-treatment-jaipur", label: "Vitiligo — dedicated treatment page" },
     { slug: "skin-diseases/psoriasis-treatment-jaipur", label: "Psoriasis — dedicated treatment page" },
+    { slug: "skin-diseases/eczema-treatment-jaipur", label: "Eczema — dedicated treatment page" },
+    { slug: "skin-diseases/hair-fall-treatment-jaipur", label: "Hair Fall & Alopecia — dedicated treatment page" },
+    { slug: "homeopathy-faq/skin-diseases", label: "Skin Diseases FAQ" },
+  ],
+  "respiratory-diseases": [
+    { slug: "respiratory-diseases/asthma-treatment-jaipur", label: "Asthma — dedicated treatment page" },
+  ],
+  "digestive-diseases": [
+    {
+      slug: "digestive-diseases/piles-fissure-fistula-treatment-jaipur",
+      label: "Piles, Fissure & Fistula — dedicated page",
+    },
   ],
   "nervous-system-disease": [
     {
@@ -55,3 +67,15 @@ export const SUB_PAGE_LINKS: Record<string, { slug: string; label: string }[]> =
     },
   ],
 };
+
+/**
+ * Owner decision Q149 (25 Dec 2026): no new header button for the new
+ * condition pages — each sits inside its category, and the homepage
+ * "Conditions We Treat" section gets direct links to them (high local
+ * search demand). Add an entry only once its page actually exists
+ * (migraine, PCOS and thyroid follow after the lawyer's review).
+ */
+export const HOMEPAGE_CONDITION_LINKS: { href: string; label: string }[] = [
+  { href: "/skin-diseases/hair-fall-treatment-jaipur", label: "Hair Fall & Alopecia" },
+  { href: "/digestive-diseases/piles-fissure-fistula-treatment-jaipur", label: "Piles, Fissure & Fistula" },
+];

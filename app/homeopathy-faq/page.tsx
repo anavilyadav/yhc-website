@@ -20,6 +20,7 @@ import {
   homeopathyFaqFinalCta,
   getConditionFaqSlugs,
 } from "@/lib/content/homeopathy-faq-content";
+import { CONDITION_FAQ_OVERRIDES } from "@/lib/content/condition-faq-overrides";
 import { getDiseasePage } from "@/lib/data/disease-pages";
 import { JsonLd } from "@/components/shared/JsonLd";
 
@@ -48,7 +49,7 @@ export default async function HomeopathyFaqPage() {
     getGalleryPhotos("homeopathy-faq"),
   ]);
   const conditionLinks = conditionSlugs
-    .map((slug, i) => ({ slug, name: conditionPages[i]?.aboutCondition.name }))
+    .map((slug, i) => ({ slug, name: CONDITION_FAQ_OVERRIDES[slug]?.name ?? conditionPages[i]?.aboutCondition.name }))
     .filter((c): c is { slug: string; name: string } => Boolean(c.name));
   const allQuestions = homeopathyFaqCategories.flatMap((cat) => cat.questions);
   const faqPageSchema = buildFAQPageSchema(allQuestions);

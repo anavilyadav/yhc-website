@@ -27,6 +27,7 @@ export const CATEGORY_VIDEO_TAG_CLUSTERS: Record<string, string[]> = {
     "lichen-planus",
     "acne",
     "alopecia-areata",
+    "hair-fall",
     "pigmentation",
     "rosacea",
     "fungal-infections",
@@ -252,4 +253,6 @@ export const SUB_PAGE_VIDEO_TAG: Record<string, string> = {
   "asthma-treatment-jaipur": "asthma",
   "down-syndrome-treatment-jaipur": "down-syndrome",
   "cerebral-palsy-treatment-jaipur": "cerebral-palsy",
+  "hair-fall-treatment-jaipur": "hair-fall",
+  "piles-fissure-fistula-treatment-jaipur": "piles",
 };
