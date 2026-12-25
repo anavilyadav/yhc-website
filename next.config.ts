@@ -121,7 +121,13 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Plan §A4: admin pages show lead names and phone numbers — never let
+      // a browser or shared proxy cache them.
+      { source: "/admin/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/admin", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+    ];
   },
 };
 
