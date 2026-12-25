@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
+import { trackLead } from "@/lib/conversion-events";
 import Link from "next/link";
 import { isValidInternationalPhone, normalizeIndianMobile } from "@/lib/phone";
 import styles from "@/app/contact/contact.module.css";
@@ -70,6 +71,8 @@ export function ContactForm() {
 
       setStatus("success");
       trackEvent("form_submit", { form_type: "contact", consultation_type: payload.consultationType });
+      // The API also answers 201 to a filled honeypot (bot), so skip those.
+      if (!payload.website) trackLead("contact");
       form.reset();
     } catch (err) {
       setStatus("error");

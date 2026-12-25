@@ -12,6 +12,7 @@ import {
 } from "@/lib/data/assessment";
 import { whatsappLink } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/shared/icons";
+import { trackLead } from "@/lib/conversion-events";
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 const TOTAL_STEPS = 6;
@@ -216,9 +217,14 @@ function ResultStep({ answers }: { answers: AssessmentAnswers }) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(answers),
-    }).catch(() => {
-      // Best-effort — the WhatsApp send below is still the primary path.
-    });
+    })
+      .then((res) => {
+        // generate_lead only once the server has saved the assessment.
+        if (res.ok) trackLead("assessment");
+      })
+      .catch(() => {
+        // Best-effort — the WhatsApp send below is still the primary path.
+      });
   }, [answers]);
 
   return (

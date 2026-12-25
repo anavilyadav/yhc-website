@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { whatsappLink } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
+import { trackLead } from "@/lib/conversion-events";
 import { withPageTag } from "@/lib/whatsapp-page-tag";
 import { WhatsAppIcon } from "@/components/shared/icons";
 
@@ -103,7 +104,15 @@ export function WhatsAppIntakeButton({
         consent,
         website: honeypot,
       }),
-    }).catch(() => {});
+    })
+      .then((res) => {
+        // generate_lead only once the server has saved it (201); the API
+        // also answers 201 to a filled honeypot, so skip those.
+        if (res.status === 201 && !honeypot) {
+          trackLead(kind === "health-check" ? "intake_health_check" : `intake_${kind}`);
+        }
+      })
+      .catch(() => {});
     openWhatsApp(
       `${opener}\n\nName: ${name.trim()}\nProblem: ${problem.trim()}\n${copy.locationLabel}: ${location.trim()}`
     );
