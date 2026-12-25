@@ -147,20 +147,23 @@ function NavDropdown({ label, links }: { label: string; links: { label: string; 
           ▾
         </span>
       </button>
-      {open && (
-        <div className="absolute left-0 top-full mt-3 min-w-[220px] rounded-sm border border-amber/20 bg-navy py-2 shadow-lg">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block px-4 py-2 text-sm text-cream/70 hover:bg-black/20 hover:text-amber-light"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      )}
+      {/* Always in the server HTML (SEO-001 / MI-022) so crawlers see every
+          link; display:none until opened, so it stays out of the tab order
+          and the accessibility tree exactly as before. */}
+      <div
+        className={`${open ? "" : "hidden "}absolute left-0 top-full mt-3 min-w-[220px] rounded-sm border border-amber/20 bg-navy py-2 shadow-lg`}
+      >
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={() => setOpen(false)}
+            className="block px-4 py-2 text-sm text-cream/70 hover:bg-black/20 hover:text-amber-light"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
@@ -197,22 +200,23 @@ function NavMegaMenu({ label, links }: { label: string; links: { label: string; 
           ▾
         </span>
       </button>
-      {open && (
-        <div className="absolute left-1/2 top-full mt-3 w-[560px] -translate-x-1/2 rounded-sm border border-amber/20 bg-navy p-4 shadow-lg">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-0.5">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-sm px-3 py-2 text-sm text-cream/70 hover:bg-black/20 hover:text-amber-light"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+      {/* Same as NavDropdown: rendered always, hidden until opened. */}
+      <div
+        className={`${open ? "" : "hidden "}absolute left-1/2 top-full mt-3 w-[560px] -translate-x-1/2 rounded-sm border border-amber/20 bg-navy p-4 shadow-lg`}
+      >
+        <div className="grid grid-cols-2 gap-x-4 gap-y-0.5">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-sm px-3 py-2 text-sm text-cream/70 hover:bg-black/20 hover:text-amber-light"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -352,54 +356,64 @@ export default function Header({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-amber/20 bg-navy xl:hidden">
-          <nav className="mx-auto max-w-6xl px-5 pb-24 pt-6">
-            {mobileGroups.map((group) => (
-              <div key={group.heading} className="mb-6">
-                <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-amber-light/80">
-                  {group.heading}
-                </h3>
-                <ul className="space-y-1">
-                  {group.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="block rounded-sm px-2 py-2.5 text-[15px] text-cream/85 hover:bg-black/20 hover:text-amber-light"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div className="mt-2 flex flex-col gap-3 border-t border-amber/20 pt-5">
-              <span className="text-xs text-cream/60">
-                {siteConfig.hours.weekday}
-                <br />
-                {siteConfig.hours.sunday}
-              </span>
-              <a
-                href={telLink()}
-                onClick={() => trackEvent("phone_click", { click_source: "mobile_menu" })}
-                className="flex items-center gap-1.5 font-semibold text-amber-light"
+      {/*
+        Mobile panel is always in the server HTML too (SEO-001), hidden with
+        display:none until the menu button opens it. Group titles are <p>
+        rather than <h3> so five hidden headings don't land in every page's
+        heading outline ahead of its H1; each list is labelled by its title
+        for screen readers instead.
+      */}
+      <div
+        className={`${mobileOpen ? "" : "hidden "}max-h-[calc(100vh-64px)] overflow-y-auto border-t border-amber/20 bg-navy xl:hidden`}
+      >
+        <nav aria-label="Mobile menu" className="mx-auto max-w-6xl px-5 pb-24 pt-6">
+          {mobileGroups.map((group) => (
+            <div key={group.heading} className="mb-6">
+              <p
+                id={`mobile-nav-${group.heading.toLowerCase()}`}
+                className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-amber-light/80"
               >
-                <PhoneIcon className="h-4 w-4" /> {siteConfig.phone.display}
-              </a>
-              <Link
-                href="/appointment"
-                onClick={() => trackEvent("book_click", { entry_point: "mobile_menu" })}
-                className="rounded-sm bg-amber px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-navy"
-              >
-                Book Consultation
-              </Link>
-              <SocialLinks settings={settings} />
+                {group.heading}
+              </p>
+              <ul aria-labelledby={`mobile-nav-${group.heading.toLowerCase()}`} className="space-y-1">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="block rounded-sm px-2 py-2.5 text-[15px] text-cream/85 hover:bg-black/20 hover:text-amber-light"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </nav>
-        </div>
-      )}
+          ))}
+
+          <div className="mt-2 flex flex-col gap-3 border-t border-amber/20 pt-5">
+            <span className="text-xs text-cream/60">
+              {siteConfig.hours.weekday}
+              <br />
+              {siteConfig.hours.sunday}
+            </span>
+            <a
+              href={telLink()}
+              onClick={() => trackEvent("phone_click", { click_source: "mobile_menu" })}
+              className="flex items-center gap-1.5 font-semibold text-amber-light"
+            >
+              <PhoneIcon className="h-4 w-4" /> {siteConfig.phone.display}
+            </a>
+            <Link
+              href="/appointment"
+              onClick={() => trackEvent("book_click", { entry_point: "mobile_menu" })}
+              className="rounded-sm bg-amber px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-navy"
+            >
+              Book Consultation
+            </Link>
+            <SocialLinks settings={settings} />
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }
