@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Disease } from "@/lib/types";
+import { HOMEPAGE_CONDITION_LINKS } from "@/lib/content/related-conditions";
 
 export default function ConditionsGrid({ diseases }: { diseases: Disease[] }) {
   return (
@@ -62,6 +63,25 @@ export default function ConditionsGrid({ diseases }: { diseases: Disease[] }) {
             </Link>
           ))}
         </div>
+
+        {HOMEPAGE_CONDITION_LINKS.length > 0 && (
+          <div className="mt-8 text-center">
+            <p className="text-xs font-bold uppercase tracking-wide text-amber-dark">
+              Dedicated condition pages
+            </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-2.5">
+              {HOMEPAGE_CONDITION_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-full border border-border-amber bg-white px-4 py-1.5 text-sm font-semibold text-navy transition-colors hover:border-amber hover:text-amber-dark"
+                >
+                  {link.label} →
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
