@@ -239,7 +239,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       "This page provides general information about how classical homeopathy may support chronic skin disease care. Individual results vary and are not guaranteed. It is not a substitute for professional dermatological diagnosis or ongoing specialist care — always continue prescribed treatment and consult your treating doctor before making any changes.",
     disclaimerProminent: false,
     aboutCondition: {
-      name: "Vitiligo",
+      name: "Skin Diseases",
       alternateNames: ["Leucoderma", "Safed Daag"],
       description:
         "A chronic skin condition in which melanocytes are destroyed by the immune system, causing white patches on the skin. Also includes Psoriasis, Eczema, Urticaria and other chronic skin conditions treated at this clinic.",
@@ -1516,7 +1516,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       {
         question: "Are homeopathic medicines safe for newborns and infants?",
         answer:
-          "Yes — homeopathic medicines are among the safest medicines that exist for infants. They contain no pharmacologically active molecules in standard potencies and have no known side effects. We treat infants from the newborn stage for conditions like colic, jaundice recovery, feeding difficulties and eczema.",
+          "Homeopathic medicines are gentle and are given to children, including infants. We see infants from the newborn stage for conditions like colic, feeding difficulties and eczema. Please always tell us your child's age and mention every medicine your child takes, so the doctor can prescribe with the right care.",
       },
       {
         question: "My child is on antibiotics regularly. Can we start homeopathy?",
@@ -2204,12 +2204,11 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
         ],
       },
       {
-        heading: "Piles, Fissures, Fistula — Treated Without Surgery in Many Cases",
+        heading: "Piles, Fissure & Fistula",
         navLabel: "Piles & Fissures",
         paragraphs: [
-          "Haemorrhoids (piles) and anal fissures are among the most common and most uncomfortable conditions that bring patients to us — and among those where homeopathy has the strongest and most consistent track record.",
-          "For first and second degree piles — where haemorrhoids are internal and do not prolapse outside the anal canal — constitutional homeopathic treatment produces consistent reduction in bleeding, pain and discomfort, with gradual shrinkage of the haemorrhoids themselves. Surgery is frequently avoided entirely in these cases.",
-          "For anal fissures — painful cracks in the anal canal that bleed on defecation and cause significant spasm — homeopathic treatment is often dramatically effective. Patients who have suffered for months or years find significant relief within 4 to 6 weeks, and complete healing within 3 to 4 months.",
+          "Piles (haemorrhoids), anal fissure and fistula are three different problems that are often confused. They are common, uncomfortable, and often put off for too long out of embarrassment.",
+          "Our dedicated Piles, Fissure & Fistula page explains each one, the warning signs that need prompt attention, when a surgeon's opinion is needed, and how classical homeopathic case-taking approaches them — see the link under \"In-Depth Guides\" on this page.",
         ],
         note: "Severe third and fourth degree prolapsed piles, large thrombosed haemorrhoids, or complex fistula-in-ano may still require surgical or procedural management. We assess each case and give an honest recommendation.",
       },
@@ -2521,7 +2520,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
           "Constitutional prescribing for depression is exquisitely individualised. The pattern of depression — when it started, what triggered it, whether it is worse in the morning or evening, whether grief or anger or self-blame dominates, whether the patient weeps or cannot weep, whether they are consolable or aggravated by consolation — all of these are prescribing symptoms that guide us to the specific remedy matching this specific person's depression.",
           "For moderate to severe depression — particularly where suicidal ideation is present — psychiatric consultation and appropriate medical management are essential. Please seek professional psychiatric help immediately if you or someone you know is experiencing thoughts of self-harm.",
         ],
-        note: "If you or someone you know is in a mental health crisis or experiencing thoughts of suicide, please contact a mental health professional immediately or call iCall: 9152987821. Homeopathy is not an emergency service.",
+        note: "If you or someone you know is in a mental health crisis or experiencing thoughts of suicide, please contact a mental health professional immediately or call Tele-MANAS on 14416 (free, 24×7). Homeopathy is not an emergency service.",
       },
       {
         heading: "Insomnia — Constitutional Homeopathy for Genuine, Natural Sleep",
@@ -2608,7 +2607,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
       {
         question: "Can mental health consultations be done online?",
         answer:
-          "Yes — many patients specifically prefer online consultation for mental health, for the added privacy. It works the same way as in-clinic, at the same price. If you are in a mental health crisis, please contact a mental health professional immediately or call iCall at 9152987821 — this is not an emergency service.",
+          "Yes — many patients specifically prefer online consultation for mental health, for the added privacy. It works the same way as in-clinic, at the same price. If you are in a mental health crisis, please contact a mental health professional immediately or call Tele-MANAS on 14416 (free, 24×7) — this is not an emergency service.",
       },
       {
         question: "How long before I feel a genuine difference in my anxiety or mood?",
@@ -2623,7 +2622,7 @@ export const DISEASE_PAGE_SEED: DiseasePageContent[] = [
     ],
     finalCta: "Book a Confidential Mental Health Consultation at Yadav Homeo Clinic →",
     disclaimer:
-      "This page provides general information about how classical homeopathy may support mild to moderate mental health conditions. Individual results vary and are not guaranteed. It is not a substitute for psychiatric diagnosis, psychotherapy or emergency mental health care — always continue prescribed medication and consult your treating psychiatrist or therapist before making any changes. If you are in crisis, contact a mental health professional immediately or call iCall: 9152987821.",
+      "This page provides general information about how classical homeopathy may support mild to moderate mental health conditions. Individual results vary and are not guaranteed. It is not a substitute for psychiatric diagnosis, psychotherapy or emergency mental health care — always continue prescribed medication and consult your treating psychiatrist or therapist before making any changes. If you are in crisis, contact a mental health professional immediately or call Tele-MANAS on 14416 (free, 24×7).",
     disclaimerProminent: true,
     aboutCondition: {
       name: "Mental Health Conditions",

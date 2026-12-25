@@ -47,7 +47,7 @@ const FALLBACK_PRICING: PricingPlan[] = [
     priceInr: 3500,
     inclusions: [
       "₹1,000 one-time registration + ₹2,500 consultation",
-      "45 to 60 minutes with the doctor",
+      "45–60 minute case history by our clinical team; prescription by Dr T P Yadav or Dr Anavil Yadav",
       "Full case history and constitutional analysis",
       "1 month of medicine included",
       "Same price online or in-clinic",
