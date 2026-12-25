@@ -14,7 +14,9 @@
 //                        side is live). While off, rows wait as "pending".
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  provided by Supabase itself.
 //
-// One-off checks (service-role caller only), body {"test": "..."}:
+// One-off checks, body {"test": "...", "token": "..."} — allowed for the
+// service role, or with a single-use token the owner/admin inserts into
+// public.yhc_os_test_tokens (expires in minutes; deleted when used):
 //   "zztest"        sends the contract §5 ZZTEST lead (fake data)
 //   "wrong-secret"  same, with a wrong secret → the app must answer 401
 // The answer contains status codes and app fields only, no personal data.
@@ -233,6 +235,19 @@ async function processQueue(secret: string): Promise<Record<string, number>> {
   return counts;
 }
 
+/** Single-use test token from public.yhc_os_test_tokens (service-role table). */
+async function useTestToken(token: unknown): Promise<boolean> {
+  if (typeof token !== "string" || !/^[A-Za-z0-9_-]{20,100}$/.test(token)) return false;
+  const now = encodeURIComponent(new Date().toISOString());
+  const res = await rest(`yhc_os_test_tokens?token=eq.${token}&expires_at=gt.${now}`, {
+    method: "DELETE",
+    headers: restHeaders({ Prefer: "return=representation" }),
+  });
+  if (!res.ok) return false;
+  const rows = (await res.json()) as unknown[];
+  return rows.length === 1;
+}
+
 function isServiceRole(req: Request): boolean {
   const key = env("SUPABASE_SERVICE_ROLE_KEY");
   return key.length > 0 && req.headers.get("Authorization") === `Bearer ${key}`;
@@ -253,16 +268,18 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
 
   const secret = env("YHC_OS_LEAD_SECRET");
-  let body: { test?: string } = {};
+  let body: { test?: string; token?: string } = {};
   try {
     const parsed = await req.json();
-    body = parsed && typeof parsed === "object" ? (parsed as { test?: string }) : {};
+    body = parsed && typeof parsed === "object" ? (parsed as { test?: string; token?: string }) : {};
   } catch {
     body = {};
   }
 
   if (body.test) {
-    if (!isServiceRole(req)) return json({ ok: false, error: "tests need the service role" }, 403);
+    if (!isServiceRole(req) && !(await useTestToken(body.token))) {
+      return json({ ok: false, error: "tests need the service role or a valid test token" }, 403);
+    }
     if (body.test === "zztest") {
       if (!secret) return json({ ok: false, error: "YHC_OS_LEAD_SECRET is not set" }, 500);
       return json({ test: "zztest", result: testSummary(await sendToApp(ZZTEST_PAYLOAD, secret)) });
