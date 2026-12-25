@@ -76,7 +76,7 @@ export function WhatsAppIntakeButton({
 
   function openWhatsApp(message: string) {
     trackEvent("whatsapp_click", { entry_point: `intake_${kind}` });
-    window.open(whatsappLink(withPageTag(message, window.location.pathname)), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(withPageTag(message, window.location.pathname, window.location.search)), "_blank", "noopener,noreferrer");
     setOpen(false);
   }
 
