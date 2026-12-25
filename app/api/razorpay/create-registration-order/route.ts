@@ -64,7 +64,10 @@ export async function POST(request: Request) {
   try {
     const order = await createRazorpayOrder({
       amountInPaise: REGISTRATION_FEE_INR * 100,
-      receipt: `${planCode}-registration-${Date.now()}`,
+      // Razorpay allows at most 40 characters in `receipt`. The old
+      // `${planCode}-registration-${Date.now()}` was 41–42 characters for
+      // new_patient_1m / new_patient_12m, so those orders could fail.
+      receipt: `reg-${planCode}-${Date.now()}`,
       notes: {
         type: "registration_only",
         plan: plan.title,
