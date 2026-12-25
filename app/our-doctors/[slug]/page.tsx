@@ -72,13 +72,13 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <nav aria-label="Breadcrumb" className="bg-cream px-5 pt-6 text-xs text-text-mid">
-        <div className="mx-auto max-w-4xl">
-          <Link href="/" className="hover:text-amber-dark">
+      <nav aria-label="Breadcrumb" className="bg-cream px-5 pt-2.5 text-xs text-text-mid">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center">
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-amber-dark">
             Home
           </Link>
           <span className="mx-1.5">/</span>
-          <Link href="/our-doctors" className="hover:text-amber-dark">
+          <Link href="/our-doctors" className="inline-flex min-h-11 items-center hover:text-amber-dark">
             Our Doctors
           </Link>
           <span className="mx-1.5">/</span>

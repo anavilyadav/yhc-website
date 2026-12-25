@@ -334,7 +334,7 @@ export default function Header({ settings }: { settings: SiteSettings }) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 shrink-0 flex-col items-center justify-center gap-1.5 rounded-sm border border-amber/30 xl:hidden"
+            className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-sm border border-amber/30 xl:hidden"
           >
             <span
               aria-hidden
@@ -399,7 +399,7 @@ export default function Header({ settings }: { settings: SiteSettings }) {
             <a
               href={telLink()}
               onClick={() => trackEvent("phone_click", { click_source: "mobile_menu" })}
-              className="flex items-center gap-1.5 font-semibold text-amber-light"
+              className="flex min-h-11 items-center gap-1.5 font-semibold text-amber-light"
             >
               <PhoneIcon className="h-4 w-4" /> {siteConfig.phone.display}
             </a>

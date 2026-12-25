@@ -154,7 +154,7 @@ export default function Footer({
                         {clinic.pinCode ? ` — ${clinic.pinCode}` : ""}
                       </address>
                     )}
-                    <a href={`tel:${clinic.phone}`} className="mt-0.5 block text-[13px] hover:text-amber-light">
+                    <a href={`tel:${clinic.phone}`} className="flex min-h-11 items-center text-[13px] hover:text-amber-light">
                       {clinic.phone}
                     </a>
                   </div>
@@ -164,7 +164,7 @@ export default function Footer({
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block hover:text-amber-light"
+                className="inline-flex min-h-11 items-center hover:text-amber-light"
               >
                 WhatsApp Us
               </a>
@@ -219,7 +219,7 @@ export default function Footer({
 
         <hr className="my-8 border-amber/20" />
 
-        <div className="flex flex-col items-start justify-between gap-2 text-[11px] text-cream/65 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-2 text-xs text-cream/65 sm:flex-row sm:items-center">
           <span>
             © {new Date().getFullYear()} {siteConfig.name}, Jaipur. All rights reserved.
           </span>

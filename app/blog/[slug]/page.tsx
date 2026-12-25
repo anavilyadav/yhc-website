@@ -90,12 +90,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <article className="bg-cream px-5 py-14 md:py-20">
         <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-5 text-xs text-text-mid">
-            <Link href="/" className="hover:text-amber-dark">
+          <nav aria-label="Breadcrumb" className="-mt-3.5 mb-1.5 flex flex-wrap items-center text-xs text-text-mid">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-amber-dark">
               Home
             </Link>
             <span className="mx-1.5">/</span>
-            <Link href="/blog" className="hover:text-amber-dark">
+            <Link href="/blog" className="inline-flex min-h-11 items-center hover:text-amber-dark">
               Blog
             </Link>
             <span className="mx-1.5">/</span>

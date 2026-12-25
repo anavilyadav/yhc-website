@@ -237,7 +237,7 @@ export function WhatsAppIntakeButton({
             >
               Skip — just open WhatsApp
             </button>
-            <p className="mt-3 text-center text-[11px] leading-snug text-text-light">
+            <p className="mt-3 text-center text-xs leading-snug text-text-light">
               Your details go to Yadav Homeo Clinic only, to reply to your enquiry.
             </p>
           </div>

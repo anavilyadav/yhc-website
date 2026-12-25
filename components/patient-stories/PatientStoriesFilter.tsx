@@ -24,7 +24,7 @@ export function PatientStoriesFilter({
             key={category}
             type="button"
             onClick={() => setActive(category)}
-            className={`rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wide transition-colors ${
+            className={`min-h-11 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wide transition-colors ${
               active === category
                 ? "border-navy bg-navy text-cream"
                 : "border-navy/20 bg-white text-navy hover:border-amber"

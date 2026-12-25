@@ -17,7 +17,7 @@ export function MythsVsFacts() {
               key={point.myth}
               className="rounded-xl border border-navy/10 bg-white p-6 shadow-sm"
             >
-              <p className="text-[11px] font-bold uppercase tracking-wide text-red-600">
+              <p className="text-xs font-bold uppercase tracking-wide text-red-600">
                 Myth — {point.myth}
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-text-mid">

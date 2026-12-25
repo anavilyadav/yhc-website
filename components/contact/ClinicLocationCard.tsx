@@ -45,13 +45,15 @@ export function ClinicLocationCard({ clinic }: { clinic: ClinicLocation }) {
             <strong>Landmark:</strong> <span>{clinic.landmark}</span>
           </div>
         )}
-        <div className={styles.clinicRow}>
+        <div className={`${styles.clinicRow} ${styles.clinicLinkRow}`}>
           <strong>Phone:</strong>{" "}
-          <a href={`tel:${clinic.phone}`}>{clinic.phone}</a>
+          <a href={`tel:${clinic.phone}`} className={styles.clinicLink}>
+            {clinic.phone}
+          </a>
         </div>
-        <div className={styles.clinicRow}>
+        <div className={`${styles.clinicRow} ${styles.clinicLinkRow}`}>
           <strong>WhatsApp:</strong>{" "}
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={styles.clinicLink}>
             {clinic.phone}
           </a>
         </div>
@@ -69,8 +71,8 @@ export function ClinicLocationCard({ clinic }: { clinic: ClinicLocation }) {
           </>
         )}
         {clinic.directionsUrl && (
-          <div className={styles.clinicRow}>
-            <a href={clinic.directionsUrl} target="_blank" rel="noopener noreferrer">
+          <div className={`${styles.clinicRow} ${styles.clinicLinkRow}`}>
+            <a href={clinic.directionsUrl} target="_blank" rel="noopener noreferrer" className={styles.clinicLink}>
               Get Directions →
             </a>
           </div>
