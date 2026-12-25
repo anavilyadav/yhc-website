@@ -2,6 +2,7 @@ import type { PageVideo as PageVideoData } from "@/lib/types";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ContentNeededPlaceholder } from "@/components/shared/ContentNeededPlaceholder";
 import { SHOW_MEDIA_PLACEHOLDERS } from "@/lib/feature-flags";
+import { ConsentYouTube } from "@/components/shared/ConsentEmbeds";
 
 /**
  * Renders every video attached to a page (via the page_videos Supabase
@@ -46,13 +47,11 @@ export function PageVideo({ videos }: { videos: PageVideoData[] }) {
               <JsonLd data={videoSchema} />
               <h2 className="font-serif text-xl text-navy md:text-2xl">{video.title}</h2>
               <div className="mt-4 aspect-video w-full overflow-hidden rounded-sm border border-border-amber">
-                <iframe
-                  className="h-full w-full"
-                  src={`https://www.youtube.com/embed/${video.youtubeId}`}
+                {/* youtube.com iframe only after cookie consent or a "Play video" click (Q42). */}
+                <ConsentYouTube
+                  youtubeId={video.youtubeId}
                   title={video.title}
-                  loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
                 />
               </div>
               {/*

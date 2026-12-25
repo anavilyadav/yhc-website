@@ -1,6 +1,7 @@
 import type { ClinicLocation } from "@/lib/types";
 import { whatsappLinkTo } from "@/lib/site-config";
 import styles from "@/app/contact/contact.module.css";
+import { ConsentMap } from "@/components/shared/ConsentEmbeds";
 
 export function ClinicLocationCard({ clinic }: { clinic: ClinicLocation }) {
   const fullAddress = clinic.addressLine
@@ -18,11 +19,16 @@ export function ClinicLocationCard({ clinic }: { clinic: ClinicLocation }) {
     <div className={styles.clinicCard}>
       {clinic.mapEmbedUrl && (
         <div className={styles.mapWrap}>
-          <iframe
+          {/* Google Maps iframe only after cookie consent or a "Load map" click (Q42). */}
+          <ConsentMap
             src={clinic.mapEmbedUrl}
             title={`Map to ${clinic.name}`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            openUrl={
+              clinic.directionsUrl ??
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                [clinic.name, fullAddress].filter(Boolean).join(", ")
+              )}`
+            }
           />
         </div>
       )}
