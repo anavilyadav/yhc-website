@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import SocialLinks from "@/components/shared/SocialLinks";
+import CookieSettingsButton from "@/components/site/CookieSettingsButton";
 import type { SiteSettings, ClinicLocation } from "@/lib/types";
 
 const exploreLinks = [
@@ -220,7 +221,9 @@ export default function Footer({
           <span>
             © {new Date().getFullYear()} {siteConfig.name}, Jaipur. All rights reserved.
           </span>
-          <span>Rajasthan · Since {siteConfig.foundingYear}</span>
+          <span>
+            Rajasthan · Since {siteConfig.foundingYear} · <CookieSettingsButton />
+          </span>
         </div>
       </div>
     </footer>
