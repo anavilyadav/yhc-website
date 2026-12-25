@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import { createRazorpayOrder, getRazorpayKeyId, isRazorpayConfigured } from "@/lib/razorpay";
 import { isValidCourierTier } from "@/lib/courier";
+import { addressToNotes, COURIER_ADDRESS_ERROR, normalizeCourierAddress } from "@/lib/courier-address";
 
 /**
  * Standalone courier-only payment — for an online patient who already
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { amountInr?: number; patientName?: string; patientPhone?: string };
+  let body: { amountInr?: number; patientName?: string; patientPhone?: string; deliveryAddress?: string };
   try {
     body = await request.json();
   } catch {
@@ -42,6 +43,10 @@ export async function POST(request: Request) {
   if ((patientName?.length ?? 0) > 100) {
     return NextResponse.json({ error: "Please enter a shorter name." }, { status: 400 });
   }
+  const deliveryAddress = normalizeCourierAddress(body.deliveryAddress ?? "");
+  if (!deliveryAddress) {
+    return NextResponse.json({ error: COURIER_ADDRESS_ERROR }, { status: 400 });
+  }
 
   // Only the fixed, published tiers are ever accepted — a tampered
   // request can't submit an arbitrary amount.
@@ -57,6 +62,9 @@ export async function POST(request: Request) {
         type: "courier",
         patientName,
         patientPhone,
+        // Owner Q10: the parcel's delivery address travels with the order,
+        // so it reaches reception with the paid-courier alert (verify route).
+        ...addressToNotes(deliveryAddress),
       },
     });
 

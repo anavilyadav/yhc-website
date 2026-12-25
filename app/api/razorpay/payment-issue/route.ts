@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { forwardToGoogleSheet, sheetTimestamp } from "@/lib/google-sheet";
 import { fetchRazorpayOrder, isRazorpayConfigured } from "@/lib/razorpay";
+import { addressFromNotes } from "@/lib/courier-address";
 
 /**
  * Payment-failure alert (Phase 2 Step 1, 25 Dec 2026; owner Q142/Q75).
@@ -52,9 +53,10 @@ export async function POST(request: Request) {
       : `${note(order.notes, "plan") || "Plan"}${type === "registration_only" ? " (registration only)" : ""}`;
   const amount = `₹${(order.amount / 100).toLocaleString("en-IN")}`;
   const reason = (body.reason ?? "").replace(/\s+/g, " ").trim().slice(0, 150);
+  const address = type === "courier" ? addressFromNotes(order.notes) : "";
   const problem = `PAYMENT ${stage === "failed" ? "FAILED" : "NOT COMPLETED (window closed)"}: ${plan} ${amount}${
     reason ? ` (${reason})` : ""
-  }. Please call back. Razorpay ${orderId}`.slice(0, 500);
+  }. Please call back.${address ? ` Address: ${address}.` : ""} Razorpay ${orderId}`.slice(0, 500);
   const pagePath = (body.pagePath ?? "").startsWith("/") ? body.pagePath!.slice(0, 200) : null;
 
   const row = {

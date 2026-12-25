@@ -13,6 +13,7 @@ import {
 import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import { COURIER_TIERS, type CourierTierInr } from "@/lib/courier";
 import { whatsappLink } from "@/lib/site-config";
+import { COURIER_ADDRESS_ERROR, COURIER_ADDRESS_MAX, normalizeCourierAddress } from "@/lib/courier-address";
 
 const TIERS = COURIER_TIERS;
 
@@ -21,6 +22,7 @@ export function CourierPaymentForm() {
   const [selected, setSelected] = useState<CourierTierInr | null>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,6 +39,10 @@ export function CourierPaymentForm() {
       setError(PAYER_PHONE_ERROR);
       return;
     }
+    if (!normalizeCourierAddress(address)) {
+      setError(COURIER_ADDRESS_ERROR);
+      return;
+    }
     setError(null);
     setProcessing(true);
 
@@ -51,7 +57,12 @@ export function CourierPaymentForm() {
       const orderRes = await fetch("/api/razorpay/create-courier-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amountInr: selected, patientName: name, patientPhone: phone }),
+        body: JSON.stringify({
+          amountInr: selected,
+          patientName: name,
+          patientPhone: phone,
+          deliveryAddress: address,
+        }),
       });
       const order = await orderRes.json();
 
@@ -179,9 +190,17 @@ export function CourierPaymentForm() {
           onChange={(e) => setPhone(e.target.value)}
           className="w-full rounded-sm border border-navy/20 px-3 py-2 text-sm focus:border-amber focus:outline-none"
         />
+        <textarea
+          placeholder="Delivery address with 6-digit PIN code (house, street, area, city, state)"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          maxLength={COURIER_ADDRESS_MAX}
+          rows={3}
+          className="w-full rounded-sm border border-navy/20 px-3 py-2 text-sm focus:border-amber focus:outline-none"
+        />
         <p className="text-[12px] text-text-light">
-          We use your name and number only for this parcel, and to call you if the payment
-          doesn&apos;t go through.
+          We use your name, number and address only for this parcel, and to call you if the
+          payment doesn&apos;t go through.
         </p>
       </div>
 
