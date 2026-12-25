@@ -3,6 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { failureReason, loadRazorpayScript, reportPaymentIssue } from "@/lib/razorpay-client";
+import {
+  trackBeginCheckout,
+  trackCheckoutClosed,
+  trackPaymentFailed,
+  trackPurchase,
+  type CheckoutContext,
+} from "@/lib/conversion-events";
 import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import type { PricingPlan } from "@/lib/types";
 import { getCourierFeeForPlanCode } from "@/lib/courier";
@@ -86,6 +93,23 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
       const description =
         mode === "registration" ? `${order.planTitle} — Registration Only` : order.planTitle;
 
+      // GA4 ecommerce details, taken from the server's order (amount is in
+      // paise). Plan code and title only — nothing the patient typed.
+      const valueInr = Number(order.amount) / 100;
+      const courierInr = mode === "full" && typeof order.courierFee === "number" ? order.courierFee : 0;
+      const checkout: CheckoutContext = {
+        orderId: order.orderId,
+        paymentType: mode,
+        valueInr,
+        currency: order.currency ?? "INR",
+        items: [
+          { item_id: plan.code, item_name: description, price: valueInr - courierInr, quantity: 1 },
+          ...(courierInr
+            ? [{ item_id: "medicine_courier", item_name: "Medicine courier", price: courierInr, quantity: 1 }]
+            : []),
+        ],
+      };
+
       let dismissHandler = () => setStep("form");
       const razorpay = new window.Razorpay({
         key: order.keyId,
@@ -107,6 +131,7 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
             body: JSON.stringify(response),
           });
           if (verifyRes.ok) {
+            trackPurchase(checkout);
             router.push(`/booking-confirmed?plan=${encodeURIComponent(description)}`);
           } else {
             setError("Payment succeeded but couldn't be verified. Please WhatsApp us your payment ID.");
@@ -121,10 +146,15 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
       razorpay.on("payment.failed", (response) => {
         failed = true;
         reportPaymentIssue(order.orderId, "failed", failureReason(response));
+        trackPaymentFailed(checkout, response?.error?.reason);
       });
       razorpay.open();
+      trackBeginCheckout(checkout);
       dismissHandler = () => {
-        if (!failed) reportPaymentIssue(order.orderId, "closed");
+        if (!failed) {
+          reportPaymentIssue(order.orderId, "closed");
+          trackCheckoutClosed(checkout);
+        }
         setPaymentIssue(true);
         setStep("form");
       };

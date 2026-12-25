@@ -3,6 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { failureReason, loadRazorpayScript, reportPaymentIssue } from "@/lib/razorpay-client";
+import {
+  trackBeginCheckout,
+  trackCheckoutClosed,
+  trackPaymentFailed,
+  trackPurchase,
+  type CheckoutContext,
+} from "@/lib/conversion-events";
 import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import { COURIER_TIERS, type CourierTierInr } from "@/lib/courier";
 import { whatsappLink } from "@/lib/site-config";
@@ -52,6 +59,24 @@ export function CourierPaymentForm() {
         throw new Error(order?.error ?? "Something went wrong.");
       }
 
+      // GA4 ecommerce details from the server's order (amount in paise).
+      const valueInr = Number(order.amount) / 100;
+      const tier = TIERS.find((t) => t.amountInr === selected);
+      const checkout: CheckoutContext = {
+        orderId: order.orderId,
+        paymentType: "courier",
+        valueInr,
+        currency: order.currency ?? "INR",
+        items: [
+          {
+            item_id: `courier_${selected}`,
+            item_name: tier ? `Medicine courier — ${tier.months}` : "Medicine courier",
+            price: valueInr,
+            quantity: 1,
+          },
+        ],
+      };
+
       let failed = false;
       const razorpay = new window.Razorpay({
         key: order.keyId,
@@ -73,6 +98,7 @@ export function CourierPaymentForm() {
             body: JSON.stringify(response),
           });
           if (verifyRes.ok) {
+            trackPurchase(checkout);
             router.push(`/booking-confirmed?plan=${encodeURIComponent("Medicine Courier")}`);
           } else {
             setError("Payment succeeded but couldn't be verified. Please WhatsApp us your payment ID.");
@@ -81,7 +107,10 @@ export function CourierPaymentForm() {
         },
         modal: {
           ondismiss: () => {
-            if (!failed) reportPaymentIssue(order.orderId, "closed");
+            if (!failed) {
+              reportPaymentIssue(order.orderId, "closed");
+              trackCheckoutClosed(checkout);
+            }
             setError("The payment didn't go through. Please try again, or WhatsApp us and we'll help.");
             setProcessing(false);
           },
@@ -90,8 +119,10 @@ export function CourierPaymentForm() {
       razorpay.on("payment.failed", (response) => {
         failed = true;
         reportPaymentIssue(order.orderId, "failed", failureReason(response));
+        trackPaymentFailed(checkout, response?.error?.reason);
       });
       razorpay.open();
+      trackBeginCheckout(checkout);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please WhatsApp us instead.");
       setProcessing(false);
