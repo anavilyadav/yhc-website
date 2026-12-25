@@ -12,7 +12,8 @@ export default function Hero() {
     <section className="bg-cream px-5 py-10 md:py-24">
       <div className="mx-auto max-w-4xl text-center">
         <h1 className="hero-text font-serif text-2xl leading-snug text-navy sm:text-3xl md:text-5xl md:leading-tight">
-          When Every Treatment Has Failed — Homeopathy Still Has an Answer.
+          We Take On the Cases Others Turn Away — Chronic, Complex, Long-Standing Illness Since
+          1991
         </h1>
 
         <VideoEmbed
@@ -42,8 +43,8 @@ export default function Hero() {
         </div>
 
         <p className="mt-4 text-sm font-semibold text-amber-dark">
-          Every case is personally overseen by Dr T P Yadav or Dr Anavil Yadav — we&apos;re a family
-          practice, not a chain, so weekly appointment slots are genuinely limited.
+          Your case is taken in detail by our clinical team and personally reviewed by Dr T P
+          Yadav or Dr Anavil Yadav, who give every prescription — a family practice, not a chain.
         </p>
 
         {siteConfig.social.googleBusinessProfile && (
