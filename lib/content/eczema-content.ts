@@ -22,7 +22,7 @@ export const ECZEMA_PAGE: DiseaseSubPageContent = {
     "childhood eczema treatment Jaipur",
   ],
   hero: {
-    headline: "Eczema Comes Back Every Season Because the Cream Only Calms the Itch.",
+    headline: "Homeopathy for Eczema in Jaipur — Eczema Comes Back Every Season Because the Cream Only Calms the Itch.",
     subheadline:
       "Moisturisers and steroid creams bring real relief — but for most patients the dryness, redness and itching return with the next change of weather, the next stressful week, or the next food trigger. That pattern exists because eczema is driven by an underlying immune hypersensitivity, not a defect in the skin itself. Constitutional homeopathic treatment at Yadav Homeo Clinic addresses that hypersensitivity directly.",
     trustLine: "35+ Years Treating Chronic Skin Disease | Constitutional — No Steroid Dependency | Online Consultation Available",

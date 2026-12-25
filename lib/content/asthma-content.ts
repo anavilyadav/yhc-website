@@ -23,7 +23,7 @@ export const ASTHMA_PAGE: DiseaseSubPageContent = {
     "bronchial asthma homeopathy Jaipur",
   ],
   hero: {
-    headline: "The Inhaler Controls the Attack. It Does Not Reduce Your Sensitivity to the Trigger.",
+    headline: "Homeopathy for Asthma in Jaipur — The Inhaler Controls the Attack. It Does Not Reduce Your Sensitivity to the Trigger.",
     subheadline:
       "Reliever inhalers and steroid preventers are safe, effective and often life-saving in the moment — we fully support their use. But years of inhaler use do not make your lungs any less reactive to dust, cold air or exercise. Constitutional homeopathic treatment at Yadav Homeo Clinic works at exactly that level — the underlying bronchial hypersensitivity that makes attacks possible in the first place.",
     trustLine: "35+ Years Treating Chronic Respiratory Disease | Constitutional — Alongside Your Inhaler, Not Instead Of | Online Consultation Available",

@@ -29,7 +29,7 @@ export const CEREBRAL_PALSY_PAGE: DiseaseSubPageContent = {
     "cerebral palsy Jaipur doctor",
   ],
   hero: {
-    headline: "Cerebral Palsy — Supporting Every Bit of Progress Your Child Makes.",
+    headline: "Homeopathy for Cerebral Palsy in Jaipur — Supporting Every Bit of Progress Your Child Makes.",
     subheadline:
       "Physiotherapy, occupational therapy and speech therapy remain the core of Cerebral Palsy management, and nothing here replaces them. What constitutional homeopathic treatment adds is a healthier, more responsive child underneath that therapy — better sleep, better digestion, less spasticity — so the hours of therapy your family invests produce more.",
     trustLine: "Supportive Constitutional Care | Works Alongside Physiotherapy & OT | Online Consultation Available",

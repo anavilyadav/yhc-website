@@ -31,7 +31,7 @@ export const DOWN_SYNDROME_PAGE: DiseaseSubPageContent = {
     "Down syndrome child immunity homeopathy",
   ],
   hero: {
-    headline: "Down Syndrome — Helping Your Child Reach Their Own Potential, Fully Supported.",
+    headline: "Homeopathy for Down Syndrome in Jaipur — Helping Your Child Reach Their Own Potential, Fully Supported.",
     subheadline:
       "Down syndrome cannot be changed by any treatment — the extra chromosome remains. What families consistently find at Yadav Homeo Clinic is a healthier, more engaged child: fewer infections, better digestion, better sleep, and — parents and teachers regularly tell us — more alertness and engagement in daily life and learning.",
     trustLine: "5,000+ Special Children Treated | Supportive Constitutional Care | Online Consultation Available",
