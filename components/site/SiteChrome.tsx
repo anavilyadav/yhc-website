@@ -7,6 +7,7 @@ import MobileStickyBar from "@/components/site/MobileStickyBar";
 import FloatingWhatsApp from "@/components/site/FloatingWhatsApp";
 import ExitIntentPopup from "@/components/site/ExitIntentPopup";
 import ContactLinkTracker from "@/components/site/ContactLinkTracker";
+import ScrollDepthTracker from "@/components/site/ScrollDepthTracker";
 import type { SiteSettings, ClinicLocation } from "@/lib/types";
 
 /**
@@ -38,6 +39,7 @@ export default function SiteChrome({
       <FloatingWhatsApp />
       <ExitIntentPopup />
       <ContactLinkTracker />
+      <ScrollDepthTracker />
     </>
   );
 }
