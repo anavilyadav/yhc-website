@@ -1,4 +1,5 @@
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { createAuthClient, getAdminSession } from "@/lib/supabase/auth-server";
+import { AdminAccessDenied } from "@/app/admin/_components/AdminAccessDenied";
 import { createPhoto, updatePhoto, deletePhoto } from "./actions";
 import { CATEGORY_VIDEO_TAG_CLUSTERS, SUB_PAGE_VIDEO_TAG } from "@/lib/data/condition-video-tags";
 import { siteConfig } from "@/lib/site-config";
@@ -42,6 +43,9 @@ async function getAllPhotos(): Promise<PhotoRow[]> {
 }
 
 export default async function AdminPhotosPage() {
+  const session = await getAdminSession();
+  if (!session.ok) return <AdminAccessDenied reason={session.reason} email={session.email} />;
+
   const photos = await getAllPhotos();
 
   return (

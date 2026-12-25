@@ -1,4 +1,5 @@
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { createAuthClient, getAdminSession } from "@/lib/supabase/auth-server";
+import { AdminAccessDenied } from "@/app/admin/_components/AdminAccessDenied";
 import { updateSettings } from "./actions";
 
 async function getSettingsRow() {
@@ -19,6 +20,9 @@ async function getSettingsRow() {
 }
 
 export default async function AdminSettingsPage() {
+  const session = await getAdminSession();
+  if (!session.ok) return <AdminAccessDenied reason={session.reason} email={session.email} />;
+
   const settings = await getSettingsRow();
 
   return (

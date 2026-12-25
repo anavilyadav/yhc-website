@@ -6,12 +6,23 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Fixed text per error code from app/admin/actions.ts — the query string
+// is never shown as-is.
+const ERROR_TEXT: Record<string, string> = {
+  invalid: "Wrong email or password.",
+  "not-admin": "This account doesn't have admin access. Sign in with the clinic's admin account.",
+  "check-unavailable":
+    "Admin access couldn't be checked with the database, so sign-in was stopped. If this is a new deploy, the database update (migration 0036) must be applied first.",
+  unconfigured: "Supabase is not configured on this deploy.",
+};
+
 export default async function AdminLoginPage({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error: errorCode } = await searchParams;
+  const error = errorCode ? (ERROR_TEXT[errorCode] ?? "Sign-in failed. Please try again.") : null;
 
   return (
     <div className="flex min-h-[70vh] items-center justify-center bg-cream-bg px-5 py-16">

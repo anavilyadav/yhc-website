@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { getAdminSession } from "@/lib/supabase/auth-server";
+import { AdminAccessDenied } from "@/app/admin/_components/AdminAccessDenied";
 
 const sections = [
   {
     href: "/admin/leads",
     title: "Leads",
-    description: "Everyone who submitted the Contact form or completed the Root Cause Assessment, newest first.",
+    description: "Everyone who submitted the Contact form, the WhatsApp form or the Root Cause Assessment, newest first. Archive what you have handled.",
   },
   {
     href: "/admin/videos",
@@ -23,7 +25,10 @@ const sections = [
   },
 ];
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  const session = await getAdminSession();
+  if (!session.ok) return <AdminAccessDenied reason={session.reason} email={session.email} />;
+
   return (
     <div>
       <h1 className="font-serif text-2xl text-navy">Admin</h1>

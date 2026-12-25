@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { requireAdmin } from "@/lib/supabase/auth-server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
@@ -26,8 +26,7 @@ async function uploadPhotoFile(supabase: SupabaseClient, file: File): Promise<st
 }
 
 export async function createPhoto(formData: FormData) {
-  const supabase = await createAuthClient();
-  if (!supabase) return;
+  const { supabase } = await requireAdmin();
 
   const file = formData.get("image_file");
   const uploadedUrl = file instanceof File ? await uploadPhotoFile(supabase, file) : null;
@@ -44,8 +43,7 @@ export async function createPhoto(formData: FormData) {
 }
 
 export async function updatePhoto(formData: FormData) {
-  const supabase = await createAuthClient();
-  if (!supabase) return;
+  const { supabase } = await requireAdmin();
 
   const id = String(formData.get("id") ?? "");
   const file = formData.get("image_file");
@@ -69,8 +67,7 @@ export async function updatePhoto(formData: FormData) {
 }
 
 export async function deletePhoto(formData: FormData) {
-  const supabase = await createAuthClient();
-  if (!supabase) return;
+  const { supabase } = await requireAdmin();
 
   const id = String(formData.get("id") ?? "");
   await supabase.from("gallery_photos").delete().eq("id", id);
