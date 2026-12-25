@@ -7,7 +7,7 @@ const steps = [
   {
     label: "Consult",
     title: "Deep Case Analysis — 45 to 60 Minutes",
-    text: "Dr Yadav spends 45 to 60 minutes understanding your full medical history, symptoms, lifestyle and emotional patterns. This is not a 5-minute prescription. The time we invest here determines the accuracy of everything that follows.",
+    text: "A doctor from our clinical team spends 45 to 60 minutes understanding your full medical history, symptoms, lifestyle and emotional patterns, and Dr T P Yadav or Dr Anavil Yadav then reviews your case and gives the prescription. This is not a 5-minute prescription. The time we invest here determines the accuracy of everything that follows.",
   },
   {
     label: "Prescribe",

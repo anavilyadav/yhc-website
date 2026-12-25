@@ -18,7 +18,7 @@ export const onlineConsultationSeo = {
 export const onlineConsultationHero = {
   headline: "The Same Consultation. Without the Distance.",
   subheadline:
-    "For over 35 years, patients have travelled from across India to sit with Dr T P Yadav and Dr Anavil Yadav at Yadav Homeo Clinic, Jaipur. Today, patients from Delhi, Mumbai, London and Dubai receive the same depth of care — the same 45-minute case-taking, the same constitutional prescription — without leaving their city.",
+    "For over 35 years, patients have travelled from across India to sit with Dr T P Yadav and Dr Anavil Yadav at Yadav Homeo Clinic, Jaipur. Today, patients from Delhi, Mumbai, London and Dubai receive the same depth of care — the same 45–60 minute case-taking, the same constitutional prescription — without leaving their city.",
   trustLine:
     "15+ Countries Served | Same Prescription Process as In-Clinic | All Reports Reviewed Personally | WhatsApp Support Throughout Treatment",
 };
@@ -27,7 +27,7 @@ export const honestAnswerSection: DiseasePageSection = {
   heading: "Honest Answer: Yes — Because Homeopathy Is Based on What You Tell Us, Not What We Can Touch",
   paragraphs: [
     "This is the question every online patient asks — and it deserves a real answer.",
-    "Classical homeopathic diagnosis does not depend on physical examination the way allopathy does. It depends on a detailed conversation — about your symptoms, their character, what makes them better or worse, your emotional state, your sleep patterns, your food preferences, your family history. All of this can be gathered with equal accuracy through a video call or a detailed written intake form.",
+    "Classical homeopathic diagnosis does not depend on physical examination the way allopathy does. It depends on a detailed conversation — about your symptoms, their character, what makes them better or worse, your emotional state, your sleep patterns, your food preferences, your family history. All of this can be gathered with equal accuracy on a detailed call, with your reports and photographs shared on WhatsApp.",
     "We have been treating online patients for several years. Our case records show no meaningful difference in treatment outcomes between online and in-clinic patients when the case-taking is thorough. The prescription is based on your totality of symptoms — not on whether we shook your hand.",
     "That said, online consultation works best for chronic conditions — vitiligo, PCOS, thyroid, kidney disease, psoriasis, autism, migraines, arthritis. For acute emergencies, please visit us in person or your nearest emergency facility.",
   ],
@@ -35,16 +35,16 @@ export const honestAnswerSection: DiseasePageSection = {
 
 export const processSteps: { title: string; body: string }[] = [
   {
-    title: "Share Your Details, Then Register",
-    body: "Send us your name, problem and city (WhatsApp, call, or the details button on this site) — our team calls you back. You register by paying the consultation fee online. Your full case history — main complaint, past treatments, family history, current medicines, sleep, diet and emotional patterns — is then taken on a call. It is the foundation of your prescription; the more you share, the more precisely we can prescribe.",
+    title: "Share Your Details",
+    body: "Send us your name, problem and city — on WhatsApp, by phone, or with the details button on this site. Our team calls you back, explains the process and the fee, and answers your questions.",
   },
   {
-    title: "Send Your Medical Reports",
-    body: "WhatsApp all relevant documents to +91-8949427254 — blood reports, scan reports, photographs (for skin conditions), specialist letters, previous homeopathic prescriptions. For kidney patients: creatinine, urea, eGFR, urine routine. For thyroid: TSH, T3, T4. For skin: clear photos in natural light, before any cream application.",
+    title: "Register by Paying Online",
+    body: "Pay securely online on our Appointment page — by UPI, card or net banking. If the online payment doesn't go through, pay by UPI and WhatsApp us the details. International patients: please call or WhatsApp our staff to confirm how to pay from your country. After payment, reception gives you a consultation slot within 7 days.",
   },
   {
-    title: "Make Payment",
-    body: "Pay securely online on our Appointment page — by UPI, card or net banking. If the online payment doesn't go through, pay by UPI and WhatsApp us the details. International patients: please call or WhatsApp our staff to confirm how to pay from your country.",
+    title: "Your Case History and Reports",
+    body: "A doctor from our clinical team takes your full case history on a call — main complaint, past treatments, family history, current medicines, sleep, diet and emotional patterns. It is the foundation of your prescription; the more you share, the more precisely we can prescribe. WhatsApp all relevant documents to +91-8949427254 — blood reports, scan reports, photographs (for skin conditions), specialist letters, previous homeopathic prescriptions. For kidney patients: creatinine, urea, eGFR, urine routine. For thyroid: TSH, T3, T4. For skin: clear photos in natural light, before any cream application.",
   },
   {
     title: "The Doctor's Consultation",
@@ -56,7 +56,7 @@ export const processSteps: { title: string; body: string }[] = [
   },
   {
     title: "Follow-up and Support",
-    body: "You are not alone after the prescription. WhatsApp us any time with questions. Your first follow-up is after 30 days — where we assess your response and adjust the prescription if needed. We continue monitoring your progress throughout treatment.",
+    body: "You are not alone after the prescription. WhatsApp us any time with questions. Follow-ups are usually every 4 to 6 weeks — at each one we assess your response and adjust the prescription if needed. We continue monitoring your progress throughout treatment.",
   },
 ];
 
