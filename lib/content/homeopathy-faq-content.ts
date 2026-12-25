@@ -53,12 +53,12 @@ export const homeopathyFaqCategories: FaqCategory[] = [
       {
         question: "Are homeopathic medicines safe for pregnant women?",
         answer:
-          "Yes. Classical homeopathic medicines are among the safest medicines available during pregnancy. They are used at the sub-molecular dilution level and carry no pharmacological risk to the foetus. Many pregnant women specifically seek homeopathic treatment to avoid pharmaceutical medications during pregnancy. Always inform your homeopath that you are pregnant so they can prescribe with appropriate care for your specific stage of pregnancy.",
+          "Homeopathic medicines are gentle and are given to pregnant women. Please always tell us if you are pregnant, planning a pregnancy or breastfeeding, and mention every medicine you take, so the doctor can prescribe with the right care.",
       },
       {
         question: "Are homeopathic medicines safe for newborns and infants?",
         answer:
-          "Yes. Homeopathic medicines are completely safe from birth. At Yadav Homeo Clinic, we treat infants as young as 2-3 weeks for conditions like colic, feeding difficulties and neonatal jaundice. The medicines are dissolved in a small amount of water and given by dropper — completely gentle. The medicines are generally well tolerated at every age, with minimal side effects; a few children may show a brief, temporary flare at the start, which we monitor.",
+          "Homeopathic medicines are gentle and are given to children, including infants. Please always tell us your child's age and mention every medicine your child takes, so the doctor can prescribe with the right care.",
       },
       {
         question: "Can homeopathy and Ayurveda be taken together?",
