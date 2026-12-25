@@ -39,6 +39,14 @@ import { slugify, autoShortenHeading } from "@/lib/utils";
 // fast, cached static responses the rest of the time.
 export const revalidate = 3600;
 
+// MI-049: an unknown slug returns the route-level 404 (the prerendered
+// branded not-found page, full HTML) instead of calling notFound() at
+// request time, which in this Next.js version sends an empty HTML shell
+// and only draws the 404 text after JavaScript runs.
+// A disease page published in Supabase after a deploy now needs the next
+// deploy to go live (new pages also need code: related links, sitemap).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const slugs = await getAllDiseasePageSlugs();
   return slugs.map((slug) => ({ slug }));

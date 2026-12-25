@@ -9,6 +9,13 @@ import { WhatsAppIcon, CheckIcon, GlobeIcon } from "@/components/shared/icons";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbSchema, buildFAQPageSchema } from "@/lib/schema";
 
+// MI-049: an unknown slug returns the route-level 404 (the prerendered
+// branded not-found page, full HTML) instead of calling notFound() at
+// request time, which in this Next.js version sends an empty HTML shell
+// and only draws the 404 text after JavaScript runs. The city list
+// is in code, so nothing changes for real cities.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return CITIES.map((c) => ({ city: c.slug }));
 }
