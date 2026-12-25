@@ -39,7 +39,10 @@ export async function proxy(request: NextRequest) {
 
   const response = await updateSession(request);
 
-  if (request.nextUrl.hostname !== productionHost || request.nextUrl.pathname.startsWith("/admin")) {
+  // Read the host from the Host header (as the redirect below does), not
+  // only from nextUrl: proxy runs on Node, where nextUrl's hostname may not
+  // be the public domain. A wrong value here would noindex the live site.
+  if (requestHost(request) !== productionHost || request.nextUrl.pathname.startsWith("/admin")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 
@@ -68,8 +71,7 @@ function redirectVercelAppToProductionDomain(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname === "/api" || pathname.startsWith("/api/")) return null;
 
-  const host = (request.headers.get("host") ?? request.nextUrl.host).toLowerCase().replace(/:\d+$/, "");
-  if (!host.endsWith(".vercel.app")) return null;
+  if (!requestHost(request).endsWith(".vercel.app")) return null;
 
   // Fold the legacy /Appointment redirect into the same hop.
   // Path and query are assigned separately (not new URL(path, base)) so a
@@ -78,6 +80,11 @@ function redirectVercelAppToProductionDomain(request: NextRequest) {
   target.pathname = pathname === "/Appointment" ? "/appointment" : pathname;
   target.search = search;
   return NextResponse.redirect(target, 308);
+}
+
+/** Public host of this request: Host header first, lowercased, no port. */
+function requestHost(request: NextRequest) {
+  return (request.headers.get("host") ?? request.nextUrl.host).toLowerCase().replace(/:\d+$/, "");
 }
 
 export const config = {
