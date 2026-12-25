@@ -1,6 +1,9 @@
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import Link from "next/link";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAdminSession } from "@/lib/supabase/auth-server";
 import { whatsappLinkTo } from "@/lib/site-config";
-import { deleteContactSubmission, deleteAssessmentSubmission, deleteWhatsappLead } from "./actions";
+import { AdminAccessDenied } from "@/app/admin/_components/AdminAccessDenied";
+import { archiveLead, unarchiveLead } from "./actions";
 
 interface ContactRow {
   id: string;
@@ -13,6 +16,7 @@ interface ContactRow {
   heard_from: string | null;
   message: string | null;
   created_at: string;
+  deleted_at: string | null;
 }
 
 interface AssessmentRow {
@@ -25,6 +29,7 @@ interface AssessmentRow {
   name: string;
   phone: string;
   created_at: string;
+  deleted_at: string | null;
 }
 
 interface WhatsappLeadRow {
@@ -37,6 +42,7 @@ interface WhatsappLeadRow {
   plan_label: string | null;
   page_path: string | null;
   created_at: string;
+  deleted_at: string | null;
 }
 
 type Lead =
@@ -56,23 +62,35 @@ const KIND_LABEL: Record<string, string> = {
   international: "International patient",
 };
 
-async function getLeads(): Promise<Lead[]> {
-  const supabase = await createAuthClient();
-  if (!supabase) return [];
+// Archived = deleted_at set (soft delete, owner Q88). The default view
+// shows only active leads; ?archived=1 shows only archived ones.
+async function getLeads(supabase: SupabaseClient, archived: boolean): Promise<Lead[]> {
+  let contactQuery = supabase
+    .from("contact_submissions")
+    .select(
+      "id, full_name, phone, email, city_country, consultation_type, condition, heard_from, message, created_at, deleted_at"
+    );
+  let assessmentQuery = supabase
+    .from("assessment_submissions")
+    .select("id, concern, duration, prior_treatment, impact, preference, name, phone, created_at, deleted_at");
+  let whatsappQuery = supabase
+    .from("whatsapp_leads")
+    .select("id, name, phone, problem, location, kind, plan_label, page_path, created_at, deleted_at");
+
+  if (archived) {
+    contactQuery = contactQuery.not("deleted_at", "is", null);
+    assessmentQuery = assessmentQuery.not("deleted_at", "is", null);
+    whatsappQuery = whatsappQuery.not("deleted_at", "is", null);
+  } else {
+    contactQuery = contactQuery.is("deleted_at", null);
+    assessmentQuery = assessmentQuery.is("deleted_at", null);
+    whatsappQuery = whatsappQuery.is("deleted_at", null);
+  }
 
   const [contactRes, assessmentRes, whatsappRes] = await Promise.all([
-    supabase
-      .from("contact_submissions")
-      .select("id, full_name, phone, email, city_country, consultation_type, condition, heard_from, message, created_at")
-      .order("created_at", { ascending: false }),
-    supabase
-      .from("assessment_submissions")
-      .select("id, concern, duration, prior_treatment, impact, preference, name, phone, created_at")
-      .order("created_at", { ascending: false }),
-    supabase
-      .from("whatsapp_leads")
-      .select("id, name, phone, problem, location, kind, plan_label, page_path, created_at")
-      .order("created_at", { ascending: false }),
+    contactQuery.order("created_at", { ascending: false }),
+    assessmentQuery.order("created_at", { ascending: false }),
+    whatsappQuery.order("created_at", { ascending: false }),
   ]);
 
   const contactLeads: Lead[] = (contactRes.data ?? []).map((row) => ({
@@ -117,19 +135,39 @@ function formatDate(iso: string): string {
   });
 }
 
-export default async function AdminLeadsPage() {
-  const leads = await getLeads();
+export default async function AdminLeadsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ archived?: string }>;
+}) {
+  const session = await getAdminSession();
+  if (!session.ok) return <AdminAccessDenied reason={session.reason} email={session.email} />;
+
+  const { archived: archivedParam } = await searchParams;
+  const archived = archivedParam === "1";
+  const leads = await getLeads(session.supabase, archived);
 
   return (
     <div>
-      <h1 className="font-serif text-2xl text-navy">Leads</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h1 className="font-serif text-2xl text-navy">{archived ? "Archived Leads" : "Leads"}</h1>
+        <Link
+          href={archived ? "/admin/leads" : "/admin/leads?archived=1"}
+          className="text-xs font-bold uppercase tracking-wide text-navy underline-offset-2 hover:underline"
+        >
+          {archived ? "Back to active leads" : "Show archived"}
+        </Link>
+      </div>
       <p className="mt-1 text-sm text-text-mid">
-        Everyone who submitted the Contact form, completed the Root Cause Assessment, or filled
-        the WhatsApp form, newest first — including anyone who never sent the WhatsApp message.
+        {archived
+          ? "Leads you archived, newest first. Unarchive one to move it back to the main list. Nothing here is erased."
+          : "Everyone who submitted the Contact form, completed the Root Cause Assessment, or filled the WhatsApp form, newest first — including anyone who never sent the WhatsApp message. Archive a lead to hide it from this list; it is kept and can be unarchived."}
       </p>
 
       <div className="mt-8 space-y-4">
-        {leads.length === 0 && <p className="text-sm text-text-mid">No leads yet.</p>}
+        {leads.length === 0 && (
+          <p className="text-sm text-text-mid">{archived ? "No archived leads." : "No leads yet."}</p>
+        )}
 
         {leads.map((lead) => (
           <div
@@ -152,7 +190,10 @@ export default async function AdminLeadsPage() {
                 <h2 className="mt-1.5 font-serif text-lg text-navy">
                   {lead.source === "contact" ? lead.row.full_name : lead.row.name}
                 </h2>
-                <p className="text-xs text-text-light">{formatDate(lead.createdAt)}</p>
+                <p className="text-xs text-text-light">
+                  {formatDate(lead.createdAt)}
+                  {lead.row.deleted_at && <> · Archived {formatDate(lead.row.deleted_at)}</>}
+                </p>
               </div>
               <div className="flex gap-2">
                 <a
@@ -163,22 +204,24 @@ export default async function AdminLeadsPage() {
                 >
                   WhatsApp {lead.row.phone}
                 </a>
-                <form
-                  action={
-                    lead.source === "contact"
-                      ? deleteContactSubmission
-                      : lead.source === "whatsapp"
-                        ? deleteWhatsappLead
-                        : deleteAssessmentSubmission
-                  }
-                >
+                <form action={archived ? unarchiveLead : archiveLead}>
+                  <input type="hidden" name="source" value={lead.source} />
                   <input type="hidden" name="id" value={lead.row.id} />
-                  <button
-                    type="submit"
-                    className="rounded-sm border border-red-300 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-red-600 hover:bg-red-50"
-                  >
-                    Delete
-                  </button>
+                  {archived ? (
+                    <button
+                      type="submit"
+                      className="rounded-sm border border-navy/30 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-navy hover:bg-navy/5"
+                    >
+                      Unarchive
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      className="rounded-sm border border-red-300 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-red-600 hover:bg-red-50"
+                    >
+                      Archive
+                    </button>
+                  )}
                 </form>
               </div>
             </div>
