@@ -294,7 +294,7 @@ const FALLBACK_FAQS: FaqItem[] = [
     sortOrder: 13,
     question: "What is your refund and rescheduling policy?",
     answer:
-      "Refund: if we cannot give you a consultation slot within 7 days of your payment, you get a full refund. Once your case-taking has started, payments are not refundable. Rescheduling: please tell us at least 24 hours in advance by call or WhatsApp, and reception will give you the next available slot.",
+      "Refund: if we cannot give you a consultation slot within 7 days of your payment, you get a full refund. Once your case-taking has started, payments are not refundable. Rescheduling: please tell us at least 24 hours in advance by call or WhatsApp, and reception will give you the next available slot. If you miss an appointment without telling us, reception will give you a new appointment as per the next availability.",
   },
 ];
 
