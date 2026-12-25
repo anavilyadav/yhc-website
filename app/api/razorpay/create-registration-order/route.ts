@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import { getPricingPlanByCode } from "@/lib/data/appointment";
 import { createRazorpayOrder, getRazorpayKeyId, isRazorpayConfigured } from "@/lib/razorpay";
 
@@ -29,13 +30,20 @@ export async function POST(request: Request) {
 
   const planCode = body.planCode?.trim();
   const patientName = body.patientName?.trim();
-  const patientPhone = body.patientPhone?.trim();
+  const patientPhone = normalizePayerPhone(body.patientPhone ?? "");
 
   if (!planCode || !patientName || !patientPhone) {
     return NextResponse.json(
       { error: "Plan, name and phone are required." },
       { status: 400 }
     );
+  }
+
+  if (!patientPhone) {
+    return NextResponse.json({ error: PAYER_PHONE_ERROR }, { status: 400 });
+  }
+  if ((patientName?.length ?? 0) > 100) {
+    return NextResponse.json({ error: "Please enter a shorter name." }, { status: 400 });
   }
 
   if (!planCode.startsWith("new_patient")) {

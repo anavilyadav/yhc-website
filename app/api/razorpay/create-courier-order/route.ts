@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import { createRazorpayOrder, getRazorpayKeyId, isRazorpayConfigured } from "@/lib/razorpay";
 import { isValidCourierTier } from "@/lib/courier";
 
@@ -26,13 +27,20 @@ export async function POST(request: Request) {
 
   const amountInr = body.amountInr;
   const patientName = body.patientName?.trim();
-  const patientPhone = body.patientPhone?.trim();
+  const patientPhone = normalizePayerPhone(body.patientPhone ?? "");
 
   if (!amountInr || !patientName || !patientPhone) {
     return NextResponse.json(
       { error: "Parcel size, name and phone are required." },
       { status: 400 }
     );
+  }
+
+  if (!patientPhone) {
+    return NextResponse.json({ error: PAYER_PHONE_ERROR }, { status: 400 });
+  }
+  if ((patientName?.length ?? 0) > 100) {
+    return NextResponse.json({ error: "Please enter a shorter name." }, { status: 400 });
   }
 
   // Only the fixed, published tiers are ever accepted — a tampered

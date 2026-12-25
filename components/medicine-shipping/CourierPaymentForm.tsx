@@ -2,35 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { CourierTierInr } from "@/lib/courier";
+import { failureReason, loadRazorpayScript, reportPaymentIssue } from "@/lib/razorpay-client";
+import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
+import { COURIER_TIERS, type CourierTierInr } from "@/lib/courier";
+import { whatsappLink } from "@/lib/site-config";
 
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-  }
-}
-
-const TIERS: { months: string; amountInr: CourierTierInr }[] = [
-  { months: "1 month", amountInr: 200 },
-  { months: "3 months", amountInr: 300 },
-  { months: "6 months", amountInr: 600 },
-  { months: "9 months", amountInr: 900 },
-  { months: "12 months", amountInr: 1200 },
-];
-
-function loadRazorpayScript(): Promise<boolean> {
-  return new Promise((resolve) => {
-    if (window.Razorpay) {
-      resolve(true);
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-}
+const TIERS = COURIER_TIERS;
 
 export function CourierPaymentForm() {
   const router = useRouter();
@@ -47,6 +24,10 @@ export function CourierPaymentForm() {
     }
     if (!name.trim() || !phone.trim()) {
       setError("Please enter your name and phone number.");
+      return;
+    }
+    if (!normalizePayerPhone(phone)) {
+      setError(PAYER_PHONE_ERROR);
       return;
     }
     setError(null);
@@ -71,6 +52,7 @@ export function CourierPaymentForm() {
         throw new Error(order?.error ?? "Something went wrong.");
       }
 
+      let failed = false;
       const razorpay = new window.Razorpay({
         key: order.keyId,
         amount: order.amount,
@@ -98,8 +80,16 @@ export function CourierPaymentForm() {
           }
         },
         modal: {
-          ondismiss: () => setProcessing(false),
+          ondismiss: () => {
+            if (!failed) reportPaymentIssue(order.orderId, "closed");
+            setError("The payment didn't go through. Please try again, or WhatsApp us and we'll help.");
+            setProcessing(false);
+          },
         },
+      });
+      razorpay.on("payment.failed", (response) => {
+        failed = true;
+        reportPaymentIssue(order.orderId, "failed", failureReason(response));
       });
       razorpay.open();
     } catch (err) {
@@ -128,7 +118,20 @@ export function CourierPaymentForm() {
             <span className="text-xs font-normal">₹{tier.amountInr.toLocaleString("en-IN")}</span>
           </button>
         ))}
+        <a
+          href={whatsappLink("Hello, I need a courier charge for more than 6 months of medicine.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-sm border border-navy/20 px-3 py-2.5 text-center text-sm font-semibold text-navy transition-colors hover:border-amber"
+        >
+          More than 6 months
+          <br />
+          <span className="text-xs font-normal">Ask us on WhatsApp</span>
+        </a>
       </div>
+      <p className="mt-2 text-[12px] text-text-light">
+        The courier charge depends on how many months&apos; medicine is in the parcel.
+      </p>
 
       <div className="mt-5 space-y-2">
         <input
@@ -145,6 +148,10 @@ export function CourierPaymentForm() {
           onChange={(e) => setPhone(e.target.value)}
           className="w-full rounded-sm border border-navy/20 px-3 py-2 text-sm focus:border-amber focus:outline-none"
         />
+        <p className="text-[12px] text-text-light">
+          We use your name and number only for this parcel, and to call you if the payment
+          doesn&apos;t go through.
+        </p>
       </div>
 
       {error && <p className="mt-2 text-[13px] text-red-700">{error}</p>}

@@ -2,33 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { failureReason, loadRazorpayScript, reportPaymentIssue } from "@/lib/razorpay-client";
+import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import type { PricingPlan } from "@/lib/types";
 import { getCourierFeeForPlanCode } from "@/lib/courier";
+import { whatsappLink } from "@/lib/site-config";
 import styles from "@/app/appointment/appointment.module.css";
-
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-  }
-}
 
 const REGISTRATION_FEE_INR = 1000;
 
 type PaymentMode = "full" | "registration";
-
-function loadRazorpayScript(): Promise<boolean> {
-  return new Promise((resolve) => {
-    if (window.Razorpay) {
-      resolve(true);
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-}
 
 export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
   const router = useRouter();
@@ -38,6 +21,9 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
   const [phone, setPhone] = useState("");
   const [includeCourier, setIncludeCourier] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Set when Razorpay reports a failed payment or the window is closed
+  // unpaid; shows the retry / WhatsApp help box (owner Q142).
+  const [paymentIssue, setPaymentIssue] = useState(false);
 
   // Consultation fee is identical online or in-clinic — courier is a
   // separate, real shipping cost that only applies when medicine is
@@ -61,7 +47,12 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
       setError("Please enter your name and phone number.");
       return;
     }
+    if (!normalizePayerPhone(phone)) {
+      setError(PAYER_PHONE_ERROR);
+      return;
+    }
     setError(null);
+    setPaymentIssue(false);
     setStep("processing");
 
     const scriptLoaded = await loadRazorpayScript();
@@ -95,6 +86,7 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
       const description =
         mode === "registration" ? `${order.planTitle} — Registration Only` : order.planTitle;
 
+      let dismissHandler = () => setStep("form");
       const razorpay = new window.Razorpay({
         key: order.keyId,
         amount: order.amount,
@@ -122,10 +114,20 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
           }
         },
         modal: {
-          ondismiss: () => setStep("form"),
+          ondismiss: () => dismissHandler(),
         },
       });
+      let failed = false;
+      razorpay.on("payment.failed", (response) => {
+        failed = true;
+        reportPaymentIssue(order.orderId, "failed", failureReason(response));
+      });
       razorpay.open();
+      dismissHandler = () => {
+        if (!failed) reportPaymentIssue(order.orderId, "closed");
+        setPaymentIssue(true);
+        setStep("form");
+      };
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please WhatsApp us instead.");
       setStep("form");
@@ -175,6 +177,16 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
         onChange={(e) => setPhone(e.target.value)}
         className={styles.payInput}
       />
+      <p className={styles.payNotice}>
+        Outside India? Start with + and your country code. We use your name and number only to
+        confirm this booking, and to call you if the payment doesn&apos;t go through.
+      </p>
+      {mode === "full" && courierFee === null && /_(\d+)m$/.test(plan.code) && (
+        <p className={styles.courierCheckbox}>
+          Consulting online? For more than 6 months of medicine, reception will tell you the
+          courier charge on WhatsApp.
+        </p>
+      )}
       {mode === "full" && courierFee !== null && (
         <label className={styles.courierCheckbox}>
           <input
@@ -182,12 +194,27 @@ export function RazorpayCheckoutButton({ plan }: { plan: PricingPlan }) {
             checked={includeCourier}
             onChange={(e) => setIncludeCourier(e.target.checked)}
           />
-          Consulting online? Ship my medicine to me (+₹{courierFee.toLocaleString("en-IN")}
+          Consulting online? Ship my medicine to me (+₹{courierFee.toLocaleString("en-IN")}{" "}
           courier — skip this if you&apos;ll collect in-clinic, or if you&apos;re in Jaipur and
           want to arrange your own fast local delivery)
         </label>
       )}
       {error && <p className={styles.payError}>{error}</p>}
+      {paymentIssue && !error && (
+        <div className={styles.payIssue}>
+          <p>
+            The payment didn&apos;t go through. You can try again, or WhatsApp us and our
+            reception will help you complete your booking.
+          </p>
+          <a
+            href={whatsappLink(`Hello, my online payment for ${plan.title} didn't go through. Please help me book.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp reception →
+          </a>
+        </div>
+      )}
       <button
         type="button"
         className={styles.cardCta}

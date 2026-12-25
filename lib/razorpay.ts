@@ -102,3 +102,30 @@ export function verifyRazorpaySignature({
   if (expectedBuf.length !== actualBuf.length) return false;
   return crypto.timingSafeEqual(expectedBuf, actualBuf);
 }
+
+export interface RazorpayOrderDetails {
+  id: string;
+  amount: number;
+  status: string;
+  notes: Record<string, string> | unknown[];
+}
+
+/**
+ * Reads one order back from Razorpay. Used by the payment-issue alert so
+ * that only a real order this site created can raise an alert, and the
+ * name / phone / plan come from the order itself, not from the browser.
+ */
+export async function fetchRazorpayOrder(orderId: string): Promise<RazorpayOrderDetails | null> {
+  if (!keyId || !keySecret) return null;
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  try {
+    const res = await fetch(`https://api.razorpay.com/v1/orders/${encodeURIComponent(orderId)}`, {
+      headers: { Authorization: `Basic ${auth}` },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    return res.json();
+  } catch {
+    return null;
+  }
+}
