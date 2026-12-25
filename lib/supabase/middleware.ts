@@ -6,9 +6,9 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 /**
  * Refreshes the Supabase Auth session cookie on every request (required by
- * @supabase/ssr in Next.js middleware) and redirects unauthenticated
+ * @supabase/ssr in Next.js middleware/proxy) and redirects unauthenticated
  * visitors away from /admin/* to /admin/login. Called from the root
- * middleware.ts alongside its existing noindex logic.
+ * proxy.ts (Next 16's name for middleware.ts) alongside its noindex logic.
  */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

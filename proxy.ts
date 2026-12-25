@@ -16,8 +16,12 @@ const productionHost = new URL(siteConfig.url).hostname;
  * Also refreshes the Supabase Auth session and gates /admin/* behind
  * login (see lib/supabase/middleware.ts) — the admin panel for the
  * videos/settings/gallery_photos tables added in this session.
+ *
+ * Next 16 renamed the `middleware.ts` file convention to `proxy.ts` (and
+ * the exported function to `proxy`); the behaviour is unchanged. Proxy
+ * always runs on the Node.js runtime, so no `runtime` export is allowed.
  */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // Case-sensitive on purpose: next.config.ts's redirects() matched this
   // path case-INSENSITIVELY, which meant the real /appointment page
   // (lowercase) was matching its own "/Appointment → /appointment" rule

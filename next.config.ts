@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
       // The /Appointment (capitalised) redirect used to live here, but
       // next.config.ts's redirects() matches case-INSENSITIVELY — it was
       // also matching the real, lowercase /appointment and redirecting it
-      // to itself in an infinite loop. Moved to middleware.ts, which does
+      // to itself in an infinite loop. Moved to proxy.ts (formerly middleware.ts), which does
       // an exact case-sensitive string comparison instead.
     ];
   },
