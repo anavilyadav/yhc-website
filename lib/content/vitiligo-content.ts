@@ -25,7 +25,7 @@ export const VITILIGO_PAGE: DiseaseSubPageContent = {
     "best vitiligo doctor Jaipur",
   ],
   hero: {
-    headline: "Vitiligo — When the Spread Stops, Healing Can Begin.",
+    headline: "Homeopathy for Vitiligo in Jaipur — When the Spread Stops, Healing Can Begin.",
     subheadline:
       "You have watched the white patches appear, spread, and affect parts of your face and body that have changed how you see yourself in the mirror. Three things need to happen: the spread must stop, the immune attack on melanocytes must be addressed, and wherever possible — the pigment must return. That is exactly what 35 years of classical homeopathic treatment at Yadav Homeo Clinic aims to do.",
     trustLine:

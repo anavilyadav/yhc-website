@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig, whatsappLink, telLink } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/shared/icons";
@@ -9,7 +10,19 @@ import { WhatsAppIcon } from "@/components/shared/icons";
  * renders inside the root layout (header, footer, mobile sticky bar stay)
  * and offers booking, WhatsApp, call and the most-visited conditions.
  * Next.js adds the noindex robots tag to 404 responses itself.
+ *
+ * MI-049 (25 Dec 2026): the title is a metadata export, not a <title> in
+ * the body. The body tag only reached the browser after JavaScript ran, so
+ * the raw HTML carried the homepage title (and the static 404 had two
+ * titles). The root layout's template turns this into
+ * "Page Not Found | Yadav Homeo Clinic".
  */
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description:
+    "This page could not be found. Book a consultation with Dr T P Yadav and Dr Anavil Yadav at Yadav Homeo Clinic, Jaipur, or pick a condition.",
+};
+
 const POPULAR = [
   { href: "/skin-diseases/vitiligo-treatment-jaipur", label: "Vitiligo" },
   { href: "/skin-diseases/psoriasis-treatment-jaipur", label: "Psoriasis" },
@@ -24,7 +37,6 @@ const POPULAR = [
 export default function NotFound() {
   return (
     <section className="bg-cream px-5 py-14 md:py-20">
-      <title>{`Page Not Found | ${siteConfig.name}`}</title>
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-sm font-bold uppercase tracking-wide text-amber-dark">Error 404</p>
         <h1 className="mt-3 font-serif text-2xl leading-snug text-navy md:text-4xl">

@@ -29,6 +29,13 @@ import { JsonLd } from "@/components/shared/JsonLd";
 // nothing new is written for this page.
 export const revalidate = 3600;
 
+// MI-049: an unknown slug returns the route-level 404 (the prerendered
+// branded not-found page, full HTML) instead of calling notFound() at
+// request time, which in this Next.js version sends an empty HTML shell
+// and only draws the 404 text after JavaScript runs. The slug list
+// comes from code (getConditionFaqSlugs), so nothing changes for real pages.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getConditionFaqSlugs().map((slug) => ({ slug }));
 }

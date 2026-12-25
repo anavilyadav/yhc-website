@@ -29,7 +29,7 @@ export const PSORIASIS_PAGE: DiseaseSubPageContent = {
     "plaque psoriasis treatment Jaipur",
   ],
   hero: {
-    headline: "Psoriasis Keeps Returning Because the Cream Only Treats the Surface.",
+    headline: "Homeopathy for Psoriasis in Jaipur — Psoriasis Keeps Returning Because the Cream Only Treats the Surface.",
     subheadline:
       "Steroid creams, tar preparations, phototherapy — most psoriasis patients have tried several before they ever consider homeopathy. Each brings temporary relief, and each flare returns when treatment stops. That pattern exists because psoriasis is driven by an overactive immune response, not a skin defect. Constitutional homeopathic treatment at Yadav Homeo Clinic addresses that immune activity directly.",
     trustLine:
