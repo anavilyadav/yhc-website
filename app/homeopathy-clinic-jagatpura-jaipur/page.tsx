@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getClinicLocations } from "@/lib/data/contact";
 import { ClinicLocationCard } from "@/components/contact/ClinicLocationCard";
+import { LocationHeroActions } from "@/components/contact/LocationHeroActions";
 import { PageVideo } from "@/components/shared/PageVideo";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPageVideos } from "@/lib/data/videos";
@@ -61,6 +62,10 @@ export default async function JagatpuraLocationPage() {
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-cream/80 md:text-base">
             {jagatpuraHero.intro}
           </p>
+          <LocationHeroActions
+            clinic={jagatpuraClinic}
+            whatsappMessage="Hello, I would like to book a consultation at the Jagatpura branch."
+          />
         </div>
       </section>
 

@@ -34,8 +34,10 @@ export const whyChooseUsJaipur = [
 
 export const conditionsTreatedLinks: { label: string; href: string }[] = [
   { label: "Vitiligo", href: "/skin-diseases/vitiligo-treatment-jaipur" },
-  { label: "Psoriasis", href: "/skin-diseases" },
-  { label: "Eczema", href: "/skin-diseases" },
+  { label: "Psoriasis", href: "/skin-diseases/psoriasis-treatment-jaipur" },
+  { label: "Eczema", href: "/skin-diseases/eczema-treatment-jaipur" },
+  { label: "Hair Fall & Alopecia", href: "/skin-diseases/hair-fall-treatment-jaipur" },
+  { label: "Piles, Fissure & Fistula", href: "/digestive-diseases/piles-fissure-fistula-treatment-jaipur" },
   { label: "Kidney Disease (High Creatinine)", href: "/renal-diseases" },
   { label: "Autism & Child Development", href: "/autism" },
   { label: "PCOS & Women's Health", href: "/womens-health" },
