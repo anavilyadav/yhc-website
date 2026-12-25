@@ -1,3 +1,4 @@
+import { getReviewDate } from "@/lib/page-reviews";
 import type { Metadata } from "next";
 import ContentSections from "@/components/disease-page/ContentSections";
 import FAQAccordion from "@/components/disease-page/FAQAccordion";
@@ -99,7 +100,7 @@ export default async function OnlineConsultationPage() {
 
       <div className="bg-white px-5 pt-10">
         <div className="mx-auto max-w-3xl">
-          <AuthorBox doctor={doctor} lastReviewed={new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })} />
+          <AuthorBox doctor={doctor} lastReviewed={getReviewDate("/online-consultation")} />
         </div>
       </div>
 

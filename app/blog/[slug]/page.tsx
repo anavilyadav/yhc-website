@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <BlogContent intro={post.intro} sections={post.sections} />
 
         <div className="mx-auto mt-10 max-w-3xl">
-          <AuthorBox doctor={doctor} lastReviewed={formatDate(post.publishedDate)} />
+          <AuthorBox doctor={doctor} publishedDate={formatDate(post.publishedDate)} />
         </div>
 
         <div className="mx-auto mt-6 max-w-3xl">

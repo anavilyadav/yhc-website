@@ -13,10 +13,14 @@ import { DoctorPhotoFallback } from "@/components/shared/DoctorPhotoFallback";
 export function AuthorBox({
   doctor,
   lastReviewed,
+  publishedDate,
   reviewedBy,
 }: {
   doctor: Doctor | null;
-  lastReviewed: string;
+  /** Real review date from lib/page-reviews.ts; no date line when null (owner Q30). */
+  lastReviewed?: string | null;
+  /** Blog posts: the publish date, labelled as such (it is not a review). */
+  publishedDate?: string;
   /** e.g. "Dr T P Yadav, BHMS, MD — Founder, 35+ years of clinical practice." Omitted when not applicable (e.g. Dr T P Yadav's own pages). */
   reviewedBy?: string;
 }) {
@@ -44,7 +48,12 @@ export function AuthorBox({
           {credentialYear ? ` (${credentialYear})` : ""}
           {registrationNumber && ` · ${registrationCouncil ?? "Reg. No."} ${registrationNumber}`}
         </p>
-        <p className="mt-1 text-[12px] text-text-light">Last reviewed: {lastReviewed}</p>
+        {publishedDate && (
+          <p className="mt-1 text-[12px] text-text-light">Published: {publishedDate}</p>
+        )}
+        {lastReviewed && (
+          <p className="mt-1 text-[12px] text-text-light">Last reviewed: {lastReviewed}</p>
+        )}
         {reviewedBy && (
           <p className="mt-0.5 text-[12px] text-text-light">Medically reviewed by {reviewedBy}</p>
         )}

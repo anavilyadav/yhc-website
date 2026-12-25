@@ -1,3 +1,4 @@
+import { getReviewDate } from "@/lib/page-reviews";
 import type { Metadata } from "next";
 import Link from "next/link";
 import DiseaseHero from "@/components/disease-page/DiseaseHero";
@@ -82,7 +83,7 @@ export default async function AsthmaPage() {
       <div className="mx-auto max-w-4xl px-5 pt-8">
         <AuthorBox
           doctor={doctor}
-          lastReviewed={new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}
+          lastReviewed={getReviewDate("/respiratory-diseases/asthma-treatment-jaipur")}
           reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD — Founder, 35+ years of clinical practice.`}
         />
       </div>

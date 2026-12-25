@@ -1,3 +1,4 @@
+import { getReviewDate } from "@/lib/page-reviews";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -71,10 +72,6 @@ export async function generateMetadata({
   };
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" });
-}
-
 export default async function DiseasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [page, doctor, videos, pricingPlans, relatedVideos, photos, allDoctors] = await Promise.all([
@@ -136,7 +133,7 @@ export default async function DiseasePage({ params }: { params: Promise<{ slug: 
       <div className="mx-auto max-w-4xl px-5 pt-8">
         <AuthorBox
           doctor={doctor}
-          lastReviewed={formatDate(new Date())}
+          lastReviewed={getReviewDate(`/${page.slug}`)}
           reviewedBy={`${siteConfig.doctors.founder.name}, BHMS, MD — Founder, 35+ years of clinical practice.`}
         />
       </div>

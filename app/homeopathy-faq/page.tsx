@@ -1,3 +1,4 @@
+import { getReviewDate } from "@/lib/page-reviews";
 import type { Metadata } from "next";
 import Link from "next/link";
 import DisclaimerBanner from "@/components/disease-page/DisclaimerBanner";
@@ -51,11 +52,7 @@ export default async function HomeopathyFaqPage() {
     .filter((c): c is { slug: string; name: string } => Boolean(c.name));
   const allQuestions = homeopathyFaqCategories.flatMap((cat) => cat.questions);
   const faqPageSchema = buildFAQPageSchema(allQuestions);
-  const lastReviewed = new Date().toLocaleDateString("en-IN", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const lastReviewed = getReviewDate("/homeopathy-faq");
 
   return (
     <>
