@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   CONCERN_OPTIONS,
   DURATION_OPTIONS,
@@ -10,7 +11,8 @@ import {
   buildAssessmentWhatsAppMessage,
   type AssessmentAnswers,
 } from "@/lib/data/assessment";
-import { whatsappLink } from "@/lib/site-config";
+import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { normalizePayerPhone, PAYER_PHONE_ERROR } from "@/lib/phone";
 import { WhatsAppIcon } from "@/components/shared/icons";
 import { trackLead } from "@/lib/conversion-events";
 
@@ -43,6 +45,7 @@ function OptionList({
 export function RootCauseAssessment() {
   const [step, setStep] = useState<Step>(0);
   const [answers, setAnswers] = useState<Partial<AssessmentAnswers>>({});
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function next(field: keyof AssessmentAnswers, value: string) {
@@ -54,12 +57,23 @@ export function RootCauseAssessment() {
     setStep((s) => Math.max(0, s - 1) as Step);
   }
 
-  function handleContactSubmit(name: string, phone: string) {
+  function handleContactSubmit(name: string, phone: string, consented: boolean) {
+    // Same checks as /api/assessment/submit, so the patient sees the
+    // problem here instead of the save failing silently on the result step.
     if (!name.trim() || !phone.trim()) {
       setError("Please enter your name and WhatsApp number.");
       return;
     }
+    if (!normalizePayerPhone(phone)) {
+      setError(PAYER_PHONE_ERROR);
+      return;
+    }
+    if (!consented) {
+      setError("Please tick the box to let us contact you about your enquiry.");
+      return;
+    }
     setError(null);
+    setConsent(true);
     setAnswers((prev) => ({ ...prev, name: name.trim(), phone: phone.trim() }));
     setStep(6);
   }
@@ -144,7 +158,7 @@ export function RootCauseAssessment() {
       )}
 
       {step === 6 && answers.concern && answers.name && (
-        <ResultStep answers={answers as AssessmentAnswers} />
+        <ResultStep answers={answers as AssessmentAnswers} consent={consent} />
       )}
     </div>
   );
@@ -155,12 +169,13 @@ function ContactStep({
   onBack,
   error,
 }: {
-  onSubmit: (name: string, phone: string) => void;
+  onSubmit: (name: string, phone: string, consent: boolean) => void;
   onBack: () => void;
   error: string | null;
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
 
   return (
     <div>
@@ -188,10 +203,25 @@ function ContactStep({
           className="w-full rounded-sm border border-navy/20 px-3 py-2.5 text-sm focus:border-amber focus:outline-none"
         />
       </div>
+      <label className="mt-3 flex items-start gap-2 text-left text-xs leading-snug text-text-mid">
+        <input
+          type="checkbox"
+          required
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-amber"
+        />
+        <span>
+          I agree that {siteConfig.name} may contact me on this number about my enquiry.{" "}
+          <Link href="/privacy-policy" target="_blank" className="underline hover:text-navy">
+            Privacy Policy
+          </Link>
+        </span>
+      </label>
       {error && <p className="mt-2 text-[13px] text-red-700">{error}</p>}
       <button
         type="button"
-        onClick={() => onSubmit(name, phone)}
+        onClick={() => onSubmit(name, phone, consent)}
         className="mt-4 w-full rounded-sm bg-amber px-4 py-3 text-sm font-bold uppercase tracking-wide text-navy transition-opacity hover:opacity-90"
       >
         See My Result →
@@ -203,7 +233,7 @@ function ContactStep({
   );
 }
 
-function ResultStep({ answers }: { answers: AssessmentAnswers }) {
+function ResultStep({ answers, consent }: { answers: AssessmentAnswers; consent: boolean }) {
   const message = buildAssessmentWhatsAppMessage(answers);
   const submitted = useRef(false);
 
@@ -216,7 +246,7 @@ function ResultStep({ answers }: { answers: AssessmentAnswers }) {
     fetch("/api/assessment/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(answers),
+      body: JSON.stringify({ ...answers, consent }),
     })
       .then((res) => {
         // generate_lead only once the server has saved the assessment.
@@ -225,7 +255,7 @@ function ResultStep({ answers }: { answers: AssessmentAnswers }) {
       .catch(() => {
         // Best-effort — the WhatsApp send below is still the primary path.
       });
-  }, [answers]);
+  }, [answers, consent]);
 
   return (
     <div className="text-center">
